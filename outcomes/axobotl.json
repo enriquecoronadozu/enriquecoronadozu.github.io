@@ -11,6 +11,12 @@
     "text": "Most social robots are too expensive for the schools, clinics, and communities that could benefit most — especially in developing countries. Axobotl is built from widely available parts: a smartphone as its face, a Raspberry Pi as its brain, 3D-printed body, and affordable servo motors. Care technology should not be a luxury."
   },
   "highlights": ["Preventive Healthcare", "Low-Cost Design", "3D-Printed", "Participatory Design", "Made with Mexico"],
+  "collaborators": [
+    { "name": "Enrique Coronado", "role": "Lead — Concept, Design & AI Integration", "period": "2024 – Present", "affiliation": "AIST, Japan" },
+    { "name": "Miguel Reyes", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "BUAP, Mexico" },
+    { "name": "Yahel Ramirez", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME", "affiliation": "BUAP, Mexico" },
+    { "name": "Isabel Pedraza", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME", "affiliation": "BUAP, Mexico" }
+  ],
   "sections": [
     {
       "title": "Designed with its future users, not just for them",

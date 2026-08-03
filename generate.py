@@ -7,11 +7,16 @@ WHAT IT DOES
   with the same name, copied from the folder's template:
 
     news/<name>.json      -> news/<name>.html      (from news/news-template.html)
-    projects/<name>.json  -> projects/<name>.html  (from projects/project-template.html)
     research/<name>.json  -> research/<name>.html  (from research/research-template.html)
+    outcomes/<name>.json  -> outcomes/<name>.html  (from outcomes/outcome-template.html)
 
-  It also (re)builds projects/index.html and research/index.html — listing
-  pages of all projects / research topics, generated from the JSON files'
+  research/ holds the RESEARCH TOPICS (broad areas, shown in the "Research
+  Topics" section of index.html); outcomes/ holds the OUTCOMES — concrete
+  frameworks, robots and systems (NEP+, NAIS, Axobotl) shown in the
+  "Outcomes" carousel.
+
+  It also (re)builds research/index.html and outcomes/index.html — listing
+  pages of all topics / outcomes, generated from the JSON files'
   title / subtitle / heroImage / accent.
 
   It also (re)builds news/index.json — a manifest of every news item
@@ -20,7 +25,7 @@ WHAT IT DOES
   JSON files are the single source of truth (no more hand-editing a
   SITE_NEWS array, and the home page orders itself by date automatically).
 
-  research/featured.json is NOT a page: it is the ordered list of slugs
+  outcomes/featured.json is NOT a page: it is the ordered list of slugs
   shown in the index.html "01 Research" carousel (fetched at runtime).
 
 USAGE
@@ -51,8 +56,8 @@ ROOT = Path(__file__).parent
 SECTIONS = [
     # (folder, template filename)
     ("news", "news-template.html"),
-    ("projects", "project-template.html"),
     ("research", "research-template.html"),
+    ("outcomes", "outcome-template.html"),
 ]
 
 ACCENT_TEXT = {"plum": "text-plum-via", "blue": "text-blue", "teal": "text-teal"}
@@ -62,10 +67,10 @@ NON_PAGE_JSON = {"featured.json", "index.json"}
 
 LISTINGS = [
     # (folder, page <h1>/title, intro paragraph)
-    ("projects", "Research &amp; Projects",
+    ("research", "Research Topics",
      "Explore the research areas and active projects of the lab."),
-    ("research", "Research",
-     "All research lines, frameworks, and visions of the lab — every topic, not only the featured ones."),
+    ("outcomes", "Outcomes",
+     "Frameworks, robots, and systems born from our research — every outcome, not only the featured ones."),
 ]
 
 LISTING_PAGE = """<!DOCTYPE html>
@@ -117,9 +122,9 @@ LISTING_PAGE = """<!DOCTYPE html>
       </a>
       <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
         <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../index.html#research" class="hover:text-blue transition-colors">Research</a>
-        <a href="../index.html#projects" class="hover:text-blue transition-colors">Projects</a>
-        <a href="../research.html" class="hover:text-blue transition-colors">Publications</a>
+        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
         <a href="../news.html" class="hover:text-blue transition-colors">News</a>
         <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
         <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>

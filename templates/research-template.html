@@ -4,42 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research — Enrique Coronado</title>
+  <title>Project — Enrique Coronado</title>
 
   <!-- ============================================================
-       RESEARCH-TOPIC TEMPLATE
+       PROJECT / RESEARCH-AREA TEMPLATE
        Do NOT edit copies of this file. Content lives in the JSON
        file with the SAME NAME as this HTML file:
 
-         research/nep-plus.html  ->  loads  research/nep-plus.json
+         research/robocycle.html  ->  loads  research/robocycle.json
 
-       New research topic = new JSON + run `python3 generate.py`
-       (this also rebuilds research/index.html, the listing of ALL topics).
-       To feature it in the index.html "01 Research" carousel, add its
-       slug to research/featured.json. Optional card fields: "teaser"
-       (short card text, falls back to subtitle) and "cardImage"
-       (falls back to heroImage).
+       New project = new JSON + run `python3 generate.py`
 
        Preview needs a local server (fetch fails on file://):
          python3 -m http.server     -> http://localhost:8000
 
-       JSON FIELDS (see research/nep-plus.json for a full example):
+       JSON FIELDS:
          type, accent ("plum"|"blue"|"teal"), eyebrow, title,
-         subtitle, intro,
-         why          { text }  "Why it matters" for a general
-                      audience — rendered as a highlighted callout
-         highlights   ["chip", "chip", ...]             (optional)
-         sections     [{ title, text, image }]          (optional;
-                       image optional per section; AT MOST TWO
-                       images render per page — extras are ignored,
-                       shown small and framed next to the text)
-         heroImage    NOT shown on this page — used only for the
-                      index.html carousel card and research/index.html
-                      listing (with optional "teaser" / "cardImage")
+         subtitle, heroImage, intro,
+         stats        [{ value, label }]                (optional)
+         vision       { text, image }                   (optional)
+         activities   (optional) — two shapes supported:
+           flat:    [{ title, text, image }]
+                    -> rendered as a card grid
+           grouped: [{ section, intro?, topics: [{ title, text, image }] }]
+                    -> sections with image/text subsections
+                       (like eart.airc.aist.go.jp/en/research)
+         publications [{ title, venue, date, href }]    (optional)
        Every optional section is skipped if its field is missing.
-       Write for the GENERAL PUBLIC: short sentences, no jargon.
-       This template is intentionally LIGHTER than the project one:
-       it explains a paper, framework, or vision — not a full project.
+       ("mission" and "cta" fields are ignored — those sections
+       were removed from the design.)
        ============================================================ -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +71,6 @@
       background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
     }
     .display { letter-spacing: -0.025em; }
-    .card-glow { box-shadow: 0 0 44px rgba(255, 255, 255, 0.28); }
     .meta {
       font-family: 'IBM Plex Mono', ui-monospace, monospace;
       font-size: 0.75rem; font-weight: 500;
@@ -106,9 +98,9 @@
       </a>
       <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
         <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../index.html#research" class="text-blue">Research</a>
-        <a href="../index.html#projects" class="hover:text-blue transition-colors">Projects</a>
-        <a href="../research.html" class="hover:text-blue transition-colors">Publications</a>
+        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
         <a href="../news.html" class="hover:text-blue transition-colors">News</a>
         <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
         <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
@@ -124,9 +116,9 @@
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
       <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
         <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../index.html#research" class="text-blue">Research</a>
-        <a href="../index.html#projects" class="hover:text-ink">Projects</a>
-        <a href="../research.html" class="hover:text-ink">Publications</a>
+        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-ink">Research</a>
+        <a href="../publications.html" class="hover:text-ink">Publications</a>
         <a href="../news.html" class="hover:text-ink">News</a>
         <a href="../fundings.html" class="hover:text-ink">Fundings</a>
         <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
@@ -179,20 +171,24 @@
       },
     };
 
+    const arrow = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+
     // ---------- Section builders (each returns '' if data missing) ----------
-    // No hero image: the page opens with words, not a banner.
     function heroSection(p, t) {
       return `
       <header class="max-w-site mx-auto px-5 pt-6">
         <p class="meta text-faint mb-6">
           <a href="../index.html" class="hover:text-ink">Home</a> /
-          <a href="index.html" class="hover:text-ink">Research</a> /
-          <span class="${t.eyebrow}">${p.type || 'Research'}</span>
+          <a href="index.html" class="hover:text-ink">Projects</a> /
+          <span class="${t.eyebrow}">${p.type}</span>
         </p>
-        <div class="max-w-3xl">
-          <p class="meta ${t.eyebrow} mb-4">${p.eyebrow || ''}</p>
+        <div class="max-w-3xl mb-10">
+          <p class="meta ${t.eyebrow} mb-4">${p.eyebrow}</p>
           <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.08] mb-5">${p.title}</h1>
-          <p class="text-xl text-body leading-relaxed">${p.subtitle || ''}</p>
+          <p class="text-xl text-body leading-relaxed">${p.subtitle}</p>
+        </div>
+        <div class="rounded-3xl overflow-hidden">
+          <img src="${p.heroImage}" alt="${p.title}" class="w-full aspect-[21/9] object-cover">
         </div>
       </header>`;
     }
@@ -200,69 +196,117 @@
     function introSection(p) {
       if (!p.intro) return '';
       return `
-      <section class="max-w-site mx-auto px-5 pt-12 md:pt-16 pb-10">
-        <p class="text-blue-text text-xl md:text-2xl leading-relaxed max-w-3xl display font-medium">${p.intro}</p>
+      <section class="max-w-site mx-auto px-5 py-14 md:py-20">
+        <p class="text-ink text-lg md:text-xl leading-relaxed font-medium max-w-3xl pb-8 border-b border-line">${p.intro}</p>
       </section>`;
     }
 
-    // "Why it matters" — the general-public hook, highlighted like the
-    // Objective callout on the fundings page.
-    function whySection(p) {
-      if (!p.why || !p.why.text) return '';
+    function statsSection(p) {
+      if (!p.stats || !p.stats.length) return '';
+      const cells = p.stats.map(s => `
+        <div class="bg-white rounded-2xl p-7">
+          <p class="display font-semibold text-4xl mb-2">${s.value}</p>
+          <p class="text-sm text-body leading-snug">${s.label}</p>
+        </div>`).join('');
       return `
-      <section class="max-w-site mx-auto px-5 pb-12">
-        <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-6 py-5 max-w-3xl">
-          <p class="meta text-blue-deep mb-1.5">Why it matters</p>
-          <p class="text-ink text-[16px] leading-relaxed">${p.why.text}</p>
+      <section class="max-w-site mx-auto px-5 pb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-${Math.min(p.stats.length, 3)} gap-5">${cells}</div>
+      </section>`;
+    }
+
+    function visionSection(p, t) {
+      if (!p.vision) return '';
+      return `
+      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="rounded-3xl overflow-hidden order-last lg:order-first">
+            <img src="${p.vision.image || p.heroImage}" alt="" loading="lazy" class="w-full aspect-[4/3] object-cover">
+          </div>
+          <div>
+            <h2 class="display font-semibold text-3xl md:text-4xl mb-6">Vision</h2>
+            <p class="text-body text-lg leading-relaxed">${p.vision.text}</p>
+          </div>
         </div>
       </section>`;
     }
 
-    function highlightsSection(p) {
-      if (!p.highlights || !p.highlights.length) return '';
-      const chips = p.highlights.map(h =>
-        `<span class="meta text-body bg-white rounded-full px-3.5 py-2 shadow-sm">${h}</span>`).join('');
+    // "activities" supports two shapes (see header comment):
+    //   flat    [{ title, text, image }]                            -> card grid
+    //   grouped [{ section, intro?, topics: [{title,text,image}] }] -> EART-style
+    //           sections, each topic an alternating image/text row.
+    function activitiesSection(p, t) {
+      if (!p.activities || !p.activities.length) return '';
+
+      const heading = `<h2 class="display font-semibold text-3xl md:text-4xl mb-10">What We Do</h2>`;
+
+      if (Array.isArray(p.activities[0] && p.activities[0].topics)) {
+        let topicIndex = 0;
+        const groups = p.activities.map(group => {
+          const intro = group.intro
+            ? `<p class="text-body text-lg leading-relaxed max-w-3xl mb-10">${group.intro}</p>` : '';
+          const topics = (group.topics || []).map(a => {
+            const flip = topicIndex++ % 2 === 1;
+            return `
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+              <div class="rounded-3xl overflow-hidden ${flip ? 'lg:order-last' : ''}">
+                <img src="${a.image}" alt="" loading="lazy" class="w-full aspect-[16/10] object-cover">
+              </div>
+              <div>
+                <h4 class="display font-semibold text-xl md:text-2xl mb-3">${a.title}</h4>
+                <p class="text-body text-[16px] leading-relaxed">${a.text}</p>
+              </div>
+            </div>`;
+          }).join('');
+          return `
+          <div>
+            <h3 class="display font-semibold text-2xl md:text-3xl ${t.eyebrow} mb-4 border-l-4 border-current pl-4">${group.section}</h3>
+            ${intro}
+            <div class="space-y-12 md:space-y-16">${topics}</div>
+          </div>`;
+        }).join('');
+        return `
+      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
+        ${heading}
+        <div class="space-y-16 md:space-y-24">${groups}</div>
+      </section>`;
+      }
+
+      const cards = p.activities.map(a => `
+        <article class="bg-white rounded-3xl overflow-hidden flex flex-col shadow-sm">
+          <div class="h-48 overflow-hidden">
+            <img src="${a.image}" alt="" loading="lazy" class="w-full h-full object-cover">
+          </div>
+          <div class="p-7 flex flex-col gap-2.5">
+            <h3 class="display font-semibold text-xl">${a.title}</h3>
+            <p class="text-body text-[15px] leading-relaxed">${a.text}</p>
+          </div>
+        </article>`).join('');
       return `
-      <section class="max-w-site mx-auto px-5 pb-14">
-        <div class="flex flex-wrap gap-2">${chips}</div>
+      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
+        ${heading}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">${cards}</div>
       </section>`;
     }
 
-    // Article-style blocks. Sections with an image get a SMALL framed
-    // figure (glossy, like the fundings page) beside the text — and at
-    // most TWO images render per page; further images are ignored.
-    function sectionsSection(p) {
-      if (!p.sections || !p.sections.length) return '';
-      let imagesUsed = 0;
-      const blocks = p.sections.map(s => {
-        const showImage = s.image && imagesUsed < 2;
-        if (!showImage) {
-          return `
-          <div class="max-w-3xl">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>`;
-        }
-        const flip = imagesUsed % 2 === 1;
-        imagesUsed++;
-        return `
-        <div class="grid lg:grid-cols-3 gap-8 lg:gap-12 items-start">
-          <div class="${flip ? 'lg:order-last' : ''}">
-            <img src="${s.image}" alt="" loading="lazy"
-              class="w-full max-w-xs mx-auto aspect-[4/3] object-cover rounded-2xl card-glow bg-white">
+    function publicationsSection(p) {
+      if (!p.publications || !p.publications.length) return '';
+      const rows = p.publications.map(pub => `
+        <a href="${pub.href}" class="group border-t border-line py-6 flex items-start justify-between gap-6">
+          <div class="min-w-0">
+            <h3 class="font-semibold text-[16px] leading-snug mb-2 group-hover:text-sky transition-colors">${pub.title}</h3>
+            <p class="text-sm text-body">${pub.venue}</p>
           </div>
-          <div class="lg:col-span-2">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>
-        </div>`;
-      }).join('');
+          <p class="meta text-faint shrink-0 pt-1">${pub.date}</p>
+        </a>`).join('');
       return `
-      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24 space-y-14 md:space-y-18">${blocks}</section>`;
+      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
+        <h2 class="display font-semibold text-3xl md:text-4xl mb-8">Related Publications</h2>
+        <div>${rows}</div>
+      </section>`;
     }
 
     // ---------- Load JSON matching this file's own name ----------
-    async function loadResearch() {
+    async function loadProject() {
       const app = document.getElementById('app');
       const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
         .replace(/\.html?$/i, '');
@@ -277,21 +321,22 @@
         app.innerHTML = [
           heroSection(p, t),
           introSection(p),
-          whySection(p),
-          highlightsSection(p),
-          sectionsSection(p),
+          statsSection(p),
+          visionSection(p, t),
+          activitiesSection(p, t),
+          publicationsSection(p),
         ].join('');
 
       } catch (error) {
         console.error(error);
         app.innerHTML = `
           <div class="text-center py-24">
-            <p class="text-body mb-2">Could not load the research data.</p>
+            <p class="text-body mb-2">Could not load the project data.</p>
             <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
           </div>`;
       }
     }
-    loadResearch();
+    loadProject();
   </script>
 </body>
 

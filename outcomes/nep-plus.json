@@ -6,11 +6,16 @@
   "subtitle": "A human-centered framework that lets anyone — not only robotics engineers — build interactive robots and smart devices",
   "heroImage": "../img/nep7.png",
   "teaser": "A framework that makes building interactive robots and smart devices accessible to everyone — designers, researchers, and students, not only engineers.",
-  "intro": "Most software for building robots is made by engineers, for engineers. NEP+ (Network Empower and Prototyping Platform) takes the opposite path: it gives designers, scientists, students, and makers simple tools to connect cameras, sensors, robots, and AI — on any computer, in the programming language they already know.",
+  "intro": "Most software for building robots is made by engineers, for engineers. NEP+ takes the opposite path: it gives designers, scientists, students, and makers simple tools to connect cameras, sensors, robots, and AI — on any computer, in the programming language they already know.",
   "why": {
     "text": "The future of robots will be shaped by whoever can build them. If only a small technical elite can create interactive machines, the results will ignore most people's needs. By lowering the entry barrier, NEP+ lets therapists, teachers, artists, and researchers from any field prototype the robots their communities actually need."
   },
   "highlights": ["Cross-Platform", "Easy to Learn", "Robots & IoT", "Open Tools", "Industry 5.0"],
+  "collaborators": [
+    { "name": "Enrique Coronado", "role": "Lead — Framework Design & Development", "period": "2018 – Present", "affiliation": "AIST, Japan" },
+    { "name": "Natsuki Yamanobe", "role": "Co-Author — Research Collaboration", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "AIST, Japan" },
+    { "name": "Gentiane Venture", "role": "Co-Author — Research Collaboration", "period": "EDIT ME", "affiliation": "The University of Tokyo, Japan" }
+  ],
   "sections": [
     {
       "title": "One simple idea: let everything talk to everything",

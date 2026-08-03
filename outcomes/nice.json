@@ -11,6 +11,11 @@
     "text": "For robots to be useful in homes, offices, and care settings, people should not have to speak 'robot'. The robot should understand people. Turning vague, human phrases into sensible actions — finding a water dispenser when someone is thirsty, a chair when someone is tired — is a key step toward machines that fit into daily life instead of demanding technical skills from their users."
   },
   "highlights": ["Scene Graphs", "Language-Guided Navigation", "ROS 2", "Vision-Language Models", "Real-Time"],
+  "collaborators": [
+    { "name": "Jose M. Flores Gonzalez", "role": "Lead Developer — Framework & Experiments", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "AIST, Japan" },
+    { "name": "Enrique Coronado", "role": "Supervision — System Architecture", "period": "2025 – Present", "affiliation": "AIST, Japan" },
+    { "name": "Natsuki Yamanobe", "role": "Supervision — Research Direction", "period": "EDIT ME", "affiliation": "AIST, Japan" }
+  ],
   "sections": [
     {
       "title": "A map of meaning, not just geometry",

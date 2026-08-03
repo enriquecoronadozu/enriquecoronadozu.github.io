@@ -11,7 +11,7 @@
        Do NOT edit copies of this file. Content lives in the JSON
        file with the SAME NAME as this HTML file:
 
-         projects/robocycle.html  ->  loads  projects/robocycle.json
+         research/robocycle.html  ->  loads  research/robocycle.json
 
        New project = new JSON + run `python3 generate.py`
 
@@ -98,9 +98,9 @@
       </a>
       <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
         <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../index.html#research" class="hover:text-blue transition-colors">Research</a>
-        <a href="../index.html#projects" class="hover:text-blue transition-colors">Projects</a>
-        <a href="../research.html" class="hover:text-blue transition-colors">Publications</a>
+        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
         <a href="../news.html" class="hover:text-blue transition-colors">News</a>
         <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
         <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
@@ -116,9 +116,9 @@
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
       <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
         <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../index.html#research" class="hover:text-ink">Research</a>
-        <a href="../index.html#projects" class="hover:text-ink">Projects</a>
-        <a href="../research.html" class="hover:text-ink">Publications</a>
+        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-ink">Research</a>
+        <a href="../publications.html" class="hover:text-ink">Publications</a>
         <a href="../news.html" class="hover:text-ink">News</a>
         <a href="../fundings.html" class="hover:text-ink">Fundings</a>
         <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
@@ -197,7 +197,7 @@
       if (!p.intro) return '';
       return `
       <section class="max-w-site mx-auto px-5 py-14 md:py-20">
-        <p class="text-blue-text text-xl md:text-2xl leading-relaxed max-w-3xl display font-medium">${p.intro}</p>
+        <p class="text-ink text-lg md:text-xl leading-relaxed font-medium max-w-3xl pb-8 border-b border-line">${p.intro}</p>
       </section>`;
     }
 

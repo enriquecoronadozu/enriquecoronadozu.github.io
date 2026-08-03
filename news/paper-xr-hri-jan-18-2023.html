@@ -14,17 +14,23 @@
          news/my-article.html  ->  loads  news/my-article.json
 
        New article = new JSON + run `python3 generate.py`
-       (or just copy this file with the same name as the JSON).
 
        Preview needs a local server (fetch fails on file://):
          python3 -m http.server     -> http://localhost:8000
 
        JSON FIELDS (only the first six are required):
-         id, date, category ("Paper"|"Award"|"News"), title,
-         summary, img,
-         byline   – journal / organization line (optional)
-         body     – array of paragraphs, blog-style (optional)
-         links    – array of { label, href } buttons (optional)
+         id, date, category ("Paper"|"Award"|"Milestone"|
+           "Position"|"Members"|...), title, summary, img
+         byline        journal / organization / context line
+         body          array of paragraphs, blog-style
+         subtitle1..3  section headings, with
+         description1..3  their paragraphs
+         highlight     one key sentence, shown as a callout
+         url           main external link (paper, program, ...)
+         links         extra buttons: [{ label, href }]
+       Every optional field is skipped if missing. Layout follows
+       about.html: small image + facts in a sidebar, article text
+       in the main column.
        ============================================================ -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,25 +83,45 @@
 
 <body class="text-ink antialiased">
 
-  <!-- NAVIGATION — back pill + identity -->
+  <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="../news.html"
-        class="group inline-flex items-center gap-2.5 bg-white rounded-full pl-3 pr-5 py-2 text-sm font-medium text-body hover:text-ink shadow-sm transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-          aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      <a href="../index.html" class="leading-tight shrink-0">
+        <span class="block font-bold text-[17px] display">Enrique Coronado</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
+          WELLBEING</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
+        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
+        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
+        <a href="../news.html" class="text-blue">News</a>
+        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
+        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
+      </div>
+      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        Back to News
-      </a>
-      <a href="../index.html" class="leading-tight text-right">
-        <span class="block font-bold text-[15px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · HEART</span>
-      </a>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
+        <a href="../about.html" class="hover:text-ink">About</a>
+        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
+        <a href="../research/index.html" class="hover:text-ink">Research</a>
+        <a href="../publications.html" class="hover:text-ink">Publications</a>
+        <a href="../news.html" class="text-blue">News</a>
+        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
+        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
+      </div>
     </div>
   </nav>
 
-  <main id="article-content" class="max-w-4xl mx-auto px-5 py-14">
+  <main id="article-content" class="max-w-site mx-auto px-5 py-10 md:py-16">
     <div class="flex justify-center py-24" aria-label="Loading">
       <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
     </div>
@@ -109,6 +135,26 @@
   </footer>
 
   <script>
+    // ---------- Mobile menu ----------
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.toggle('hidden');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const extLink = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>`;
+
+    // A titled section: subtitleN + descriptionN
+    function block(title, text) {
+      if (!text) return '';
+      const heading = title
+        ? `<h2 class="display font-semibold text-2xl md:text-3xl mb-3">${title}</h2>` : '';
+      return `<section>${heading}<p class="text-body text-lg leading-[1.8] text-justify">${text}</p></section>`;
+    }
+
     async function loadArticle() {
       const container = document.getElementById('article-content');
 
@@ -123,42 +169,90 @@
         const a = await response.json();
 
         const chip = (a.category || 'News').toUpperCase();
-        const byline = a.byline
-          ? `<p class="text-body text-base mb-8">${a.byline}</p>` : '';
-        const bodyHtml = Array.isArray(a.body) && a.body.length
-          ? `<div class="mt-12 space-y-6">${a.body.map(p =>
-              `<p class="text-body text-lg leading-[1.8]">${p}</p>`).join('')}</div>`
-          : '';
-        const linksHtml = Array.isArray(a.links) && a.links.length
-          ? `<div class="mt-10 flex flex-wrap gap-4">${a.links.map(l => `
+
+        // ---- Sidebar: small image + the article's facts ----
+        const image = a.img ? `
+          <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-white shadow-sm mb-8">
+            <img src="${a.img}" alt="${a.title}" class="w-full h-full object-cover">
+            <span class="absolute bottom-4 left-4 bg-blue text-white text-[10px] font-bold tracking-wider uppercase rounded-full px-3 py-1.5">${chip}</span>
+          </div>` : '';
+
+        const bylineFact = a.byline ? `
+          <p class="meta text-faint mb-2">Source</p>
+          <p class="text-body text-sm leading-relaxed mb-8">${a.byline}</p>` : '';
+
+        const buttons = [];
+        if (a.url) buttons.push({ label: 'Read the Full Article', href: a.url });
+        (Array.isArray(a.links) ? a.links : []).forEach(l => buttons.push(l));
+        const buttonsHtml = buttons.length ? `
+          <div class="flex flex-col gap-3">
+            ${buttons.map(l => `
               <a href="${l.href}" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-2.5 bg-blue hover:bg-blue-deep text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
-                ${l.label}
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
-                </svg>
-              </a>`).join('')}</div>`
+                class="inline-flex items-center justify-between gap-3 bg-blue hover:bg-blue-deep text-white px-5 py-3 rounded-full font-medium text-[14px] transition-colors">
+                ${l.label} ${extLink}
+              </a>`).join('')}
+          </div>` : '';
+
+        // ---- Article column ----
+        const bodyHtml = Array.isArray(a.body) && a.body.length
+          ? `<div class="space-y-6">${a.body.map(p =>
+              `<p class="text-body text-lg leading-[1.8] text-justify">${p}</p>`).join('')}</div>`
           : '';
+
+        const highlight = a.highlight ? `
+          <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-6 py-5">
+            <p class="text-ink text-lg leading-relaxed display font-medium">${a.highlight}</p>
+          </div>` : '';
+
+        // Sections keep the order used in the JSON files:
+        // 1 -> 2 -> highlight -> 3
+        const sections = [
+          block(a.subtitle1, a.description1),
+          block(a.subtitle2, a.description2),
+          highlight,
+          block(a.subtitle3, a.description3),
+        ].filter(Boolean).join('');
 
         container.innerHTML = `
           <article>
-            <header>
-              <div class="flex items-center gap-4 mb-7">
-                <span class="bg-lime text-ink text-[10px] font-bold tracking-wider rounded-full px-3 py-1">${chip}</span>
-                <span class="meta text-faint">${a.date}</span>
-              </div>
-              <h1 class="display font-semibold text-4xl md:text-5xl leading-[1.12] mb-6">${a.title}</h1>
-              ${byline}
-              <p class="text-blue-text text-xl md:text-2xl leading-relaxed display font-medium mb-10">
-                ${a.summary}
+            <header class="mb-10 md:mb-14">
+              <p class="meta text-faint mb-4">
+                <a href="../index.html" class="hover:text-ink">Home</a> /
+                <a href="../news.html" class="hover:text-ink">News</a> /
+                <span class="text-blue">${chip}</span>
               </p>
-              <div class="rounded-3xl overflow-hidden">
-                <img src="${a.img}" alt="${a.title}" class="w-full object-cover">
-              </div>
+              <h1 class="display font-semibold text-2xl md:text-4xl leading-[1.15] max-w-3xl">${a.title}</h1>
             </header>
-            ${bodyHtml}
-            ${linksHtml}
+
+            <div class="flex flex-col md:flex-row gap-10 lg:gap-16">
+              <aside class="w-full md:w-72 flex-shrink-0">
+                ${image}
+                <p class="meta text-faint mb-2">Published</p>
+                <p class="text-body text-sm leading-relaxed mb-8">${a.date || ''}</p>
+                ${bylineFact}
+                ${buttonsHtml}
+              </aside>
+
+              <div class="flex-grow max-w-3xl">
+                <p class="text-ink text-lg md:text-xl leading-relaxed font-medium mb-10 pb-8 border-b border-line">
+                  ${a.summary || ''}
+                </p>
+                <div class="space-y-10">
+                  ${bodyHtml}
+                  ${sections}
+                </div>
+
+                <div class="mt-14 pt-10 border-t border-line">
+                  <a href="../news.html"
+                    class="group inline-flex items-center gap-2.5 text-blue font-medium text-[15px] hover:underline underline-offset-4">
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                    Back to all news
+                  </a>
+                </div>
+              </div>
+            </div>
           </article>`;
         document.title = `${a.title} — Enrique Coronado`;
 

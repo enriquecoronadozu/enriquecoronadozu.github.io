@@ -1,25 +1,33 @@
 # enriquecoronadozu.github.io
 
 Personal webpage of Enrique Coronado. Static site (GitHub Pages) styled with
-Tailwind (CDN). Content for **news**, **projects**, and **research** lives in
-JSON files; `generate.py` turns them into HTML pages.
+Tailwind (CDN). Content for **news**, **research topics**, and **outcomes**
+lives in JSON files; `generate.py` turns them into HTML pages.
 
 ## How content works
 
 Each content folder holds one JSON file per item plus a template:
 
-| Folder      | Template                        | Page URL                | Listing page          |
-|-------------|---------------------------------|-------------------------|-----------------------|
-| `news/`     | `news/news-template.html`       | `news/<name>.html`      | — (index.html #news)  |
-| `projects/` | `projects/project-template.html`| `projects/<name>.html`  | `projects/index.html` |
-| `research/` | `research/research-template.html`| `research/<name>.html` | `research/index.html` |
+| Folder      | Holds                              | Template                          | Listing page          |
+|-------------|------------------------------------|-----------------------------------|-----------------------|
+| `news/`     | News items                         | `news/news-template.html`         | — (index.html #news)  |
+| `research/` | Research **topics** (broad areas)  | `research/research-template.html` | `research/index.html` |
+| `outcomes/` | **Outcomes**: frameworks, robots, systems | `outcomes/outcome-template.html` | `outcomes/index.html` |
+
+Naming map (folder ↔ what the visitor sees):
+
+- `research/` → the **"Research Topics"** section of index.html, nav item
+  **Research** (e.g. Embodied Agentic AI, People-Centric AI & Robotics, Industry 5.0)
+- `outcomes/` → the **"Outcomes"** carousel on index.html, nav item
+  **Outcomes** (e.g. NEP+, NAIS, Axobotl)
+- `publications.html` (root, not a folder) → nav item **Publications**
 
 `generate.py` copies the template to `<name>.html` for every `<name>.json` it
 finds. The page then **fetches its own JSON at runtime** (the HTML file and the
 JSON file must share the same name). Redesign a template + re-run the script =
 all pages restyled at once.
 
-The listing pages (`projects/index.html`, `research/index.html`) are fully
+The listing pages (`research/index.html`, `outcomes/index.html`) are fully
 generated — **never edit them by hand**. They use the same glass-effect cards
 as the projects grid on index.html.
 
@@ -59,47 +67,51 @@ python3 -m http.server         # then open http://localhost:8000
    `Award` → Awards, `Milestone` → Milestones (add more categories freely;
    they show under "All" even without a dedicated button).
 
-## Adding a PROJECT
+## Adding a RESEARCH TOPIC (folder `research/`)
 
-1. Copy an existing JSON, e.g. `projects/agentic-physical-ai.json`, to
-   `projects/my-project.json` and edit it. Fields:
-   `type`, `accent` ("plum" | "blue" | "teal"), `eyebrow`, `title`,
-   `subtitle`, `heroImage`, `intro`, and optional `stats`, `vision`,
-   `mission`, `activities`, `publications`, `cta`
-   (see the template header comment for the exact shapes).
-   Image paths are relative to `projects/`, so use `../img/...`.
-2. Run `python3 generate.py` → creates `projects/my-project.html` and
-   rebuilds `projects/index.html` (the "all projects" listing) automatically.
-3. **Show it on the home page:** add an entry to the `SITE_PROJECTS` array in
-   `index.html` (02 Projects grid). Only projects listed there appear on the
-   home page; all projects always appear on `projects/index.html`.
+Broad research areas, shown in the "Research Topics" section of the home page.
 
-## Adding a RESEARCH topic
-
-Research pages are lighter than projects — they explain a paper, framework,
-or vision (e.g. Mythra, NEP+, HCF).
-
-1. Copy an existing JSON, e.g. `research/nep-plus.json`, to
+1. Copy an existing JSON, e.g. `research/agentic-physical-ai.json`, to
    `research/my-topic.json` and edit it. Fields:
    `type`, `accent` ("plum" | "blue" | "teal"), `eyebrow`, `title`,
-   `subtitle`, `heroImage`, `intro`, and optional `sections`
-   (`[{title, text, image?}]`), `highlights` (chips), `publications`,
-   `links`. Optional card-only fields: `teaser` (short text for the home-page
-   carousel card, falls back to `subtitle`) and `cardImage` (falls back to
-   `heroImage`). Image paths are relative to `research/`: `../img/...`.
-2. Run `python3 generate.py` → creates `research/my-topic.html` and rebuilds
-   `research/index.html` (the "all research" listing) automatically.
-3. **Show it in the home-page carousel (01 Research):** add the slug to
-   `research/featured.json`:
+   `subtitle`, `heroImage`, `intro`, and optional `stats`, `vision`,
+   `activities` (flat card list **or** grouped sections with subsections)
+   and `publications` (see the template header comment for exact shapes).
+   Image paths are relative to `research/`, so use `../img/...`.
+2. Run `python3 generate.py` → creates `research/my-topic.html` and
+   rebuilds `research/index.html` (the "all topics" listing) automatically.
+3. **Show it on the home page:** add an entry to the `SITE_PROJECTS` array in
+   `index.html` (Research Topics grid). Only topics listed there appear on the
+   home page; all topics always appear on `research/index.html`.
+
+## Adding an OUTCOME (folder `outcomes/`)
+
+Outcome pages are lighter than topic pages — they explain one concrete
+framework, robot, or system for a general audience (e.g. NEP+, NAIS, Axobotl).
+
+1. Copy an existing JSON, e.g. `outcomes/nep-plus.json`, to
+   `outcomes/my-outcome.json` and edit it. Fields:
+   `type`, `accent` ("plum" | "blue" | "teal"), `eyebrow`, `title`,
+   `subtitle`, `intro`, `why` (`{text}` — the "Why it matters" callout),
+   `highlights` (chips), `sections` (`[{title, text, image?}]`, **max 2
+   images render**), and `collaborators`
+   (`[{name, role, period, affiliation}]` — the collaborators table).
+   `heroImage` is used only for the home-page card and the listing, not on
+   the page itself. Optional card-only fields: `teaser` and `cardImage`.
+   Image paths are relative to `outcomes/`: `../img/...`.
+2. Run `python3 generate.py` → creates `outcomes/my-outcome.html` and rebuilds
+   `outcomes/index.html` (the "all outcomes" listing) automatically.
+3. **Show it in the home-page Outcomes carousel:** add the slug to
+   `outcomes/featured.json`:
 
    ```json
-   { "featured": ["mythra", "nep-plus", "hcf"] }
+   { "featured": ["nep-plus", "nice", "axobotl"] }
    ```
 
    Order in this list = order in the carousel (most relevant first,
    3–5 recommended). `index.html` fetches this file at runtime, so no
-   regeneration and no HTML editing is needed. Topics not listed here are
-   still reachable from `research/index.html` ("More on Research" button).
+   regeneration and no HTML editing is needed. Outcomes not listed here are
+   still reachable from `outcomes/index.html` ("More on Research" button).
 
    `featured.json` is data, not a page — `generate.py` skips it.
 
@@ -107,9 +119,9 @@ or vision (e.g. Mythra, NEP+, HCF).
 
 | Section          | Controlled by                          | Needs regenerate? |
 |------------------|----------------------------------------|-------------------|
-| News             | `SITE_NEWS` array in `index.html`      | no                |
-| 01 Research      | `research/featured.json`               | no                |
-| 02 Projects      | `SITE_PROJECTS` array in `index.html`  | no                |
+| News             | `news/index.json` (generated)          | yes               |
+| Outcomes         | `outcomes/featured.json`               | no                |
+| Research Topics  | `SITE_PROJECTS` array in `index.html`  | no                |
 | Listing pages    | all JSON files in the folder           | yes (`generate.py`) |
 
 ## Fundings page
