@@ -311,7 +311,7 @@
         meta: "Inclusion, Empathy & Ethics by Design",
         title: "People-Centric AI & Robotics",
         description: "Developing human-centered robotic systems that enable natural collaboration, social intelligence, and responsible AI deployment aligned with human values and societal needs.",
-        img: "img/social.png",
+        img: "img/projects/social-mini.jpg",
         tags: ["Human-Robot Interaction", "Social Robotics", "Responsible AI"]
       },
       {
@@ -319,7 +319,7 @@
         meta: "Human-AI Symbiosis · Embodied Intelligence",
         title: "Embodied Agentic AI",
         description: "Beyond manipulation benchmarks: robots that reason, remember, and collaborate safely with humans in the physical and social world — augmenting people, not replacing them.",
-        img: "img/irex.png",
+        img: "img/projects/education-mini.jpg",
         tags: ["Embodied Agentic AI", "Human-AI Symbiosis", "Social Intelligence", "Shared Autonomy"]
       },
       {
@@ -327,8 +327,16 @@
         meta: "Human-Centered Manufacturing & AI Systems",
         title: "Industry 5.0",
         description: "Developing human-centered AI and robotics systems that understand people intentions, augment human capabilities, collaborate safely, and enhance productivity, well-being, and sustainability.",
-        img: "img/digital.png",
+        img: "img/projects/digital-mini.jpg",
         tags: ["Inclusive Manufacturing", "Human-Centred AI", "Sustainability"]
+      },
+      {
+        id: "shared-autonomy",
+        meta: "Shared Autonomy & Remote Operation",
+        title: "Shared Autonomy",
+        description: "Mobile robots run most of a delivery on their own, but human supervision is always needed — to resolve navigation problems, provide information, or talk with pedestrians and customers.",
+        img: "img/projects/shared-mini.jpg",
+        tags: ["Shared Autonomy", "Teleoperation", "Mobile Logistics"]
       }
     ];
   </script>
@@ -485,7 +493,7 @@
             <p class="meta text-faint">${item.date}</p>
           </div>
           <div class="relative shrink-0">
-            <img src="${item.img}" alt="" loading="lazy" class="w-[86px] h-[86px] rounded-2xl object-cover">
+            <img src="${item.img}" alt="" loading="lazy" class="w-[150px] aspect-[3/2] rounded-2xl object-cover">
             <span class="absolute -top-2 right-0 bg-blue text-white text-[9px] font-bold tracking-wider rounded-full px-2 py-0.5">
               ${chip}
             </span>

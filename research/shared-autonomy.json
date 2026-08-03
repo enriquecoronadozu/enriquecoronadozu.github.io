@@ -1,0 +1,54 @@
+{
+  "type": "Project",
+  "accent": "teal",
+  "eyebrow": "Shared Autonomy & Remote Operation",
+  "title": "Shared Autonomy",
+  "subtitle": "Robots that work on their own — and know when to ask a human for help",
+  "heroImage": "../img/projects/shared.jpg",
+  "intro": "While retail, logistics and other service robots are designed to operate autonomously during most of a transportation and manipulation task, human supervision and intervention will always be required. A remote operator may need to resolve navigation problems, provide information, or communicate with pedestrians and customers.",
+  "stats": [
+    {
+      "value": "Active",
+      "label": "Status"
+    },
+    {
+      "value": "3",
+      "label": "Core Themes"
+    }
+  ],
+  "vision": {
+    "text": "Full autonomy is not the goal — dependable service is. We envision fleets where robots handle the routine kilometres by themselves and hand over gracefully at the moments that need human judgement: an unexpected obstacle, an ambiguous instruction, a person who needs an answer. The operator stops being a driver and becomes a supervisor whose attention is spent only where it truly matters.",
+    "image": "../img/projects/t_shared.jpg"
+  },
+  "activities": [
+    {
+      "title": "Knowing When to Ask for Help",
+      "text": "Giving robots the self-awareness to recognise the limits of their own competence — uncertain perception, blocked routes, unfamiliar situations — and to escalate to a remote operator before failing, rather than after.",
+      "image": "../img/projects/t_teleop.jpg"
+    },
+    {
+      "title": "Intuitive Remote Intervention",
+      "text": "Interfaces that let an operator understand a remote situation in seconds and act with confidence, combining live context, gesture- and language-based control, and immersive views so that taking over feels natural instead of stressful.",
+      "image": "../img/projects/telesign.jpg"
+    },
+    {
+      "title": "Communicating with People Around the Robot",
+      "text": "Supporting the social side of the task: answering pedestrians and customers, signalling intent clearly on shared sidewalks and in public spaces, and letting a remote operator step into the conversation when the robot cannot resolve it alone.",
+      "image": "../img/projects/interaction2.jpg"
+    }
+  ],
+  "publications": [
+    {
+      "title": "TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework",
+      "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
+      "date": "2025",
+      "href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
+    },
+    {
+      "title": "Integrating virtual, mixed, and augmented reality to human–robot interaction applications using game engines: A brief review of accessible software tools and frameworks",
+      "venue": "Applied Sciences",
+      "date": "2023",
+      "href": "https://www.mdpi.com/2076-3417/13/3/1292"
+    }
+  ]
+}

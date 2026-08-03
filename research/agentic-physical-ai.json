@@ -4,7 +4,7 @@
   "eyebrow": "Human-AI Symbiosis · Embodied Intelligence",
   "title": "Embodied Agentic AI",
   "subtitle": "Robots that reason, adapt, and collaborate safely with humans in the physical and social world",
-  "heroImage": "../img/irex.png",
+  "heroImage": "../img/projects/education.jpg",
   "intro": "Today's robots excel at structured sensorimotor tasks but struggle with open-ended, long-horizon activities that demand common sense, memory, social understanding, and meaningful human-robot collaboration. Embodied Agentic AI is the next frontier — and we approach it from the human side.",
   "stats": [
     {
@@ -22,7 +22,7 @@
   ],
   "vision": {
     "text": "Improving physical dexterity alone offers limited societal value: people rarely care whether a robot can fold a towel 10% faster, perform acrobatic maneuvers, or manipulate objects with superhuman precision. The true value of embodied intelligence lies beyond manipulation benchmarks — in addressing unmet human needs, augmenting human capabilities rather than replacing them, and improving well-being. We envision embodied agents as partners in a genuine human-AI symbiosis: machines that understand the people they work with, and people who can trust the machines they work alongside.",
-    "image": "../img/interaction.png"
+    "image": "../img/projects/interaction.jpg"
   },
   "activities": [
     {
@@ -32,12 +32,12 @@
         {
           "title": "Multimodal Perception of Intent and Unmet Needs",
           "text": "Combining vision, speech, gesture, and activity signals so embodied agents can infer what people are trying to do and what they actually need — including needs they never state out loud. The goal is anticipation grounded in evidence, not guesswork.",
-          "image": "../img/hri.png"
+          "image": "../img/projects/hri.jpg"
         },
         {
           "title": "Real-Time Conversational Models",
           "text": "Conversational agents that keep up with the pace and messiness of real interaction: interruptions, clarifications, and shifting goals. Dialogue becomes a continuous channel for understanding people, not just a command interface.",
-          "image": "../img/interaction.png"
+          "image": "../img/projects/interaction.jpg"
         }
       ]
     },
@@ -48,12 +48,12 @@
         {
           "title": "Persistent, Dynamic World Models",
           "text": "Agents that remember how a space is organized, used, and by whom — and track how situations evolve over hours, days, and weeks. Reasoning happens over a living model of the world, not a single-frame snapshot.",
-          "image": "../img/digital.png"
+          "image": "../img/projects/digital.jpg"
         },
         {
           "title": "Social and Temporal Grounding",
           "text": "Integrating social context — roles, routines, norms, and relationships — into the world model, so plans and actions make sense in homes, workplaces, and public spaces, not only in controlled laboratory conditions.",
-          "image": "../img/social.png"
+          "image": "../img/projects/social.jpg"
         }
       ]
     },
@@ -64,12 +64,12 @@
         {
           "title": "Modular Orchestration Frameworks",
           "text": "Frameworks that seamlessly coordinate foundation models, memory, world models, communication, reasoning, planning, and robot capabilities. Modularity keeps each capability inspectable and replaceable — essential for systems people must be able to trust.",
-          "image": "../img/shared.png"
+          "image": "../img/projects/shared.jpg"
         },
         {
           "title": "Safe, Adaptive, Human-Centered Execution",
           "text": "Execution that adapts to people rather than forcing people to adapt to robots: legible behavior, graceful recovery from failure, and safety in the physical and social world — designed into the architecture, not added as an afterthought.",
-          "image": "../img/RAR.png"
+          "image": "../img/projects/RAR.jpg"
         }
       ]
     }

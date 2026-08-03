@@ -4,7 +4,7 @@
   "eyebrow": "Human-Centred AI & Sustainable Industry",
   "title": "Industry 5.0",
   "subtitle": "Inclusive and sustainable manufacturing through human-centred AI and robotics",
-  "heroImage": "../img/digital.png",
+  "heroImage": "../img/projects/digital.jpg",
   "intro": "Industry 5.0 focuses on developing human-centred AI and robotic systems for manufacturing environments, where digital twins, shared autonomy, and collaborative intelligence enhance work performance, safety, and ergonomics.",
   "stats": [
     {
@@ -18,18 +18,18 @@
   ],
   "vision": {
     "text": "Enable manufacturing ecosystems where humans and intelligent systems collaborate through digital twins, shared autonomy, ergonomic optimization, and cognitive augmentation.",
-    "image": "../img/twin.png"
+    "image": "../img/projects/twin.jpg"
   },
   "activities": [
     {
       "title": "Collaborative Digital Twins",
       "text": "Designing AI and robotics systems that support workers in production environments through adaptive assistance, digitalization of humans, robots, and environments, ergonomic optimization, shared autonomy, and cognitive augmentation.",
-      "image": "../img/collabtwins.png"
+      "image": "../img/projects/collabtwins.jpg"
     },
     {
       "title": "Multimodal Interaction",
       "text": "Developing intuitive multimodal interfaces for human-robot collaboration in manufacturing, integrating gesture recognition and voice commands to improve safety, efficiency, and user experience.",
-      "image": "../img/gestures.png"
+      "image": "../img/projects/gestures.jpg"
     }
   ],
   "publications": [

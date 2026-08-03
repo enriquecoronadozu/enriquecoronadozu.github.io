@@ -4,7 +4,7 @@
   "eyebrow": "Human-Robot Collaboration & Responsible AI",
   "title": "People-Centric AI & Robotics",
   "subtitle": "Designing embodied intelligent systems that prioritize human needs, safety, and collective societal value",
-  "heroImage": "../img/social.png",
+  "heroImage": "../img/projects/social.jpg",
   "intro": "People-Centric AI & Robotics moves beyond optimizing technology or individual user experience toward innovation that serves communities and society. It keeps humans at the center of decision-making across the full lifecycle of a system \u2014 design, deployment, and governance \u2014 ensuring transparency, trust, and meaningful collaboration between people and machines.",
   "stats": [
     {
@@ -18,23 +18,23 @@
   ],
   "vision": {
     "text": "Create AI and robotic systems that enhance human capabilities while preserving autonomy, dignity, and social well-being \u2014 shifting the focus from individual users to communities, diverse stakeholders, and long-term societal outcomes.",
-    "image": "../img/vision1.png"
+    "image": "../img/projects/vision1.jpg"
   },
   "activities": [
     {
       "title": "Social Robotics",
       "text": "Developing socially intelligent robots that interact naturally with diverse users in real-world settings, combining human-centred design, adaptive behaviour, and transparent communication to build trust and support meaningful collaboration.",
-      "image": "../img/interaction2.png"
+      "image": "../img/projects/interaction2.jpg"
     },
     {
       "title": "Human–Robot Interaction in the Wild",
       "text": "Investigating how people interact with robots in everyday environments through real-world deployments and longitudinal studies. Developing robots that adapt to diverse users, contexts, and social norms while enabling natural and meaningful interactions.",
-      "image": "../img/rize.png"
+      "image": "../img/projects/rize.jpg"
     },
     {
       "title": "Responsible AI & Innovation",
       "text": "Ensuring the ethical and safe deployment of Physical AI by conducting participatory design workshops integrating societal values into the development and evaluation of robotic systems, in alignment with the UN Sustainable Development Goals.",
-      "image": "../img/pd_ex.png"
+      "image": "../img/projects/pd_ex.jpg"
     }
   ],
   "publications": [

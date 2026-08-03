@@ -4,7 +4,7 @@
   "eyebrow": "Robot Navigation · Foundation Models",
   "title": "NAIS",
   "subtitle": "Robots that understand \"I'm thirsty\" — and figure out where to go",
-  "heroImage": "../img/NAIS.png",
+  "heroImage": "../img/outcomes/NAIS.jpg",
   "teaser": "A ROS 2 framework that lets mobile robots build a live map of meaning — objects, rooms, relations — and navigate from natural requests like \"I'm thirsty\".",
   "intro": "Tell today's robots \"go to coordinates 3.2, 5.7\" and they will oblige. Tell them \"I'm thirsty\" and they are lost. NAIS (Navigation AI Impulse by Scene Graph) closes that gap: it is a modular ROS 2 framework that lets a mobile robot build a live map of meaning — which objects are in which rooms, and how they relate — and use it to act on everyday human requests.",
   "why": {
@@ -20,12 +20,12 @@
     {
       "title": "A map of meaning, not just geometry",
       "text": "While exploring, the robot combines classical SLAM mapping with a dynamic scene graph: a living diagram of objects inside rooms, and rooms inside buildings. Vision-language models describe what the camera sees in open vocabulary — no fixed list of allowed objects — while language models infer the spatial relations between them. The map updates continuously, in real time.",
-      "image": "../img/NAIS.png"
+      "image": "../img/outcomes/NAIS.jpg"
     },
     {
       "title": "From \"I'm thirsty\" to a navigation plan",
       "text": "When a person makes a request, a language model interprets the intent and searches the scene graph for a sensible target — a cup, a water dispenser — then hands the goal to the classical planner that drives the robot there safely. Demonstrated on a TurtleBot 4 in real office environments, NAIS handles context-dependent commands without manual configuration.",
-      "image": "../img/combini.png"
+      "image": "../img/projects/combini.jpg"
     },
     {
       "title": "Modular and open by design",
