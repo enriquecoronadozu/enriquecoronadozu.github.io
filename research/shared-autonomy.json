@@ -3,52 +3,37 @@
   "accent": "teal",
   "eyebrow": "Shared Autonomy & Remote Operation",
   "title": "Shared Autonomy",
-  "subtitle": "Robots that work on their own — and know when to ask a human for help",
+  "subtitle": "Robots that empower, rather than replace",
   "heroImage": "../img/projects/shared.jpg",
   "intro": "While retail, logistics and other service robots are designed to operate autonomously during most of a transportation and manipulation task, human supervision and intervention will always be required. A remote operator may need to resolve navigation problems, provide information, or communicate with pedestrians and customers.",
-  "stats": [
-    {
-      "value": "Active",
-      "label": "Status"
-    },
-    {
-      "value": "3",
-      "label": "Core Themes"
-    }
-  ],
   "vision": {
-    "text": "Full autonomy is not the goal — dependable service is. We envision fleets where robots handle the routine kilometres by themselves and hand over gracefully at the moments that need human judgement: an unexpected obstacle, an ambiguous instruction, a person who needs an answer. The operator stops being a driver and becomes a supervisor whose attention is spent only where it truly matters.",
-    "image": "../img/projects/t_shared.jpg"
+    "text": "Our goal is not to remove people from the process. It is to build technology that respect the right of every person to have a work that is meaningful, satisfying, and recognized. While robots could take tasks that are repetitive, dirty, heavy, or unsafe. People should keep the parts that need judgment, care, and contact with others. The objetive is to build simple and low-cost tools that allow people to work remotely, and to open these jobs to more people — including those who are often left out.",
+    "image": "../img/projects/combini.jpg"
   },
   "activities": [
     {
-      "title": "Knowing When to Ask for Help",
-      "text": "Giving robots the self-awareness to recognise the limits of their own competence — uncertain perception, blocked routes, unfamiliar situations — and to escalate to a remote operator before failing, rather than after.",
-      "image": "../img/projects/t_teleop.jpg"
+      "title": "Getting Unstuck Without Stopping the Line",
+      "text": "Robots that pick parts out of a bin use suction grippers, which only work when a part happens to lie flat side up. When none does, everything halts and someone has to walk over and shake the bin. We develop a VR system where a remote person gives one quick instruction on how to nudge the parts, and the robot works out and performs the motion itself.",
+      "image": "../img/projects/binpick.jpg"
     },
     {
-      "title": "Intuitive Remote Intervention",
-      "text": "Interfaces that let an operator understand a remote situation in seconds and act with confidence, combining live context, gesture- and language-based control, and immersive views so that taking over feels natural instead of stressful.",
+      "title": "Controlling a Robot with Your Hands",
+      "text": "Remote controlling a robot normally means a joystick, VR/AR headsets, special training and settings, which leaves many people out. We build <strong class=\"text-ink\">TeleSign</strong>, which reads hand gestures through an ordinary camera, so a robot arm can be guided by signing to it: no additional or expensive hardware, and accessible for different users.",
       "image": "../img/projects/telesign.jpg"
-    },
-    {
-      "title": "Communicating with People Around the Robot",
-      "text": "Supporting the social side of the task: answering pedestrians and customers, signalling intent clearly on shared sidewalks and in public spaces, and letting a remote operator step into the conversation when the robot cannot resolve it alone.",
-      "image": "../img/projects/interaction2.jpg"
     }
   ],
   "publications": [
+    {
+      "title": "Cyber-Physical-Human Systems for Error Recovery in a Bin-Picking Task",
+      "venue": "Journal of Robotics and Mechatronics, 37(2), pp. 456–465",
+      "date": "2025",
+      "href": "https://doi.org/10.20965/jrm.2025.p0456"
+    },
     {
       "title": "TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework",
       "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
       "date": "2025",
       "href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
-    },
-    {
-      "title": "Integrating virtual, mixed, and augmented reality to human–robot interaction applications using game engines: A brief review of accessible software tools and frameworks",
-      "venue": "Applied Sciences",
-      "date": "2023",
-      "href": "https://www.mdpi.com/2076-3417/13/3/1292"
     }
   ]
 }

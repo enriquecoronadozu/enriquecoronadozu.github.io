@@ -6,19 +6,9 @@
   "subtitle": "Designing embodied intelligent systems that prioritize human needs, safety, and collective societal value",
   "heroImage": "../img/projects/social.jpg",
   "intro": "People-Centric AI & Robotics moves beyond optimizing technology or individual user experience toward innovation that serves communities and society. It keeps humans at the center of decision-making across the full lifecycle of a system \u2014 design, deployment, and governance \u2014 ensuring transparency, trust, and meaningful collaboration between people and machines.",
-  "stats": [
-    {
-      "value": "Active",
-      "label": "Status"
-    },
-    {
-      "value": "3",
-      "label": "Core Areas"
-    }
-  ],
   "vision": {
     "text": "Create AI and robotic systems that enhance human capabilities while preserving autonomy, dignity, and social well-being \u2014 shifting the focus from individual users to communities, diverse stakeholders, and long-term societal outcomes.",
-    "image": "../img/projects/vision1.jpg"
+    "image": "../img/projects/vision1.png"
   },
   "activities": [
     {
@@ -38,18 +28,7 @@
     }
   ],
   "publications": [
-    {
-      "title": "From Large Language Models to Agentic AI in Industry 5.0 and the Post-ChatGPT Era: A Socio-Technical Framework and Review on Human–Robot Collaboration",
-      "venue": "Robotics",
-      "date": "2026",
-      "href": "https://www.mdpi.com/2218-6581/15/3/58"
-    },
-    {
-      "title": "TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework",
-      "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
-      "date": "2025",
-      "href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
-    },
+
     {
       "title": "Robots for Well-being: Design and Integration of a Low-Cost Social Robot Prototype for Promoting Healthy Habits",
       "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",

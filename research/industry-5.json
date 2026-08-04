@@ -1,61 +1,57 @@
 {
-  "type": "Project",
-  "accent": "green",
-  "eyebrow": "Human-Centred AI & Sustainable Industry",
-  "title": "Industry 5.0",
-  "subtitle": "Inclusive and sustainable manufacturing through human-centred AI and robotics",
-  "heroImage": "../img/projects/digital.jpg",
-  "intro": "Industry 5.0 focuses on developing human-centred AI and robotic systems for manufacturing environments, where digital twins, shared autonomy, and collaborative intelligence enhance work performance, safety, and ergonomics.",
-  "stats": [
-    {
-      "value": "Active",
-      "label": "Status"
-    },
-    {
-      "value": "2",
-      "label": "Core Themes"
-    }
-  ],
-  "vision": {
-    "text": "Enable manufacturing ecosystems where humans and intelligent systems collaborate through digital twins, shared autonomy, ergonomic optimization, and cognitive augmentation.",
-    "image": "../img/projects/twin.jpg"
-  },
-  "activities": [
-    {
-      "title": "Collaborative Digital Twins",
-      "text": "Designing AI and robotics systems that support workers in production environments through adaptive assistance, digitalization of humans, robots, and environments, ergonomic optimization, shared autonomy, and cognitive augmentation.",
-      "image": "../img/projects/collabtwins.jpg"
-    },
-    {
-      "title": "Multimodal Interaction",
-      "text": "Developing intuitive multimodal interfaces for human-robot collaboration in manufacturing, integrating gesture recognition and voice commands to improve safety, efficiency, and user experience.",
-      "image": "../img/projects/gestures.jpg"
-    }
-  ],
-  "publications": [
-    {
-      "title": "TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework",
-      "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
-      "date": "2025",
-      "href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
-    },
-    {
-      "title": "A path to industry 5.0 digital twins for human–robot collaboration by bridging NEP+ and ROS",
-      "venue": "Robotics",
-      "date": "2024",
-      "href": "https://www.mdpi.com/2218-6581/13/2/28"
-    },
-    {
-      "title": "Integrating virtual, mixed, and augmented reality to human–robot interaction applications using game engines: A brief review of accessible software tools and frameworks",
-      "venue": "Applied Sciences",
-      "date": "2023",
-      "href": "https://www.mdpi.com/2076-3417/13/3/1292"
-    },
-    {
-      "title": "Gesture-based robot control: Design challenges and evaluation with humans",
-      "venue": "IEEE International Conference on Robotics & Automation (ICRA)",
-      "date": "2017",
-      "href": "https://ieeexplore.ieee.org/abstract/document/7989321"
-    }
-  ]
+"type": "Project",
+"accent": "green",
+"eyebrow": "Human-Centered AI & Sustainable Manufacturing",
+"title": "Industry 5.0",
+"subtitle": "Building a more human-centred, sustainable, and intelligent future for manufacturing",
+"heroImage": "../img/projects/digital.jpg",
+"intro": "Industry 5.0 puts people at the centre of manufacturing. It combines human skills with AI, robotics, and digital technologies to create safer, more sustainable, and more inclusive workplaces.",
+"vision": {
+"text": "Build the future of production environments where people and intelligent machines work together naturally, using digital twins, collaborative robots, and immersive interfaces to improve safety, ergonomics, adaptability, and sustainability",
+"image": "../img/projects/twin.jpg"
+},
+"activities": [
+{
+"title": "Collaborative Digital Twins",
+"text": "Creating digital representations of people, robots, and workplaces to improve collaboration, safety, ergonomics, and decision-making in manufacturing.",
+"image": "../img/projects/collabtwins.jpg"
+},
+{
+"title": "Natural Human–Robot Interaction",
+"text": "Developing simple and intuitive ways for people to communicate with robots through gestures, voice, and immersive technologies.",
+"image": "../img/projects/gestures.jpg"
+}
+],
+"publications": [
+{
+"title": "TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework",
+"venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
+"date": "2025",
+"href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
+},
+{
+"title": "ROS-Compatible Robotics Simulators for Industry 4.0 and Industry 5.0: A Systematic Review of Trends and Technologies",
+"venue": "Applied Sciences, 15(15), 8637",
+"date": "2025",
+"href": "https://doi.org/10.3390/app15158637"
+},
+{
+"title": "A path to industry 5.0 digital twins for human–robot collaboration by bridging NEP+ and ROS",
+"venue": "Robotics",
+"date": "2024",
+"href": "https://www.mdpi.com/2218-6581/13/2/28"
+},
+{
+"title": "Integrating virtual, mixed, and augmented reality to human–robot interaction applications using game engines: A brief review of accessible software tools and frameworks",
+"venue": "Applied Sciences",
+"date": "2023",
+"href": "https://www.mdpi.com/2076-3417/13/3/1292"
+},
+{
+"title": "Evaluating quality in human-robot interaction: A systematic search and classification of performance and human-centered factors, measures and metrics towards an Industry 5.0",
+"venue": "Journal of Manufacturing Systems (Elsevier)",
+"date": "2022",
+"href": "../publications.html"
+}
+]
 }
