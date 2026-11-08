@@ -3,6 +3,7 @@
   "fundings": [
     {
       "title": "Responsible Agentic Robotics, Robots Coexisting with Human Society",
+      "visible": false,
       "program": "FRONTia · AIST-led Exploratory Track · Agents",
       "period": "",
       "status": "active",

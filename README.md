@@ -41,6 +41,7 @@ shared assets, and generated HTML through the existing GitHub Pages process.
 | Research directions | `research/<slug>.json` |
 | Outcomes, conceptual frameworks, technical frameworks, robots | `outcomes/<slug>.json` |
 | Publications and funding records | `publications.json`, `fundings.json` |
+| Hide or restore a funding entry | Set its `visible` field to `false` or `true` in `fundings.json`, then regenerate |
 | Original colors and fonts | `js/theme.js` |
 | Shared original styles | `assets/site.css` |
 | Shared menu and footer markup | `templates/header.html`, `templates/footer.html` |

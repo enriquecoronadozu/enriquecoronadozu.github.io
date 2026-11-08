@@ -155,7 +155,7 @@ def build(config, collections):
         raise ValueError('publications.json must contain a list')
     if not isinstance(funding_document, dict) or not isinstance(funding_document.get('fundings'), list):
         raise ValueError('fundings.json must contain a fundings list')
-    fundings = funding_document['fundings']
+    fundings = [item for item in funding_document['fundings'] if item.get('visible', True)]
     validate_media(fundings, '')
     about = read_json(ROOT / 'about.json')
     validate_media(about, '')

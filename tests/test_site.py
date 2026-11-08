@@ -51,6 +51,10 @@ class SiteChecks(unittest.TestCase):
         funding = json.loads((ROOT / 'fundings.json').read_text(encoding='utf-8'))['fundings']
         result = run('fundings.html')
         for item in funding:
+            if item.get('visible') is False:
+                self.assertNotIn(item['title'], result['nodes']['fundings-list']['innerHTML'])
+                self.assertNotIn(item['title'], (ROOT / 'fundings.html').read_text(encoding='utf-8'))
+                continue
             for key in ('title', 'description', 'objective', 'image'):
                 self.assertIn(item[key], result['nodes']['fundings-list']['innerHTML'])
         for item in funding:
