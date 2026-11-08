@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fundings — Enrique Coronado</title>
+  <title>Funding — Enrique Coronado</title>
   <meta name="description"
-    content="Major international research fundings acquired — objectives, participating universities, and funding agencies.">
+    content="Major international research funding acquired — objectives, participating universities, and funding agencies.">
 
   <!-- ============================================================
        FUNDINGS PAGE
@@ -15,11 +15,13 @@
        change fundings; no HTML editing needed. Fields per funding:
          title        project / grant name
          program      funding program or scheme (blue eyebrow line)
-         period       e.g. "2024–2027"
+         period       optional, e.g. "2024–2027"; empty hides unknown dates
          status       "active" | "completed"  (badge on the image)
          description  1-2 sentences: what the project is
          objective    1-2 sentences: the goal (highlighted callout)
+         objectiveLabel optional callout heading; defaults to "Objective"
          image        single explanatory image (add yours manually)
+         imageAlt     optional alternative text for a representative illustration
          universities [ "..." ]  participating universities
          agencies     [ "..." ]  funding agencies / sponsors
          amount       optional, e.g. "€2.5M" — "" hides it
@@ -29,7 +31,8 @@
          results      optional top results (prizes, articles,
                       workshops): [{ type, text, href }] — href ""
                       renders the result without a link
-       Preview needs a local server (fetch fails on file://):
+       Content is included during generation; local HTML viewing is supported.
+       Optional server preview:
          python3 -m http.server  ->  http://localhost:8000
        ============================================================ -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,48 +41,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .card-glow { box-shadow: 0 0 44px rgba(255, 255, 255, 0.28); }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/fundings.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -87,20 +54,20 @@
   <!-- NAVIGATION — same bar as index.html -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="fundings.html" class="text-blue">Fundings</a>
-        <a href="interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="about.html" class="hover:text-blue transition-colors">About</a>
+<a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="news.html" class="hover:text-blue transition-colors">News</a>
+<a href="fundings.html" class="text-blue" aria-current="page">Funding</a>
+<a href="interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -109,29 +76,26 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="about.html" class="hover:text-ink">About</a>
-        <a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="research/index.html" class="hover:text-ink">Research</a>
-        <a href="publications.html" class="hover:text-ink">Publications</a>
-        <a href="news.html" class="hover:text-ink">News</a>
-        <a href="fundings.html" class="text-blue">Fundings</a>
-        <a href="interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="about.html" class="hover:text-ink">About</a>
+<a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="research/index.html" class="hover:text-ink">Research</a>
+<a href="publications.html" class="hover:text-ink">Publications</a>
+<a href="news.html" class="hover:text-ink">News</a>
+<a href="fundings.html" class="text-blue" aria-current="page">Funding</a>
+<a href="interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="js/navigation.js" defer></script>
+
 
   <main class="max-w-site mx-auto px-5 py-10 md:py-16">
 
     <!-- Header -->
     <header class="mb-10 md:mb-14">
-      <p class="meta text-faint mb-4">
-        <a href="index.html" class="hover:text-ink">Home</a> /
-        <span class="text-blue">Fundings</span>
-      </p>
       <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.05]">
-        Research <span class="text-blue">Fundings</span>
+        Research <span class="text-blue">Funding</span>
       </h1>
       <p class="mt-6 text-lg md:text-xl text-body leading-relaxed max-w-3xl">
         Major international funding acquired to advance responsible physical and agentic AI —
@@ -141,7 +105,7 @@
 
     <!-- Filters -->
     <div id="funding-filters" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium mb-10" role="group"
-      aria-label="Filter fundings">
+      aria-label="Filter funding">
       <button data-status="all" aria-pressed="true"
         class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
       <button data-status="active" aria-pressed="false"
@@ -162,20 +126,13 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">AIST · National Institute of Advanced Industrial Science and Technology</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
 
+
   <!-- BEHAVIOR — content comes from fundings.json; edit that file, not this one -->
   <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
     // ---------- Funding cards (data from fundings.json) ----------
     let FUNDINGS = [];
     let currentStatus = 'all';
@@ -208,7 +165,7 @@
       return `
         <div>
           <p class="meta text-faint mb-2">Core Pillars</p>
-          <div class="grid sm:grid-cols-${Math.min(pillars.length, 3)} gap-3">${cells}</div>
+          <div class="grid sm:grid-cols-${pillars.length === 4 ? 2 : Math.min(pillars.length, 3)} gap-3">${cells}</div>
         </div>`;
     }
 
@@ -253,7 +210,7 @@
         <div class="grid lg:grid-cols-3">
           <div class="p-7 md:p-10 flex items-start justify-center ${flip ? 'lg:order-last' : ''}">
             <div class="relative w-full max-w-xs">
-              <img src="${f.image}" alt="${f.title}" loading="lazy"
+              <img src="${f.image}" alt="${f.imageAlt || f.title}" loading="lazy"
                 class="w-full aspect-[4/3] object-cover rounded-2xl card-glow bg-white">
               ${statusBadge(f.status)}
             </div>
@@ -261,13 +218,13 @@
           <div class="lg:col-span-2 p-7 md:p-10 ${flip ? 'lg:pr-0' : 'lg:pl-0'} flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
               <p class="meta text-blue">${f.program}</p>
-              <p class="meta text-faint">${f.period}</p>
+              ${f.period ? `<p class="meta text-faint">${f.period}</p>` : ''}
             </div>
             <h2 class="display font-semibold text-2xl md:text-3xl leading-snug">${f.title}</h2>
             <p class="text-body text-[15px] leading-relaxed">${f.description}</p>
 
             <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-5 py-4">
-              <p class="meta text-blue-deep mb-1">Objective</p>
+              <p class="meta text-blue-deep mb-1">${f.objectiveLabel || 'Objective'}</p>
               <p class="text-ink text-[15px] leading-relaxed">${f.objective}</p>
             </div>
 
@@ -280,10 +237,10 @@
                 <p class="meta text-faint mb-2">Participating Universities &amp; Institutes</p>
                 <div class="flex flex-wrap gap-2">${(f.universities || []).map(u => chip(u)).join('')}</div>
               </div>
-              <div>
+              ${(f.agencies || []).length || f.amount ? `<div>
                 <p class="meta text-faint mb-2">Funding Agencies</p>
                 <div class="flex flex-wrap gap-2">${(f.agencies || []).map(a => chip(a, true)).join('')}${amount}</div>
-              </div>
+              </div>` : ''}
               ${link}
             </div>
           </div>
@@ -297,7 +254,7 @@
         : FUNDINGS.filter(f => f.status === currentStatus);
       listEl.innerHTML = items.length
         ? items.map(fundingCard).join('')
-        : `<p class="py-16 text-center text-faint">No fundings found.</p>`;
+        : `<p class="py-16 text-center text-faint">No funding projects found.</p>`;
     }
 
     filtersEl.addEventListener('click', (e) => {
@@ -313,20 +270,81 @@
       renderFundings();
     });
 
-    // Load fundings.json (requires HTTP — fetch fails on file://).
-    async function loadFundings() {
-      try {
-        const res = await fetch('fundings.json');
-        if (!res.ok) throw new Error('Could not load fundings.json');
-        FUNDINGS = (await res.json()).fundings || [];
-        renderFundings();
-      } catch (err) {
-        console.error(err);
-        listEl.innerHTML =
-          `<p class="py-16 text-center text-faint">Fundings could not be loaded — check fundings.json (and use a local server).</p>`;
+    // Included by the generator; no runtime JSON request is needed.
+    FUNDINGS = [
+  {
+    "title": "Responsible Agentic Robotics, Robots Coexisting with Human Society",
+    "program": "FRONTia · AIST-led Exploratory Track · Agents",
+    "period": "",
+    "status": "active",
+    "description": "Within FRONTia's AIST-led Exploratory Track, the Agents area investigates multimodal AI agents capable of operating in both real and virtual spaces, with the possibility of interpreting even unspoken needs. It connects reasoning about environments, understanding human, social, and environmental context, and cooperation between agents to support human needs in a context-aware, efficient, inclusive, socially acceptable, and sustainable way.",
+    "objectiveLabel": "Research focus",
+    "objective": "Develop responsible agentic robotics systems able to coexist with people in human environments, connecting multimodal understanding and context-aware action with human-centered interaction and sensitivity to needs that people may not explicitly express.",
+    "image": "img/projects/concept_ai.jpg",
+    "imageAlt": "Illustration of a person, a robot, and a semantic map of an everyday environment",
+    "universities": [
+      "AIST — National Institute of Advanced Industrial Science and Technology (Japan)",
+      "Osaka University (Japan)"
+    ],
+    "agencies": [],
+    "amount": "",
+    "href": "https://frontia-ai.go.jp/en/",
+    "pillars": [
+      {
+        "title": "Real and Virtual Environments",
+        "text": "Model environments to support multimodal agents acting across physical and digital spaces."
+      },
+      {
+        "title": "Human, Social \u0026 Environmental Context",
+        "text": "Understand people, social relationships, and environmental conditions to connect agent behavior with human needs."
+      },
+      {
+        "title": "Cooperative Agents",
+        "text": "Explore coordination and cooperation among agents in large-scale systems."
+      },
+      {
+        "title": "Unspoken Needs",
+        "text": "Investigate how agents can interpret needs that people do not state explicitly."
       }
-    }
-    loadFundings();
+    ],
+    "results": []
+  },
+  {
+    "title": "CHARISM — Japan-UK Centre for Human-Oriented AI and Robotics in Inclusive and Sustainable Manufacturing",
+    "program": "JST ASPIRE · EPSRC — Japan-UK Joint Call on Artificial Intelligence and Information",
+    "period": "2026–2030",
+    "status": "active",
+    "description": "A five-year Japan-UK research centre exploring how intelligent machines and people can collaborate in manufacturing. CHARISM combines AI, robotics, and data science to support production that is flexible and low-waste while keeping workers — their capabilities, wellbeing, and rights — at the centre of the factory of the future.",
+    "objective": "Transform how AI and robotics are used in manufacturing: moving beyond automation that replaces people toward hybrid human-machine collaboration that makes industry more inclusive and sustainable.",
+    "image": "img/projects/digital.jpg",
+    "universities": [
+      "University of Birmingham (UK)",
+      "AIST — National Institute of Advanced Industrial Science and Technology (Japan)"
+    ],
+    "agencies": [
+      "JST — ASPIRE Program (Japan)",
+      "EPSRC — Engineering and Physical Sciences Research Council (UK)"
+    ],
+    "amount": "",
+    "href": "https://www.birmingham.ac.uk/news/2026/japan-uk-ai-research-funded-to-advance-human-centred-ai-and-data-science",
+    "pillars": [
+      {
+        "title": "Hybrid Collective Intelligence",
+        "text": "AI-human coordination that enables flexible, low-waste production — machines and people deciding together, not machines deciding alone."
+      },
+      {
+        "title": "Measuring Human Wellbeing",
+        "text": "Tracking the mental and physical wellbeing of workers in human-AI work environments, making wellbeing a first-class engineering metric."
+      },
+      {
+        "title": "Ethics and Trust",
+        "text": "Designing AI systems that are explainable, fair, and responsive, so trust between people and intelligent machines can be earned and verified."
+      }
+    ],
+    "results": []
+  }
+];
+    renderFundings();
   </script>
 </body>
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Innovator 5.0: the R+SED model</title>
+  <desc id="desc">Science, Engineering, Design and Responsibility connect throughout people-centred research. Desirability, feasibility, viability and ethicality are considered together.</desc>
+  <rect width="960" height="600" rx="24" fill="#f4f6fb"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <text x="480" y="55" fill="#16233f" font-size="30" font-weight="600">Innovator 5.0</text>
+    <text x="480" y="84" fill="#4b5568" font-size="15">Four connected domains of research and innovation</text>
+    <g fill="none" stroke="#b9c7d9" stroke-width="3"><path d="M310 195L480 300L650 195M310 405L480 300L650 405"/><circle cx="480" cy="300" r="106" stroke-dasharray="5 8"/></g>
+    <g fill="white" stroke="#dde2ec" stroke-width="2"><rect x="70" y="125" width="285" height="130" rx="20"/><rect x="605" y="125" width="285" height="130" rx="20"/><rect x="70" y="345" width="285" height="130" rx="20"/><rect x="605" y="345" width="285" height="130" rx="20"/></g>
+    <g fill="#1173bc"><text x="212" y="176" font-size="25" font-weight="600">Science</text><text x="747" y="176" font-size="25" font-weight="600">Engineering</text></g>
+    <g fill="#14555a"><text x="212" y="396" font-size="25" font-weight="600">Design</text><text x="747" y="396" font-size="25" font-weight="600">Responsibility</text></g>
+    <g fill="#4b5568" font-size="16"><text x="212" y="210">Questions · Evidence · Knowledge</text><text x="747" y="210">Systems · Reliability · Constraints</text><text x="212" y="430">People · Alternatives · Prototypes</text><text x="747" y="430">Inclusion · Reflection · Response</text></g>
+    <circle cx="480" cy="300" r="88" fill="#14555a"/>
+    <text x="480" y="288" fill="white" font-size="31" font-weight="600">R + SED</text>
+    <g fill="#bdefe1" font-size="16"><text x="480" y="320">People-centred</text><text x="480" y="343">research</text></g>
+    <rect x="115" y="516" width="730" height="48" rx="24" fill="#bff0fc"/>
+    <text x="480" y="546" fill="#16233f" font-size="16">Desirability · Feasibility · Viability · Ethicality</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Participatory design in human–robot interaction</title>
+  <desc id="desc">An editorial overview of sharing power, democratic collaboration, situated understanding, mutual learning, accessible making, and alternative technological futures. These foundations support people's influence over design.</desc>
+  <rect width="960" height="600" rx="24" fill="#f4f6fb"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <text x="480" y="55" fill="#16233f" font-size="30" font-weight="600">Participatory design in HRI</text>
+    <text x="480" y="85" fill="#4b5568" font-size="15">Design with the people a robotic system affects</text>
+    <g stroke="#b9c7d9" stroke-width="2" fill="none"><path d="M185 240V300H775V240M480 240V360M185 360V300M775 360V300"/></g>
+    <g fill="white" stroke="#dde2ec" stroke-width="2"><rect x="60" y="130" width="250" height="115" rx="20"/><rect x="355" y="130" width="250" height="115" rx="20"/><rect x="650" y="130" width="250" height="115" rx="20"/><rect x="60" y="355" width="250" height="115" rx="20"/><rect x="355" y="355" width="250" height="115" rx="20"/><rect x="650" y="355" width="250" height="115" rx="20"/></g>
+    <g fill="#1173bc" font-size="21" font-weight="600"><text x="185" y="174">Share power</text><text x="480" y="174">Collaborate</text><text x="775" y="174">Understand context</text><text x="185" y="399">Learn together</text><text x="480" y="399">Make accessible</text><text x="775" y="399">Explore alternatives</text></g>
+    <g fill="#4b5568" font-size="15"><text x="185" y="208">Influence over decisions</text><text x="480" y="208">Democratic participation</text><text x="775" y="208">Situated knowledge</text><text x="185" y="433">Learning in both directions</text><text x="480" y="433">Ways for people to create</text><text x="775" y="433">Different possible futures</text></g>
+    <rect x="280" y="274" width="400" height="52" rx="26" fill="#1173bc"/>
+    <text x="480" y="307" fill="white" font-size="20" font-weight="600">Meaningful influence over design</text>
+    <text x="480" y="535" fill="#14555a" font-size="18">Participation connects lived expertise with technological choices.</text>
+  </g>
+</svg>

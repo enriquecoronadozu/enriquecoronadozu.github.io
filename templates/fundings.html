@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funding — Enrique Coronado</title>
+  <meta name="description"
+    content="Major international research funding acquired — objectives, participating universities, and funding agencies.">
+
+  <!-- ============================================================
+       FUNDINGS PAGE
+       No content lives here: everything is loaded at runtime from
+       fundings.json (site root) — edit that file to add, remove, or
+       change fundings; no HTML editing needed. Fields per funding:
+         title        project / grant name
+         program      funding program or scheme (blue eyebrow line)
+         period       optional, e.g. "2024–2027"; empty hides unknown dates
+         status       "active" | "completed"  (badge on the image)
+         description  1-2 sentences: what the project is
+         objective    1-2 sentences: the goal (highlighted callout)
+         objectiveLabel optional callout heading; defaults to "Objective"
+         image        single explanatory image (add yours manually)
+         imageAlt     optional alternative text for a representative illustration
+         universities [ "..." ]  participating universities
+         agencies     [ "..." ]  funding agencies / sponsors
+         amount       optional, e.g. "€2.5M" — "" hides it
+         href         optional project/program link — "" hides it
+         pillars      optional core pillars of the project:
+                      [{ title, text }] — shown as a compact grid
+         results      optional top results (prizes, articles,
+                      workshops): [{ type, text, href }] — href ""
+                      renders the result without a link
+       Content is included during generation; local HTML viewing is supported.
+       Optional server preview:
+         python3 -m http.server  ->  http://localhost:8000
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
+
+
+</head>
+
+<body class="text-ink antialiased">
+
+  <!-- NAVIGATION — same bar as index.html -->
+  __HEADER__
+
+  <main class="max-w-site mx-auto px-5 py-10 md:py-16">
+
+    <!-- Header -->
+    <header class="mb-10 md:mb-14">
+      <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.05]">
+        Research <span class="text-blue">Funding</span>
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-body leading-relaxed max-w-3xl">
+        Major international funding acquired to advance responsible physical and agentic AI —
+        each project with its objective, partner universities, and funding agencies.
+      </p>
+    </header>
+
+    <!-- Filters -->
+    <div id="funding-filters" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium mb-10" role="group"
+      aria-label="Filter funding">
+      <button data-status="all" aria-pressed="true"
+        class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
+      <button data-status="active" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Active</button>
+      <button data-status="completed" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Completed</button>
+    </div>
+
+    <!-- Funding cards — rendered from fundings.json -->
+    <section id="fundings-list" class="space-y-8">
+      <div class="flex justify-center py-24" aria-label="Loading">
+        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
+      </div>
+    </section>
+
+  </main>
+
+  __FOOTER_HTML__
+
+  <!-- BEHAVIOR — content comes from fundings.json; edit that file, not this one -->
+  <script>
+    // ---------- Funding cards (data from fundings.json) ----------
+    let FUNDINGS = [];
+    let currentStatus = 'all';
+    const listEl = document.getElementById('fundings-list');
+    const filtersEl = document.getElementById('funding-filters');
+
+    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
+    const IDLE_FILTER = ['text-faint', 'hover:text-ink'];
+
+    function statusBadge(status) {
+      return status === 'active'
+        ? '<span class="absolute top-4 left-4 bg-lime text-ink meta rounded-full px-3 py-1.5">Active</span>'
+        : '<span class="absolute top-4 left-4 bg-white/80 text-body meta rounded-full px-3 py-1.5">Completed</span>';
+    }
+
+    function chip(label, accent) {
+      return accent
+        ? `<span class="meta text-blue bg-cyanfill/60 rounded-full px-3 py-1.5">${label}</span>`
+        : `<span class="meta text-body bg-line/60 rounded-full px-3 py-1.5">${label}</span>`;
+    }
+
+    // Core pillars: compact grid of the project's main research themes.
+    function pillarsBlock(pillars) {
+      if (!Array.isArray(pillars) || !pillars.length) return '';
+      const cells = pillars.map((p, i) => `
+        <div class="bg-white/50 rounded-xl p-4">
+          <p class="meta text-blue mb-1.5">0${i + 1} · ${p.title}</p>
+          <p class="text-body text-sm leading-relaxed">${p.text}</p>
+        </div>`).join('');
+      return `
+        <div>
+          <p class="meta text-faint mb-2">Core Pillars</p>
+          <div class="grid sm:grid-cols-${pillars.length === 4 ? 2 : Math.min(pillars.length, 3)} gap-3">${cells}</div>
+        </div>`;
+    }
+
+    // Top results (prizes, articles, workshops): one row per result with a
+    // type chip, brief text, and an arrow when a link is provided.
+    function resultsBlock(results) {
+      if (!Array.isArray(results) || !results.length) return '';
+      const rows = results.map(r => {
+        const inner = `
+          <span class="meta text-ink bg-lime rounded-full px-2.5 py-1 shrink-0">${r.type || 'Result'}</span>
+          <span class="text-body text-sm leading-relaxed ${r.href ? 'group-hover/result:text-ink' : ''}">${r.text}</span>
+          ${r.href ? `<svg class="w-4 h-4 shrink-0 text-faint group-hover/result:text-blue transition-colors mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>` : ''}`;
+        return r.href
+          ? `<a href="${r.href}" target="_blank" rel="noopener" class="group/result flex items-start gap-3 py-2.5 border-t border-line/70 transition-colors">${inner}</a>`
+          : `<div class="flex items-start gap-3 py-2.5 border-t border-line/70">${inner}</div>`;
+      }).join('');
+      return `
+        <div>
+          <p class="meta text-faint mb-1">Top Results</p>
+          <div>${rows}</div>
+        </div>`;
+    }
+
+    // Full-width glass card: image left (with floating status badge),
+    // content right — description, objective callout, results, partner chips.
+    function fundingCard(f, i) {
+      const flip = i % 2 === 1;
+      const amount = f.amount ? chip(f.amount, true) : '';
+      const link = f.href ? `
+        <a href="${f.href}" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 text-blue font-medium text-sm hover:underline underline-offset-4">
+          Project page
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>` : '';
+      return `
+      <article class="rounded-3xl bg-white/20 backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300 overflow-hidden">
+        <div class="grid lg:grid-cols-3">
+          <div class="p-7 md:p-10 flex items-start justify-center ${flip ? 'lg:order-last' : ''}">
+            <div class="relative w-full max-w-xs">
+              <img src="${f.image}" alt="${f.imageAlt || f.title}" loading="lazy"
+                class="w-full aspect-[4/3] object-cover rounded-2xl card-glow bg-white">
+              ${statusBadge(f.status)}
+            </div>
+          </div>
+          <div class="lg:col-span-2 p-7 md:p-10 ${flip ? 'lg:pr-0' : 'lg:pl-0'} flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p class="meta text-blue">${f.program}</p>
+              ${f.period ? `<p class="meta text-faint">${f.period}</p>` : ''}
+            </div>
+            <h2 class="display font-semibold text-2xl md:text-3xl leading-snug">${f.title}</h2>
+            <p class="text-body text-[15px] leading-relaxed">${f.description}</p>
+
+            <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-5 py-4">
+              <p class="meta text-blue-deep mb-1">${f.objectiveLabel || 'Objective'}</p>
+              <p class="text-ink text-[15px] leading-relaxed">${f.objective}</p>
+            </div>
+
+            ${pillarsBlock(f.pillars)}
+
+            ${resultsBlock(f.results)}
+
+            <div class="flex flex-col gap-3 mt-auto pt-2">
+              <div>
+                <p class="meta text-faint mb-2">Participating Universities &amp; Institutes</p>
+                <div class="flex flex-wrap gap-2">${(f.universities || []).map(u => chip(u)).join('')}</div>
+              </div>
+              ${(f.agencies || []).length || f.amount ? `<div>
+                <p class="meta text-faint mb-2">Funding Agencies</p>
+                <div class="flex flex-wrap gap-2">${(f.agencies || []).map(a => chip(a, true)).join('')}${amount}</div>
+              </div>` : ''}
+              ${link}
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderFundings() {
+      const items = currentStatus === 'all'
+        ? FUNDINGS
+        : FUNDINGS.filter(f => f.status === currentStatus);
+      listEl.innerHTML = items.length
+        ? items.map(fundingCard).join('')
+        : `<p class="py-16 text-center text-faint">No funding projects found.</p>`;
+    }
+
+    filtersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentStatus = btn.dataset.status;
+      filtersEl.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
+        b.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderFundings();
+    });
+
+    // Included by the generator; no runtime JSON request is needed.
+    FUNDINGS = __FUNDINGS_DATA__;
+    renderFundings();
+  </script>
+</body>
+
+</html>

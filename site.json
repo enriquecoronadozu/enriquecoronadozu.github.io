@@ -1,0 +1,83 @@
+{
+  "name": "Enrique Coronado",
+  "affiliation": "AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING",
+  "footer": "© 2026 · AIST — HEART",
+  "navigation": [
+    {
+      "label": "About",
+      "href": "about.html"
+    },
+    {
+      "label": "Outcomes",
+      "href": "outcomes/index.html"
+    },
+    {
+      "label": "Research",
+      "href": "research/index.html"
+    },
+    {
+      "label": "Publications",
+      "href": "publications.html"
+    },
+    {
+      "label": "News",
+      "href": "news.html"
+    },
+    {
+      "label": "Funding",
+      "href": "fundings.html"
+    },
+    {
+      "label": "Internships",
+      "href": "interships.html"
+    }
+  ],
+  "homepage": {
+    "hero": {
+      "role": "Senior Researcher · AIST",
+      "affiliation": "Integrated Research Center for Wellbeing · HEART team",
+      "statement": "Responsible AI and robotics, with people at the heart.",
+      "description": "My research connects social robotics and human–robot interaction, physical AI and world models, and people-centric AI and robotics."
+    },
+    "sections": [
+      {
+        "id": "research",
+        "template": "home/research.html"
+      },
+      {
+        "id": "outcomes",
+        "template": "home/outcomes.html"
+      },
+      {
+        "id": "news",
+        "template": "home/news.html"
+      }
+    ],
+    "research": [
+      "social-robotics-hri",
+      "agentic-physical-ai",
+      "people-centric-ai-robotics"
+    ],
+    "continuingResearch": [
+      "shared-autonomy",
+      "industry-5"
+    ],
+    "outcomeCategories": [
+      {
+        "category": "social-robots",
+        "title": "Robots for Social Good",
+        "description": "Social robot prototypes that explore healthy habits, everyday interaction, and well-being."
+      },
+      {
+        "category": "theoretical-frameworks",
+        "title": "Design and Innovation Frameworks",
+        "description": "Conceptual tools for responsible, inclusive design and innovation, from education to human–robot interaction."
+      },
+      {
+        "category": "robotics-software",
+        "title": "AI & Robotics Software",
+        "description": "Reusable software that connects devices and AI, supports robot perception, and makes intelligent systems easier to build."
+      }
+    ]
+  }
+}

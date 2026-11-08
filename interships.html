@@ -14,47 +14,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/interships.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -62,20 +27,20 @@
   <!-- NAVIGATION — same bar as index.html -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="interships.html" class="text-blue">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="about.html" class="hover:text-blue transition-colors">About</a>
+<a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="news.html" class="hover:text-blue transition-colors">News</a>
+<a href="fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="interships.html" class="text-blue" aria-current="page">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -84,23 +49,23 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="about.html" class="hover:text-ink">About</a>
-        <a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="research/index.html" class="hover:text-ink">Research</a>
-        <a href="publications.html" class="hover:text-ink">Publications</a>
-        <a href="news.html" class="hover:text-ink">News</a>
-        <a href="fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="about.html" class="hover:text-ink">About</a>
+<a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="research/index.html" class="hover:text-ink">Research</a>
+<a href="publications.html" class="hover:text-ink">Publications</a>
+<a href="news.html" class="hover:text-ink">News</a>
+<a href="fundings.html" class="hover:text-ink">Funding</a>
+<a href="interships.html" class="text-blue font-semibold" aria-current="page">Internships →</a></div>
     </div>
   </nav>
+  <script src="js/navigation.js" defer></script>
+
 
   <main class="max-w-site mx-auto px-5 py-10 md:py-16">
 
     <header class="mb-12 md:mb-16">
-      <p class="meta text-faint mb-4">Internships</p>
       <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.05]">
         Join our <span class="text-blue">Team</span>
       </h1>
@@ -294,19 +259,6 @@
             </p>
           </div>
 
-          <!-- 05. Copy of Passport -->
-          <div class="space-y-4">
-            <h3 class="font-bold text-ink flex items-center gap-2">
-              <span
-                class="flex items-center justify-center w-6 h-6 rounded-full bg-blue text-white text-[10px]">05</span>
-              Copy of Passport
-            </h3>
-            <p class="text-sm text-body leading-relaxed">
-              Provide a high-quality <strong class="text-ink">scan</strong> of the identification page.
-              The passport must be valid for the entire duration of the intended stay in Japan.
-            </p>
-          </div>
-
           <!-- Other Documents -->
           <div class="pt-6 border-t border-line">
             <div class="flex items-start gap-4 p-4 bg-cyanfill/50 rounded-xl border border-cyan">
@@ -341,14 +293,27 @@
             Immigration Bureau. This is a standard legal procedure for long-term research stays.
           </p>
 
+          <h3 class="font-bold text-ink text-xl">Main Requirements</h3>
+
+          <!-- 01. Copy of Passport -->
           <div class="space-y-4">
-            <h3 class="font-bold text-ink flex items-center gap-2">
-              <svg class="w-5 h-5 text-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Main Requirement: Financial Solvency
-            </h3>
+            <h4 class="font-bold text-ink flex items-center gap-2">
+              <span
+                class="flex items-center justify-center w-6 h-6 rounded-full bg-blue text-white text-[10px]">01</span>
+              Copy of Passport
+            </h4>
+            <p class="text-sm text-body leading-relaxed">
+              Provide a high-quality <strong class="text-ink">scan</strong> of the identification page.
+              The passport must be valid for the entire duration of the intended stay in Japan.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-bold text-ink flex items-center gap-2">
+              <span
+                class="flex items-center justify-center w-6 h-6 rounded-full bg-blue text-white text-[10px]">02</span>
+              Financial Solvency
+            </h4>
 
             <p class="text-sm text-body leading-relaxed">
               You must demonstrate that you have the fixed total amount in your bank account to cover
@@ -368,19 +333,24 @@
               </div>
             </div>
 
+            <p class="text-sm text-body leading-relaxed">
+              Students must send <strong class="text-ink">both of the following documents</strong>:
+            </p>
             <ul class="space-y-4 text-sm text-body pt-2">
               <li class="flex items-start gap-3">
                 <span class="text-blue font-bold">•</span>
                 <span>
-                  <strong class="text-ink">Bank Statement:</strong> A PDF copy of a recent statement showing the total
+                  <strong class="text-ink">Bank Statement:</strong> Submit a PDF copy of a recent statement showing the total
                   amount. It must include an <strong class="text-ink">English translation</strong>.
                 </span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-blue font-bold">•</span>
                 <span>
-                  <strong class="text-ink">Financial Sponsorship:</strong> If using a parent's account, you must
-                  provide a <strong class="text-ink">copy of your Birth Certificate</strong> (with English translation)
+                  <strong class="text-ink">Financial Sponsorship:</strong> Submit a signed letter or formal email from
+                  your parent or guardian confirming financial support, as described in the Letter of Financial Guarantee
+                  section above. If using a parent's bank account, also provide a
+                  <strong class="text-ink">copy of your Birth Certificate</strong> (with English translation)
                   to verify the relationship.
                 </span>
               </li>
@@ -521,9 +491,10 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">AIST · National Institute of Advanced Industrial Science and Technology</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
+
 
   <script>
     // ---------- Mobile menu ----------

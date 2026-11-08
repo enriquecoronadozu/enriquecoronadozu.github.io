@@ -1,8 +1,112 @@
 {
+  "layout": "technical",
   "type": "Research",
+  "hero": {
+    "title": "Connect robots, devices, and AI. Bring more people into the making.",
+    "description": "A human-centered software framework for connecting interactive systems across computers and programming languages, so multidisciplinary teams can prototype together."
+  },
+  "heroMedia": {
+    "src": "../test.mp4",
+    "poster": "../img/projects/interaction2.jpg",
+    "caption": "Illustrative robotics footage · temporary"
+  },
+  "impact": {
+    "title": "Connect the technology.",
+    "emphasis": "Open up who can create.",
+    "text": "Building interactive technology starts with getting its parts to communicate. NEP+ makes that foundation more accessible, giving people from different disciplines a shared way to turn ideas into working prototypes."
+  },
+  "challenges": [
+    {
+      "title": "The technical problem",
+      "text": "Sensors, AI models, interfaces, and robots often run in separate tools. Connecting them can dominate the development effort."
+    },
+    {
+      "title": "The human problem",
+      "text": "Specialist software can exclude the designers, educators, and domain experts whose knowledge an application needs."
+    },
+    {
+      "title": "The opportunity",
+      "text": "Make communication reusable, so teams can spend more time exploring useful interactions with the people they serve."
+    }
+  ],
+  "advantagesIntro": "A shared communication layer helps teams build around their ideas and existing tools.",
+  "advantages": [
+    {
+      "title": "Work across your tools",
+      "text": "Connect modules across supported operating systems and programming languages, instead of moving the whole project into one environment."
+    },
+    {
+      "title": "Build one part at a time",
+      "text": "Publish and subscribe to messages through separate modules. Develop a camera input, an AI service, and a robot behavior as connected pieces."
+    },
+    {
+      "title": "Bring disciplines together",
+      "text": "Human-centered interfaces and communication libraries give newcomers and experienced developers different ways into the same system."
+    }
+  ],
+  "applications": [
+    {
+      "title": "Interactive robot prototypes",
+      "text": "Connect speech, perception, and robot behavior to explore a new interaction before committing to a larger system.",
+      "example": "Possible flow: spoken request → AI module → robot response"
+    },
+    {
+      "title": "Connected spaces and devices",
+      "text": "Bring sensing and feedback together across computers and smart devices, with modules that can be developed independently.",
+      "example": "Possible flow: sensor event → shared message → interface feedback"
+    },
+    {
+      "title": "Human–robot collaboration",
+      "text": "Explore interfaces and digital-twin connections that bring human input into robotic workflows, including integrations with ROS.",
+      "example": "Explore the linked NEP+ and ROS publication for a research example."
+    }
+  ],
+  "architectureIntro": "A publish–subscribe approach separates what each component does from how information moves between components.",
+  "resources": [
+    {
+      "label": "Documentation",
+      "href": "https://coronadoenrique.gitbook.io/nep%2B",
+      "description": "Communication libraries, NEP+ App, CLI, and getting started"
+    },
+    {
+      "label": "Read the paper",
+      "href": "https://doi.org/10.3390/s23229136",
+      "description": "Sensors · 2023 · Framework design and evaluation"
+    },
+    {
+      "label": "Download PDF",
+      "href": "../pdfs/NEP+.pdf",
+      "description": "NEP+ research paper"
+    },
+    {
+      "label": "NEP+ and ROS",
+      "href": "https://doi.org/10.3390/robotics13020028",
+      "description": "Digital twins for human–robot collaboration · 2024"
+    }
+  ],
+  "pipeline": [
+    {
+      "title": "Connect",
+      "text": "Bring sensors, devices, robots, and software into a distributed system."
+    },
+    {
+      "title": "Publish",
+      "text": "Let each module publish the information it produces."
+    },
+    {
+      "title": "Subscribe",
+      "text": "Let other modules listen for the information they need."
+    },
+    {
+      "title": "Interact",
+      "text": "Combine the modules into interactive robot and smart-device applications."
+    }
+  ],
+  "citation": "@article{coronado2023nep,\n  author = {Enrique Coronado and Natsuki Yamanobe and Gentiane Venture},\n  title = {NEP+: A Human-Centered Framework for Inclusive Human-Machine Interaction Development},\n  journal = {Sensors},\n  year = {2023},\n  volume = {23},\n  number = {22},\n  pages = {9136},\n  doi = {10.3390/s23229136}\n}",
   "accent": "blue",
   "eyebrow": "Software Frameworks · Inclusive Technology",
   "title": "NEP+",
+  "cardKeywords": ["Robot Middleware", "Inclusive Prototyping"],
   "subtitle": "A human-centered framework that lets anyone — not only robotics engineers — build interactive robots and smart devices",
   "heroImage": "../img/outcomes/nep7.png",
   "teaser": "A framework that makes building interactive robots and smart devices accessible to everyone — designers, researchers, and students, not only engineers.",
@@ -10,22 +114,21 @@
   "why": {
     "text": "The future of robots will be shaped by whoever can build them. If only a small technical elite can create interactive machines, the results will ignore most people's needs. By lowering the entry barrier, NEP+ lets therapists, teachers, artists, and researchers from any field prototype the robots their communities actually need."
   },
-  "highlights": ["Cross-Platform", "Easy to Learn", "Robots & IoT", "Open Tools", "Industry 5.0"],
-  "collaborators": [
-    { "name": "Enrique Coronado", "role": "Lead — Framework Design & Development", "period": "2018 – Present", "affiliation": "AIST, Japan" },
-    { "name": "Natsuki Yamanobe", "role": "Co-Author — Research Collaboration", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "AIST, Japan" },
-    { "name": "Gentiane Venture", "role": "Co-Author — Research Collaboration", "period": "EDIT ME", "affiliation": "The University of Tokyo, Japan" }
+  "highlights": [
+    "Cross-Platform",
+    "Easy to Learn",
+    "Robots & IoT",
+    "Open Tools",
+    "Industry 5.0"
   ],
   "sections": [
     {
       "title": "One simple idea: let everything talk to everything",
-      "text": "A robot is really a team of parts — cameras that see, microphones that hear, motors that move, AI models that decide. NEP+ acts as a universal messenger between them: each part simply publishes what it knows and listens for what it needs, whether it runs on Windows, macOS, Linux, or a tiny Raspberry Pi. A few lines of code are enough to connect a speech recognizer to a robot arm.",
-      "image": "../img/outcomes/nep7.png"
+      "text": "A robot is really a team of parts — cameras that see, microphones that hear, motors that move, AI models that decide. NEP+ acts as a universal messenger between them: each part simply publishes what it knows and listens for what it needs, whether it runs on Windows, macOS, Linux, or a tiny Raspberry Pi. A few lines of code are enough to connect a speech recognizer to a robot arm."
     },
     {
       "title": "Designed around people, measured with people",
-      "text": "NEP+ was built following a quality model that puts usability first, and it was evaluated the same way: in user studies, newcomers found its tools easy to adopt, with low mental workload. It has already powered real human-centered projects — from social robots in homes to human-robot collaboration in Industry 5.0 factories, where it bridges with ROS, the standard robotics ecosystem.",
-      "image": "../img/news/Bridging_Robotics_and_Human_Interaction.png"
+      "text": "NEP+ was built following a quality model that puts usability first, and it was evaluated the same way: in user studies, newcomers found its tools easy to adopt, with low mental workload. It has already powered real human-centered projects — from social robots in homes to human-robot collaboration in Industry 5.0 factories, where it bridges with ROS, the standard robotics ecosystem."
     },
     {
       "title": "A bridge between communities",

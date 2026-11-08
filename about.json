@@ -1,0 +1,151 @@
+{
+  "team": {
+    "enrique": {
+      "name": "Enrique Coronado",
+      "org": "AIST HEART",
+      "role": "Senior Researcher",
+      "image": "img/site/coronado.jpg",
+      "footer": "AIST · National Institute of Advanced Industrial Science and Technology",
+      "expertise": [
+        "Human-Centric Robotics",
+        "Human-Robot Collaboration",
+        "Industry 5.0",
+        "Responsible AI"
+      ],
+      "socials": {
+        "scholar": {
+          "url": "https://scholar.google.com/citations?user=2usIS0EAAAAJ&hl=en",
+          "label": "Google Scholar"
+        },
+        "orcid": {
+          "url": "https://orcid.org/0000-0001-5444-377X",
+          "label": "ORCID iD"
+        },
+        "twitter": {
+          "url": "",
+          "label": "Twitter / X"
+        },
+        "linkedin": {
+          "url": "https://www.linkedin.com/in/enrique-coronado-zu/",
+          "label": "LinkedIn"
+        }
+      },
+      "bio": [
+        "Dr. Luis Enrique Coronado Zuñiga holds a <span class='text-ink font-semibold'>B.S. in Mechatronics Engineering (2012)</span> from the <span class='text-ink font-semibold'>Autonomous University of San Luis Potosí (UASLP)</span>, Mexico; <span class='text-ink font-semibold'>an M.S. in Advanced Robotics (2017)</span> from the EMARO+ program (<span class='text-ink font-semibold'>University of Genoa</span>, Italy, and <span class='text-ink font-semibold'>École Centrale de Nantes</span>, France); and a <span class='text-ink font-semibold'>Ph.D. in Mechanical Systems Engineering (2020)</span> from <span class='text-ink font-semibold'>Tokyo University of Agriculture and Technology (TUAT)</span>, Japan.",
+        "His career spans pivotal roles in Japanese academia, including serving as an Assistant Professor at <span class='text-ink font-semibold'>TUAT</span> (2020–2022) and as a Researcher at the <span class='text-ink font-semibold'>National Institute of Advanced Industrial Science and Technology (AIST)</span> (2022–2024).",
+        "In 2024, he was appointed as a <span class='text-ink font-bold'>Senior Researcher</span> with the <span class='text-ink font-bold'>Human-Evolving AI & Robotics Team (HEART)</span> at AIST. Since 2026, alongside his role at AIST, Dr. Coronado has also served as an <span class='text-ink font-semibold'>Adjunct Researcher</span> at GVLab, <span class='text-ink font-semibold'>The University of Tokyo</span>, Japan.",
+        "He leads initiatives in <span class='text-ink font-semibold'>Responsible Agentic AI and Robotics</span>, fostering international collaborations with institutions in <span class='text-ink font-semibold'>Japan, Mexico, Canada, the UK, Norway, and Australia</span>.",
+        "Since 2026, he has served as Principal Investigator (PI) and theme leader on <span class='text-ink font-bold'>FRONTia</span>, focusing on advancing embodied agentic AI capable of coexisting and collaborating with humans in everyday life and workplace environments, and as Co-Principal Investigator (Co-PI) of the <span class='text-ink font-bold'>ASPIRE-CHARISM UK–Japan initiative</span>, which focus on advancing human-centred AI and robotics for inclusive and sustainable manufacturing.",
+        "His work blends <span class='text-ink font-bold'>technology, science, design thinking, and responsible innovation to co-create physical and agentic AI solutions</span> that are empathetic, inclusive, and ethically aligned, placing human and planetary well-being at the center."
+      ]
+    }
+  },
+  "journey": [
+    {
+      "short": "Autonomous University of San Luis Potosí",
+      "name": "Autonomous University of San Luis Potosí",
+      "country": "Mexico",
+      "role": "B.S. Mechatronics Engineering",
+      "period": "2012",
+      "logo": "img/logos/uaslp-logo.png"
+    },
+    {
+      "short": "Genoa",
+      "name": "University of Genoa",
+      "country": "Italy",
+      "role": "M.S. Advanced Robotics (EMARO+)",
+      "period": "2015–2017",
+      "logo": "img/logos/genova.jpg"
+    },
+    {
+      "short": "Nantes",
+      "name": "École Centrale de Nantes",
+      "country": "France",
+      "role": "M.S. Advanced Robotics (EMARO+)",
+      "period": "2015–2017",
+      "logo": "img/logos/ecole.jpg"
+    },
+    {
+      "short": "TUAT",
+      "name": "Tokyo University of Agriculture and Technology",
+      "country": "Japan",
+      "role": "Ph.D. · Assistant Professor",
+      "period": "2017–2022",
+      "logo": "img/logos/tuat.jpg"
+    },
+    {
+      "short": "AIST",
+      "name": "National Institute of Advanced Industrial Science and Technology",
+      "country": "Japan",
+      "role": "Senior Researcher · HEART Team",
+      "period": "2022–Present",
+      "logo": "img/logos/aist-logo.png",
+      "current": true
+    },
+    {
+      "short": "UTokyo",
+      "name": "GVLab, University of Tokyo",
+      "country": "Japan",
+      "role": "Adjunct Researcher",
+      "period": "2026–Present",
+      "logo": "img/logos/Utokyo.jpg",
+      "current": true
+    }
+  ],
+  "collaborators": [
+    {
+      "short": "UTokyo",
+      "name": "GVLab — University of Tokyo",
+      "country": "Japan",
+      "logo": "img/logos/Utokyo.jpg"
+    },
+    {
+      "short": "UOsaka",
+      "name": "University of Osaka",
+      "country": "Japan",
+      "logo": "img/logos/osaka.jpg"
+    },
+    {
+      "short": "UASLP",
+      "name": "Autonomous Univ. of San Luis Potosí",
+      "country": "Mexico",
+      "logo": "img/logos/uaslp-logo.png"
+    },
+    {
+      "short": "BAP",
+      "name": "Benemérita Universidad Autónoma de Puebla",
+      "country": "Mexico",
+      "logo": "img/logos/buap.jpg"
+    },
+    {
+      "short": "Tec",
+      "name": "Tecnológico de Monterrey",
+      "country": "Mexico",
+      "logo": "img/logos/tec.jpg"
+    },
+    {
+      "short": "EDIT",
+      "name": "EDIT ME — Institution",
+      "country": "Canada",
+      "logo": "img/logos/waterloo.svg"
+    },
+    {
+      "short": "EDIT",
+      "name": "EDIT ME — Institution",
+      "country": "United Kingdom",
+      "logo": "img/logos/birmingham.jpg"
+    },
+    {
+      "short": "EDIT",
+      "name": "EDIT ME — Institution",
+      "country": "Norway",
+      "logo": "img/logos/ntnu.jpg"
+    },
+    {
+      "short": "EDIT",
+      "name": "EDIT ME — Institution",
+      "country": "Australia",
+      "logo": "img/logos/monash.jpg"
+    }
+  ]
+}

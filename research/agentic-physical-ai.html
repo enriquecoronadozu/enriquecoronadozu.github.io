@@ -4,86 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project — Enrique Coronado</title>
+  <title>Embodied Agentic AI — Enrique Coronado</title>
 
-  <!-- ============================================================
-       PROJECT / RESEARCH-AREA TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         research/robocycle.html  ->  loads  research/robocycle.json
-
-       New project = new JSON + run `python3 generate.py`
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS:
-         type, accent ("plum"|"blue"|"teal"), eyebrow, title,
-         subtitle, heroImage, intro,
-         stats        [{ value, label }]                (optional)
-         vision       { text, image }                   (optional)
-         activities   (optional) — two shapes supported:
-           flat:    [{ title, text, image }]
-                    -> rendered as a card grid
-           grouped: [{ section, intro?, topics: [{ title, text, image }] }]
-                    -> sections with image/text subsections
-                       (like eart.airc.aist.go.jp/en/research)
-         publications [{ title, venue, date, href }]    (optional)
-       Every optional section is skipped if its field is missing.
-       ("mission" and "cta" fields are ignored — those sections
-       were removed from the design.)
-       ============================================================ -->
+<!-- Canonical layout. Content comes from the matching collection JSON.
+     Edit this template, then run python generate.py. Homepage selection: site.json. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-            plum: { from: '#8A4B9B', via: '#7A3D8C', to: '#5F2D74' },
-            mint: { DEFAULT: '#AEE8D4', text: '#BDEFE1', ink: '#123B33' },
-            teal: { DEFAULT: '#14555A', dark: '#0E4347' },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/research.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -91,20 +27,20 @@
   <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="../index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="../about.html" class="hover:text-blue transition-colors">About</a>
+<a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="../research/index.html" class="text-blue" aria-current="page">Research</a>
+<a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="../news.html" class="hover:text-blue transition-colors">News</a>
+<a href="../fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="../interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -113,20 +49,21 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="hover:text-ink">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="../about.html" class="hover:text-ink">About</a>
+<a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="../research/index.html" class="text-blue" aria-current="page">Research</a>
+<a href="../publications.html" class="hover:text-ink">Publications</a>
+<a href="../news.html" class="hover:text-ink">News</a>
+<a href="../fundings.html" class="hover:text-ink">Funding</a>
+<a href="../interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="../js/navigation.js" defer></script>
 
-  <!-- Rendered from <this-file-name>.json -->
+
+  <!-- Matching JSON content is embedded during generation. -->
   <div id="app">
     <div class="flex justify-center py-24" aria-label="Loading">
       <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
@@ -136,19 +73,12 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
 
-  <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
 
+  <script>
     // ---------- Accent themes (maps JSON "accent" -> classes) ----------
     const THEMES = {
       plum: {
@@ -305,16 +235,81 @@
       </section>`;
     }
 
-    // ---------- Load JSON matching this file's own name ----------
-    async function loadProject() {
+    // ---------- Render the data embedded by generate.py ----------
+    function loadProject() {
       const app = document.getElementById('app');
       const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
         .replace(/\.html?$/i, '');
 
       try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const p = await response.json();
+        const p = {
+  "type": "Project",
+  "accent": "blue",
+  "eyebrow": "Human-AI Symbiosis · Embodied Intelligence",
+  "title": "Embodied Agentic AI",
+  "subtitle": "Robots that reason, adapt, and collaborate safely with humans in the physical and social world",
+  "heroImage": "../img/projects/education.jpg",
+  "intro": "Today's robots excel at structured sensorimotor tasks but struggle with open-ended, long-horizon activities that demand common sense, memory, social understanding, and meaningful human-robot collaboration. Embodied Agentic AI is the next frontier — and we approach it from the human side.",
+  "vision": {
+    "text": "Improving physical dexterity alone offers limited societal value: people rarely care whether a robot can fold a towel 10% faster, perform acrobatic maneuvers, or manipulate objects with superhuman precision. The true value of embodied intelligence lies beyond manipulation benchmarks — in addressing unmet human needs, augmenting human capabilities rather than replacing them, and improving well-being. We envision embodied agents as partners in a genuine human-AI symbiosis: machines that understand the people they work with, and people who can trust the machines they work alongside.",
+    "image": "../img/projects/interaction.jpg"
+  },
+  "activities": [
+    {
+      "section": "Human Understanding",
+      "intro": "Continuously understanding human intentions and latent, unmet needs — reading context rather than waiting for explicit commands.",
+      "topics": [
+        {
+          "title": "Multimodal Perception of Intent and Unmet Needs",
+          "text": "Combining vision, speech, gesture, and activity signals so embodied agents can infer what people are trying to do and what they actually need — including needs they never state out loud. The goal is anticipation grounded in evidence, not guesswork.",
+          "image": "../img/projects/hri.jpg"
+        }
+      ]
+    },
+    {
+      "section": "World Understanding",
+      "intro": "Constructing persistent, dynamic world models that integrate physical, spatial, temporal, and social context for grounded reasoning.",
+      "topics": [
+        {
+          "title": "Persistent, Dynamic World Models",
+          "text": "Agents that remember how a space is organized, used, and by whom — and track how situations evolve over hours, days, and weeks. Reasoning happens over a living model of the world, not a single-frame snapshot.",
+          "image": "../img/projects/concept_ai.jpg"
+        }
+      ]
+    },
+    {
+      "section": "Agentic Execution",
+      "intro": "Modular orchestration that turns understanding into safe, adaptive, human-centered action.",
+      "topics": [
+        {
+          "title": "Modular Orchestration Frameworks",
+          "text": "Frameworks that seamlessly coordinate foundation models, memory, world models, communication, reasoning, planning, and robot capabilities. Modularity keeps each capability inspectable and replaceable",
+          "image": "../img/projects/concept_ia2.jpg"
+        }
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "title": "From Large Language Models to Agentic AI in Industry 5.0: A Socio-Technical Framework and Review on Human-Robot Collaboration",
+      "venue": "Robotics (MDPI)",
+      "date": "Mar 2026",
+      "href": "../news/paper-robotics-march-12-2026.html"
+    }
+  ],
+  "homeCard": {
+    "meta": "Embodied Intelligence \u0026 Context",
+    "title": "Physical AI \u0026 World Models",
+    "description": "Building embodied agents that understand human needs, remember changing environments, and use world models to reason and act in the physical and social world.",
+    "img": "img/projects/education-mini.jpg",
+    "tags": [
+      "Embodied Agentic AI",
+      "World Models",
+      "Human-AI Symbiosis"
+    ]
+  },
+  "slug": "agentic-physical-ai"
+};
         const t = THEMES[p.accent] || THEMES.blue;
 
         document.title = `${p.title} — Enrique Coronado`;
@@ -332,7 +327,6 @@
         app.innerHTML = `
           <div class="text-center py-24">
             <p class="text-body mb-2">Could not load the project data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
           </div>`;
       }
     }

@@ -6,120 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>News — Enrique Coronado</title>
 
-  <!-- ============================================================
-       NEWS ARTICLE TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         news/my-article.html  ->  loads  news/my-article.json
-
-       New article = new JSON + run `python3 generate.py`
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS (only the first six are required):
-         id, date, category ("Paper"|"Award"|"Milestone"|
-           "Position"|"Members"|...), title, summary, img
-         byline        journal / organization / context line
-         body          array of paragraphs, blog-style
-         subtitle1..3  section headings, with
-         description1..3  their paragraphs
-         highlight     one key sentence, shown as a callout
-         url           main external link (paper, program, ...)
-         links         extra buttons: [{ label, href }]
-       Every optional field is skipped if missing. Layout follows
-       about.html: small image + facts in a sidebar, article text
-       in the main column.
-       ============================================================ -->
+<!-- Canonical layout. Content comes from the matching collection JSON.
+     Edit this template, then run python generate.py. Homepage selection: site.json. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
 </head>
 
 <body class="text-ink antialiased">
 
   <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
-  <nav aria-label="Main">
-    <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="../index.html" class="leading-tight shrink-0">
-        <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
-      </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="text-blue">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
-      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Toggle menu">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="text-blue">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
-    </div>
-  </nav>
+  __HEADER__
 
   <main id="article-content" class="max-w-site mx-auto px-5 py-10 md:py-16">
     <div class="flex justify-center py-24" aria-label="Loading">
@@ -127,12 +32,7 @@
     </div>
   </main>
 
-  <footer>
-    <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-      <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
-    </div>
-  </footer>
+  __FOOTER_HTML__
 
   <script>
     // ---------- Mobile menu ----------
@@ -155,18 +55,15 @@
       return `<section>${heading}<p class="text-body text-lg leading-[1.8] text-justify">${text}</p></section>`;
     }
 
-    async function loadArticle() {
+    function loadArticle() {
       const container = document.getElementById('article-content');
 
-      // The JSON filename is derived from THIS file's name:
-      // some-article.html -> some-article.json (no editing needed per copy)
+      // The generator includes the matching article data for local previews.
       const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
         .replace(/\.html?$/i, '');
 
       try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const a = await response.json();
+        const a = __PAGE_DATA__;
 
         const chip = (a.category || 'News').toUpperCase();
 
@@ -261,7 +158,6 @@
         container.innerHTML = `
           <div class="text-center py-24">
             <p class="text-body mb-2">Could not load the article data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
           </div>`;
       }
     }

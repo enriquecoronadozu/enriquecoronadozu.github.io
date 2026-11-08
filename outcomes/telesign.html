@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfcfd">
+  <title>TeleSign — Enrique Coronado</title>
+  <!-- Canonical white project outcome layout. Edit the matching JSON, then run python generate.py. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/framework.css">
+<!-- Generated from templates/project-outcome.html; edit source, then run python generate.py. -->
+</head>
+<body class="project-outcome student-project">
+  <a class="skip-link" href="#abstract">Skip to content</a>
+  <div id="app"></div>
+  <noscript><p>Enable JavaScript to view this project, or <a href="../publications.html">browse the publications</a>.</p></noscript>
+  <script src="../js/outcome-ui.js"></script>
+  <script src="../js/student-project.js"></script>
+  <script>StudentProject.render({
+  "layout": "project",
+  "category": "internship-results",
+  "type": "Internship research project",
+  "accent": "blue",
+  "title": "TeleSign",
+  "cardKeywords": [
+    "Gesture Recognition",
+    "Teleoperation"
+  ],
+  "eyebrow": "Gesture-Based Teleoperation · Human–Robot Interaction",
+  "subtitle": "An ASL-inspired gesture interface for controlling a robot arm through a static or wearable RGB camera.",
+  "intro": "TeleSign explores camera-based control of a robot arm through a selected vocabulary of gestures inspired by American Sign Language. A static or wearable RGB camera captures hand landmarks, Random Forest models recognize the gestures, and a state machine maps them to robot commands. ROS 2 and NVIDIA Isaac Sim connect the interface to a physical UR5e. A small pilot examines manipulation, usability, and workload, identifying both practical capabilities and opportunities to improve recognition and interaction.",
+  "heroImage": "../img/outcomes/telesign-architecture.svg",
+  "cardImage": "../img/outcomes/telesign-video-first-frame.jpg",
+  "heroImageAlt": "Intuitive TeleSign architecture showing four connected stages of the teleoperation system",
+  "video": {
+    "src": "../videos/TeleSign.mp4",
+    "poster": "",
+    "caption": "TeleSign project demonstration"
+  },
+  "authors": [
+    "J. Carlos Hernandez-Rios",
+    "Enrique Coronado",
+    "J. Ignacio Molina-Daniel",
+    "L. A. Munoz"
+  ],
+  "novelty": [
+    {
+      "title": "An ASL-inspired control vocabulary",
+      "text": "Selected hand gestures specify robot motion, speed, and gripper actions."
+    },
+    {
+      "title": "Flexible camera input",
+      "text": "The same control concept supports static RGB cameras and a wearable camera."
+    },
+    {
+      "title": "Two interaction modes",
+      "text": "Secure and Free modes provide different structures for axis selection and motion commands."
+    }
+  ],
+  "approach": [
+    {
+      "title": "Capture and classify",
+      "text": "MediaPipe extracts hand landmarks; separate Random Forest models recognize each hand."
+    },
+    {
+      "title": "Interpret the command",
+      "text": "A state machine maps gestures to axes, movement speed, and gripper state."
+    },
+    {
+      "title": "Generate and execute motion",
+      "text": "Isaac Sim and RMPFlow produce motion, with joint targets sent through ROS 2."
+    }
+  ],
+  "highlights": [
+    "Static or wearable RGB",
+    "ASL-inspired gestures",
+    "ROS 2 + Isaac Sim",
+    "Three-person pilot"
+  ],
+  "results": {
+    "title": "What the initial evaluation explored.",
+    "text": "The manuscript reports hand-signal classifier checks with four people and a teleoperation pilot with three participants. The pilot compared TeleSign, SpaceMouse, and OPEN TEACH for pick-and-place, with additional UR5e tasks comparing TeleSign and SpaceMouse.",
+    "findings": [
+      {
+        "title": "Gesture recognition",
+        "text": "The evaluation examined the two hand classifiers and identified confusions between similar signals that should be addressed in subsequent versions."
+      },
+      {
+        "title": "Manipulation feasibility",
+        "text": "The reported tasks demonstrate the use of gesture commands for pick-and-place, vase stacking, and whiteboard cleaning in the tested setup."
+      },
+      {
+        "title": "Interaction feedback",
+        "text": "Participant feedback highlighted the available motion speeds, while remembering gestures and recognition errors remained areas for improvement."
+      }
+    ],
+    "note": "",
+    "caption": ""
+  },
+  "citation": "@inproceedings{hernandez2025telesign,\n  author = {J. Carlos Hernandez-Rios and Enrique Coronado and J. Ignacio Molina-Daniel and L. A. Munoz},\n  title = {TeleSign: A Flexible and Intuitive Gesture-Based Teleoperation Framework},\n  booktitle = {IEEE International Conference on Advanced Robotics and Its Social Impacts (ARSO)},\n  year = {2025}\n}",
+  "sourceNotes": {
+    "document": "TeleSign_ARSO_TEC (2).pdf",
+    "basis": "Supplied manuscript, Sections III–VI and Figures 1–2; publication venue/year from the existing publication record.",
+    "media": "One original simplified architecture diagram created for this page; demonstration video to be supplied later."
+  },
+  "hero": {
+    "title": "Your gestures. The robot's next move."
+  },
+  "slug": "telesign"
+}, document.getElementById('app'));</script>
+</body>
+</html>

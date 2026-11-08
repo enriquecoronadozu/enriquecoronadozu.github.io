@@ -18,47 +18,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/about.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -66,20 +31,20 @@
   <!-- NAVIGATION — same bar as index.html -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="about.html" class="text-blue">About</a>
-        <a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="about.html" class="text-blue" aria-current="page">About</a>
+<a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="news.html" class="hover:text-blue transition-colors">News</a>
+<a href="fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -88,18 +53,19 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="about.html" class="text-blue">About</a>
-        <a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="research/index.html" class="hover:text-ink">Research</a>
-        <a href="publications.html" class="hover:text-ink">Publications</a>
-        <a href="news.html" class="hover:text-ink">News</a>
-        <a href="fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="about.html" class="text-blue" aria-current="page">About</a>
+<a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="research/index.html" class="hover:text-ink">Research</a>
+<a href="publications.html" class="hover:text-ink">Publications</a>
+<a href="news.html" class="hover:text-ink">News</a>
+<a href="fundings.html" class="hover:text-ink">Funding</a>
+<a href="interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="js/navigation.js" defer></script>
+
 
   <main class="max-w-site mx-auto px-5 py-10 md:py-16">
 
@@ -169,131 +135,166 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p id="footer-text" class="meta text-faint"></p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
 
-  <!-- ============================================================
-       DATA — edit biography content here. Highlight phrases with
-       <span class='text-ink font-semibold'>...</span>
-       ============================================================ -->
+
+<!-- Biography, journey and collaborators: edit about.json, then regenerate. -->
   <script>
     const teamData = {
-      "enrique": {
-        name: "Enrique Coronado",
-        org: "AIST HEART",
-        role: "Senior Researcher",
-        image: "img/site/coronado.jpg",
-        footer: "AIST · National Institute of Advanced Industrial Science and Technology",
-        expertise: ["Human-Centric Robotics", "Human-Robot Collaboration", "Industry 5.0", "Responsible AI"],
-        socials: {
-          scholar: {
-            url: "https://scholar.google.com/citations?user=2usIS0EAAAAJ&hl=en",
-            label: "Google Scholar"
-          },
-          orcid: {
-            url: "https://orcid.org/0000-0001-5444-377X",
-            label: "ORCID iD"
-          },
-          linkedin: {
-            url: "https://www.linkedin.com/in/enrique-coronado-zu/",
-            label: "LinkedIn"
-          }
-        },
-        bio: [
-          "Dr. Luis Enrique Coronado Zuñiga holds a <span class='text-ink font-semibold'>B.S. in Mechatronics Engineering (2012)</span> from the <span class='text-ink font-semibold'>Autonomous University of San Luis Potosí (UASLP)</span>, Mexico; <span class='text-ink font-semibold'>an M.S. in Advanced Robotics (2017)</span> from the EMARO+ program (<span class='text-ink font-semibold'>University of Genoa</span>, Italy, and <span class='text-ink font-semibold'>École Centrale de Nantes</span>, France); and a <span class='text-ink font-semibold'>Ph.D. in Mechanical Systems Engineering (2020)</span> from <span class='text-ink font-semibold'>Tokyo University of Agriculture and Technology (TUAT)</span>, Japan.",
-          "His career spans pivotal roles in Japanese academia, including serving as an Assistant Professor at <span class='text-ink font-semibold'>TUAT</span> (2020–2022) and as a Researcher at the <span class='text-ink font-semibold'>National Institute of Advanced Industrial Science and Technology (AIST)</span> (2022–2024).",
-          "In 2024, he was appointed as a <span class='text-ink font-bold'>Senior Researcher</span> with the <span class='text-ink font-bold'>Human-Evolving AI & Robotics Team (HEART)</span> at AIST. Since 2026, alongside his role at AIST, Dr. Coronado has also served as an <span class='text-ink font-semibold'>Adjunct Researcher</span> at GVLab, <span class='text-ink font-semibold'>The University of Tokyo</span>, Japan.",
-          "He leads initiatives in <span class='text-ink font-semibold'>Responsible Agentic AI and Robotics</span>, fostering international collaborations with institutions in <span class='text-ink font-semibold'>Japan, Mexico, Canada, the UK, Norway, and Australia</span>.",
-          "Since 2026, he has served as Principal Investigator (PI) and theme leader on <span class='text-ink font-bold'>FRONTia</span>, focusing on advancing embodied agentic AI capable of coexisting and collaborating with humans in everyday life and workplace environments, and as Co-Principal Investigator (Co-PI) of the <span class='text-ink font-bold'>ASPIRE-CHARISM UK–Japan initiative</span>, which focus on advancing human-centred AI and robotics for inclusive and sustainable manufacturing.",
-          "His work blends <span class='text-ink font-bold'>technology, science, design thinking, and responsible innovation to co-create physical and agentic AI solutions</span> that are empathetic, inclusive, and ethically aligned, placing human and planetary well-being at the center."
-        ]
+  "enrique": {
+    "name": "Enrique Coronado",
+    "org": "AIST HEART",
+    "role": "Senior Researcher",
+    "image": "img/site/coronado.jpg",
+    "footer": "AIST · National Institute of Advanced Industrial Science and Technology",
+    "expertise": [
+      "Human-Centric Robotics",
+      "Human-Robot Collaboration",
+      "Industry 5.0",
+      "Responsible AI"
+    ],
+    "socials": {
+      "scholar": {
+        "url": "https://scholar.google.com/citations?user=2usIS0EAAAAJ\u0026hl=en",
+        "label": "Google Scholar"
+      },
+      "orcid": {
+        "url": "https://orcid.org/0000-0001-5444-377X",
+        "label": "ORCID iD"
+      },
+      "twitter": {
+        "url": "",
+        "label": "Twitter / X"
+      },
+      "linkedin": {
+        "url": "https://www.linkedin.com/in/enrique-coronado-zu/",
+        "label": "LinkedIn"
       }
-    };
-
-    // ---------- 01 · Institutional Journey ----------
-    // One entry per institution, oldest first. "logo" is optional: when
-    // missing, a monogram with "short" is shown instead — drop the logo
-    // file in img/ and set the path when you have it.
+    },
+    "bio": [
+      "Dr. Luis Enrique Coronado Zuñiga holds a \u003cspan class='text-ink font-semibold'\u003eB.S. in Mechatronics Engineering (2012)\u003c/span\u003e from the \u003cspan class='text-ink font-semibold'\u003eAutonomous University of San Luis Potosí (UASLP)\u003c/span\u003e, Mexico; \u003cspan class='text-ink font-semibold'\u003ean M.S. in Advanced Robotics (2017)\u003c/span\u003e from the EMARO+ program (\u003cspan class='text-ink font-semibold'\u003eUniversity of Genoa\u003c/span\u003e, Italy, and \u003cspan class='text-ink font-semibold'\u003eÉcole Centrale de Nantes\u003c/span\u003e, France); and a \u003cspan class='text-ink font-semibold'\u003ePh.D. in Mechanical Systems Engineering (2020)\u003c/span\u003e from \u003cspan class='text-ink font-semibold'\u003eTokyo University of Agriculture and Technology (TUAT)\u003c/span\u003e, Japan.",
+      "His career spans pivotal roles in Japanese academia, including serving as an Assistant Professor at \u003cspan class='text-ink font-semibold'\u003eTUAT\u003c/span\u003e (2020–2022) and as a Researcher at the \u003cspan class='text-ink font-semibold'\u003eNational Institute of Advanced Industrial Science and Technology (AIST)\u003c/span\u003e (2022–2024).",
+      "In 2024, he was appointed as a \u003cspan class='text-ink font-bold'\u003eSenior Researcher\u003c/span\u003e with the \u003cspan class='text-ink font-bold'\u003eHuman-Evolving AI \u0026 Robotics Team (HEART)\u003c/span\u003e at AIST. Since 2026, alongside his role at AIST, Dr. Coronado has also served as an \u003cspan class='text-ink font-semibold'\u003eAdjunct Researcher\u003c/span\u003e at GVLab, \u003cspan class='text-ink font-semibold'\u003eThe University of Tokyo\u003c/span\u003e, Japan.",
+      "He leads initiatives in \u003cspan class='text-ink font-semibold'\u003eResponsible Agentic AI and Robotics\u003c/span\u003e, fostering international collaborations with institutions in \u003cspan class='text-ink font-semibold'\u003eJapan, Mexico, Canada, the UK, Norway, and Australia\u003c/span\u003e.",
+      "Since 2026, he has served as Principal Investigator (PI) and theme leader on \u003cspan class='text-ink font-bold'\u003eFRONTia\u003c/span\u003e, focusing on advancing embodied agentic AI capable of coexisting and collaborating with humans in everyday life and workplace environments, and as Co-Principal Investigator (Co-PI) of the \u003cspan class='text-ink font-bold'\u003eASPIRE-CHARISM UK–Japan initiative\u003c/span\u003e, which focus on advancing human-centred AI and robotics for inclusive and sustainable manufacturing.",
+      "His work blends \u003cspan class='text-ink font-bold'\u003etechnology, science, design thinking, and responsible innovation to co-create physical and agentic AI solutions\u003c/span\u003e that are empathetic, inclusive, and ethically aligned, placing human and planetary well-being at the center."
+    ]
+  }
+};
     const journeyData = [
-      {
-        short: "Autonomous University of San Luis Potosí",
-        name: "Autonomous University of San Luis Potosí",
-        country: "Mexico",
-        role: "B.S. Mechatronics Engineering",
-        period: "2012",
-        logo: "img/logos/uaslp-logo.png"
-      },
-      {
-        short: "Genoa",
-        name: "University of Genoa",
-        country: "Italy",
-        role: "M.S. Advanced Robotics (EMARO+)",
-        period: "2015–2017",
-        logo: "img/logos/genova.jpg"
-      },
-      {
-        short: "Nantes",
-        name: "École Centrale de Nantes",
-        country: "France",
-        role: "M.S. Advanced Robotics (EMARO+)",
-        period: "2015–2017",
-        logo: "img/logos/ecole.jpg"
-      },
-      {
-        short: "TUAT",
-        name: "Tokyo University of Agriculture and Technology",
-        country: "Japan",
-        role: "Ph.D. · Assistant Professor",
-        period: "2017–2022",
-        logo: "img/logos/tuat.jpg"
-      },
-      {
-        short: "AIST",
-        name: "National Institute of Advanced Industrial Science and Technology",
-        country: "Japan",
-        role: "Senior Researcher · HEART Team",
-        period: "2022–Present",
-        logo: "img/logos/aist-logo.png",
-        current: true
-      },
-      {
-        short: "UTokyo",
-        name: "GVLab, University of Tokyo",
-        country: "Japan",
-        role: "Adjunct Researcher",
-        period: "2026–Present",
-        logo: "img/logos/Utokyo.jpg",
-        current: true
-      }
-    ];
-
-    // ---------- 02 · Collaborators ----------
-    // Partner institutions and labs. Same rule: "logo" optional, monogram
-    // fallback from "short". Replace the EDIT ME entries with the real ones.
+  {
+    "short": "Autonomous University of San Luis Potosí",
+    "name": "Autonomous University of San Luis Potosí",
+    "country": "Mexico",
+    "role": "B.S. Mechatronics Engineering",
+    "period": "2012",
+    "logo": "img/logos/uaslp-logo.png"
+  },
+  {
+    "short": "Genoa",
+    "name": "University of Genoa",
+    "country": "Italy",
+    "role": "M.S. Advanced Robotics (EMARO+)",
+    "period": "2015–2017",
+    "logo": "img/logos/genova.jpg"
+  },
+  {
+    "short": "Nantes",
+    "name": "École Centrale de Nantes",
+    "country": "France",
+    "role": "M.S. Advanced Robotics (EMARO+)",
+    "period": "2015–2017",
+    "logo": "img/logos/ecole.jpg"
+  },
+  {
+    "short": "TUAT",
+    "name": "Tokyo University of Agriculture and Technology",
+    "country": "Japan",
+    "role": "Ph.D. · Assistant Professor",
+    "period": "2017–2022",
+    "logo": "img/logos/tuat.jpg"
+  },
+  {
+    "short": "AIST",
+    "name": "National Institute of Advanced Industrial Science and Technology",
+    "country": "Japan",
+    "role": "Senior Researcher · HEART Team",
+    "period": "2022–Present",
+    "logo": "img/logos/aist-logo.png",
+    "current": true
+  },
+  {
+    "short": "UTokyo",
+    "name": "GVLab, University of Tokyo",
+    "country": "Japan",
+    "role": "Adjunct Researcher",
+    "period": "2026–Present",
+    "logo": "img/logos/Utokyo.jpg",
+    "current": true
+  }
+];
     const collaboratorsData = [
-      { short: "UTokyo", name: "GVLab — University of Tokyo", country: "Japan", logo: "img/logos/Utokyo.jpg" },
-      { short: "UOsaka", name: "University of Osaka", country: "Japan", logo: "img/logos/osaka.jpg" },
-      { short: "UASLP", name: "Autonomous Univ. of San Luis Potosí", country: "Mexico", logo: "img/logos/uaslp-logo.png" },
-      { short: "BAP", name: "Benemérita Universidad Autónoma de Puebla", country: "Mexico", logo: "img/logos/buap.jpg" },
-      { short: "Tec", name: "Tecnológico de Monterrey", country: "Mexico", logo: "img/logos/tec.jpg" },
-      { short: "EDIT", name: "EDIT ME — Institution", country: "Canada", logo: "img/logos/waterloo.svg" },
-      { short: "EDIT", name: "EDIT ME — Institution", country: "United Kingdom", logo: "img/logos/birmingham.jpg" },
-      { short: "EDIT", name: "EDIT ME — Institution", country: "Norway", logo: "img/logos/ntnu.jpg" },
-      { short: "EDIT", name: "EDIT ME — Institution", country: "Australia", logo: "img/logos/monash.jpg" }
-    ];
+  {
+    "short": "UTokyo",
+    "name": "GVLab — University of Tokyo",
+    "country": "Japan",
+    "logo": "img/logos/Utokyo.jpg"
+  },
+  {
+    "short": "UOsaka",
+    "name": "University of Osaka",
+    "country": "Japan",
+    "logo": "img/logos/osaka.jpg"
+  },
+  {
+    "short": "UASLP",
+    "name": "Autonomous Univ. of San Luis Potosí",
+    "country": "Mexico",
+    "logo": "img/logos/uaslp-logo.png"
+  },
+  {
+    "short": "BAP",
+    "name": "Benemérita Universidad Autónoma de Puebla",
+    "country": "Mexico",
+    "logo": "img/logos/buap.jpg"
+  },
+  {
+    "short": "Tec",
+    "name": "Tecnológico de Monterrey",
+    "country": "Mexico",
+    "logo": "img/logos/tec.jpg"
+  },
+  {
+    "short": "EDIT",
+    "name": "EDIT ME — Institution",
+    "country": "Canada",
+    "logo": "img/logos/waterloo.svg"
+  },
+  {
+    "short": "EDIT",
+    "name": "EDIT ME — Institution",
+    "country": "United Kingdom",
+    "logo": "img/logos/birmingham.jpg"
+  },
+  {
+    "short": "EDIT",
+    "name": "EDIT ME — Institution",
+    "country": "Norway",
+    "logo": "img/logos/ntnu.jpg"
+  },
+  {
+    "short": "EDIT",
+    "name": "EDIT ME — Institution",
+    "country": "Australia",
+    "logo": "img/logos/monash.jpg"
+  }
+];
   </script>
 
   <!-- BEHAVIOR -->
   <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
     // ---------- Page rendering ----------
     function initPage() {
       const memberId = new URLSearchParams(location.search).get('id') || 'enrique';
@@ -322,7 +323,7 @@
 
       // Profile capsule links
       document.getElementById('social-links-container').innerHTML =
-        Object.values(member.socials).map(social => `
+        Object.values(member.socials).filter(social => social.url).map(social => `
           <a href="${social.url}" target="_blank" rel="noopener"
             class="group inline-flex items-center gap-2.5 bg-white rounded-full px-6 py-3.5 font-medium text-[15px] text-body shadow-sm hover:text-blue transition-colors">
             ${social.label}

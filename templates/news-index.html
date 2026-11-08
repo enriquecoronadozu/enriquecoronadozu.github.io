@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — Enrique Coronado</title>
+  <meta name="description"
+    content="News, publications, awards, milestones, positions, and new members of Enrique Coronado's research at AIST HEART.">
+
+  <!-- ============================================================
+       NEWS LISTING PAGE
+       No content lives here: cards are rendered at runtime from
+       news/index.json, the manifest that `python3 generate.py`
+       builds from the news/*.json files (sorted newest-first).
+       Add a news JSON + run the generator and this page updates.
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
+
+
+</head>
+
+<body class="text-ink antialiased">
+
+  <!-- NAVIGATION — same bar as index.html -->
+  __HEADER__
+
+  <main class="max-w-site mx-auto px-5 py-10 md:py-16">
+
+    <!-- Header -->
+    <header class="mb-10 md:mb-14">
+      <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.05]">
+        News &amp; <span class="text-blue">Achievements</span>
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-body leading-relaxed max-w-3xl">
+        Publications, awards, milestones, new positions, and new members of the team — the latest first.
+      </p>
+    </header>
+
+    <!-- Filters -->
+    <div id="news-filters" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium mb-10" role="group"
+      aria-label="Filter news">
+      <button data-category="All" aria-pressed="true"
+        class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
+      <button data-category="Paper" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Publications</button>
+      <button data-category="Award" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Awards</button>
+      <button data-category="Milestone" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Milestones</button>
+      <button data-category="Position" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Positions</button>
+      <button data-category="Members" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Members</button>
+    </div>
+
+    <!-- Cards — glass effect, big images -->
+    <section id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[200px]">
+      <div class="col-span-full flex justify-center py-24" aria-label="Loading">
+        <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
+      </div>
+    </section>
+
+  </main>
+
+  __FOOTER_HTML__
+
+  <script>
+    // ---------- News grid (from news/index.json, newest first) ----------
+    let ALL_NEWS = [];
+    let currentCategory = 'All';
+
+    const gridEl = document.getElementById('news-grid');
+    const filtersEl = document.getElementById('news-filters');
+
+    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
+    const IDLE_FILTER = ['text-faint', 'hover:text-ink'];
+
+    // Long JSON date ("January 18, 2023") -> compact card date ("Jan 18, 2023").
+    function shortDate(str) {
+      const d = new Date(str);
+      return isNaN(d) ? str
+        : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // Glass card — same effect as the projects grid on index.html,
+    // with a bigger image band.
+    function newsCard(item) {
+      const chip = item.category === 'Paper' ? 'NEWS' : (item.category || 'News').toUpperCase();
+      return `
+        <a href="news/${item.id}.html"
+          class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+          <div class="relative h-64 overflow-hidden bg-white">
+            <img src="${item.img}" alt="" loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+            <span class="absolute top-4 left-4 bg-blue text-white text-[10px] font-bold tracking-wider rounded-full px-3 py-1.5">
+              ${chip}
+            </span>
+          </div>
+          <div class="p-7 flex flex-col gap-2.5 flex-1">
+            <p class="meta text-faint">${shortDate(item.date)}</p>
+            <h2 class="display font-semibold text-xl leading-snug">${item.title}</h2>
+            <p class="text-body text-[15px] leading-relaxed mt-auto">${item.byline || ''}</p>
+          </div>
+        </a>`;
+    }
+
+    function renderGrid() {
+      const items = currentCategory === 'All'
+        ? ALL_NEWS
+        : ALL_NEWS.filter(item => item.category === currentCategory);
+      gridEl.innerHTML = items.length
+        ? items.map(newsCard).join('')
+        : `<p class="col-span-full py-16 text-center text-faint">No items found.</p>`;
+    }
+
+    filtersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentCategory = btn.dataset.category;
+      filtersEl.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
+        b.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderGrid();
+    });
+
+    // Included by the generator; local previews show the complete news archive.
+    ALL_NEWS = __NEWS_DATA__;
+    renderGrid();
+  </script>
+</body>
+
+</html>

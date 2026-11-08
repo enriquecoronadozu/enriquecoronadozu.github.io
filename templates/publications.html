@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications — Enrique Coronado</title>
+  <meta name="description" content="Publications by Enrique Coronado — journal articles and conference papers.">
+
+  <!-- ============================================================
+       PUBLICATIONS PAGE
+       Data lives in publications.json (same folder). The schema is
+       general for journal articles AND conference papers:
+
+         {
+           "id":        "coronado2023integrating",   // BibTeX key
+           "type":      "article" | "inproceedings" | "conference",
+           "title":     "...",
+           "year":      "2023",
+           "venue":     "Applied Sciences",           // journal or conference name
+           "publisher": "MDPI",                       // optional
+           "author":    ["Coronado Enrique", ...],
+           "note":      "Best Paper Award",           // optional (badges)
+           "doi":       "10.3390/...",                // optional -> DOI link
+           "url":       "...",                        // optional -> title link
+           "pdf":       "papers/x.pdf"                // optional -> PDF link
+         }
+
+       UPDATING FROM GOOGLE SCHOLAR:
+         Scholar profile -> select all -> Export -> BibTeX,
+         then run:  python3 bib2json.py citations.bib publications.json
+
+       Content is included during generation; local HTML viewing is supported.
+       Optional server preview:
+         python3 -m http.server   ->  http://localhost:8000
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
+
+
+</head>
+
+<body class="text-ink antialiased">
+
+  <!-- NAVIGATION — same bar as index.html -->
+  __HEADER__
+
+  <!-- HEADER -->
+  <header class="max-w-site mx-auto px-5 pt-10 pb-10">
+    <h1 class="display font-semibold text-4xl md:text-6xl mb-5">Publications</h1>
+    <p class="text-xl text-body max-w-2xl">
+      Peer-reviewed journal articles and conference papers.
+      <!-- TODO: add your Google Scholar profile URL below -->
+      <a href="https://scholar.google.com/citations?hl=en&user=2usIS0EAAAAJ&view_op=list_works" target="_blank" rel="noopener"
+        class="text-blue hover:text-blue-deep font-medium whitespace-nowrap">Google Scholar profile →</a>
+    </p>
+  </header>
+
+  <!-- CONTROLS: type filters + search -->
+  <div class="max-w-site mx-auto px-5 pb-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+    <div id="pub-filters" class="flex gap-6 text-sm font-medium" role="group" aria-label="Filter publications">
+      <button data-type="All" aria-pressed="true"
+        class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All
+        <span class="text-faint" data-count="All"></span></button>
+      <button data-type="journal" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Journal Articles
+        <span data-count="journal"></span></button>
+      <button data-type="conference" aria-pressed="false"
+        class="filter-btn text-faint hover:text-ink transition-colors">Conference Papers
+        <span data-count="conference"></span></button>
+    </div>
+
+    <label class="relative block md:w-72">
+      <span class="sr-only">Search publications</span>
+      <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-faint" fill="none" stroke="currentColor"
+        stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+      </svg>
+      <input id="pub-search" type="search" placeholder="Search title, author, venue..."
+        class="w-full bg-white rounded-full pl-11 pr-5 py-2.5 text-sm placeholder-faint shadow-sm border-0">
+    </label>
+  </div>
+
+  <!-- LIST (rendered from publications.json) -->
+  <main class="max-w-site mx-auto px-5 pb-20 min-h-[300px]" id="pub-list">
+    <div class="flex justify-center py-24" aria-label="Loading">
+      <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
+    </div>
+  </main>
+
+  __FOOTER_HTML__
+
+  <script>
+    // ---------- Config ----------
+    const HIGHLIGHT_AUTHOR = 'Coronado';   // bolded in author lists
+    // BibTeX types -> the two filter families
+    const TYPE_FAMILY = {
+      article: 'journal',
+      inproceedings: 'conference',
+      conference: 'conference',
+      proceedings: 'conference',
+      editorship: 'editorship',
+    };
+    const TYPE_LABEL = { journal: 'Journal', conference: 'Conference', editorship: 'Editorship' };
+
+    // ---------- State ----------
+    let PUBS = [];
+    let currentType = 'All';
+    let currentQuery = '';
+
+    const listEl = document.getElementById('pub-list');
+    const filtersEl = document.getElementById('pub-filters');
+    const searchEl = document.getElementById('pub-search');
+
+    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
+    const IDLE_FILTER = ['text-faint', 'hover:text-ink'];
+
+    // ---------- Helpers ----------
+    const familyOf = pub => TYPE_FAMILY[(pub.type || '').toLowerCase()] || 'journal';
+
+    function authorsHtml(authors) {
+      return (authors || []).map(name =>
+        name.includes(HIGHLIGHT_AUTHOR)
+          ? `<span class="font-semibold text-ink">${name}</span>`
+          : name
+      ).join(', ');
+    }
+
+    function pubRow(pub) {
+      const family = familyOf(pub);
+      const badge = pub.note
+        ? `<span class="bg-lime text-ink text-[10px] font-bold tracking-wider rounded-full px-2.5 py-0.5">${pub.note.toUpperCase()}</span>`
+        : '';
+      const venue = [pub.venue, pub.publisher].filter(Boolean).join(' · ');
+      const title = pub.url
+        ? `<a href="${pub.url}" class="hover:text-sky transition-colors">${pub.title}</a>`
+        : pub.title;
+      const extLinks = [
+        pub.doi ? `<a href="https://doi.org/${pub.doi}" target="_blank" rel="noopener" class="meta text-blue hover:text-blue-deep">DOI</a>` : '',
+        pub.pdf ? `<a href="${pub.pdf}" target="_blank" rel="noopener" class="meta text-blue hover:text-blue-deep">PDF</a>` : '',
+      ].filter(Boolean).join('');
+
+      return `
+        <article class="border-t border-line py-6 grid md:grid-cols-[7rem_1fr] gap-2 md:gap-6">
+          <div class="flex md:flex-col items-center md:items-start gap-3">
+            <span class="meta text-faint">${TYPE_LABEL[family]}</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <h3 class="font-semibold text-[17px] leading-snug">${title}</h3>
+              ${badge}
+            </div>
+            <p class="text-[15px] text-body leading-relaxed mb-2">${authorsHtml(pub.author)}</p>
+            <div class="flex flex-wrap items-center gap-4">
+              <p class="text-sm text-faint italic">${venue}</p>
+              ${extLinks}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    // ---------- Filtering + year grouping ----------
+    function getFiltered() {
+      const q = currentQuery.trim().toLowerCase();
+      return PUBS.filter(pub => {
+        if (currentType !== 'All' && familyOf(pub) !== currentType) return false;
+        if (!q) return true;
+        const haystack = [pub.title, pub.venue, pub.publisher, ...(pub.author || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="py-20 text-center text-faint">No publications found.</p>`;
+        return;
+      }
+
+      // Group by year, newest first (HAI-style mono year headers)
+      const byYear = {};
+      filtered.forEach(p => (byYear[p.year] ||= []).push(p));
+      const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
+
+      listEl.innerHTML = years.map(year => `
+        <section class="mb-4">
+          <h2 class="meta text-blue text-xl mb-4">${year}</h2>
+          ${byYear[year].map(pubRow).join('')}
+        </section>`).join('');
+    }
+
+    function updateCounts() {
+      const counts = { All: PUBS.length, journal: 0, conference: 0 };
+      PUBS.forEach(p => { const f = familyOf(p); counts[f] = (counts[f] || 0) + 1; });
+      filtersEl.querySelectorAll('[data-count]').forEach(el => {
+        el.textContent = `(${counts[el.dataset.count] || 0})`;
+      });
+    }
+
+    // ---------- Events ----------
+    filtersEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      currentType = btn.dataset.type;
+      filtersEl.querySelectorAll('.filter-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
+        b.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
+        b.setAttribute('aria-pressed', String(active));
+      });
+      render();
+    });
+
+    searchEl.addEventListener('input', () => {
+      currentQuery = searchEl.value;
+      render();
+    });
+
+    // ---------- Load ----------
+    // Included by the generator; works when opened directly as a local file.
+    PUBS = __PUBLICATIONS_DATA__;
+    PUBS.sort((a, b) => String(b.year).localeCompare(String(a.year)));
+    updateCounts();
+    render();
+  </script>
+</body>
+
+</html>

@@ -1,8 +1,55 @@
 {
-  "type": "Research",
+  "layout": "system",
+  "type": "Social robot prototype",
+  "prototypeStatus": "Research prototype · Social robotics",
+  "heroImageAlt": "Axobotl's expressive smartphone face held in a pink prototype mount",
+  "hero": {
+    "title": "A small companion for everyday well-being.",
+    "description": "An affordable desktop social robot combining a smartphone face, accessible hardware, and participatory design to explore healthier everyday habits.",
+    "primaryLabel": "Explore the prototype"
+  },
+  "impact": {
+    "title": "Make care-oriented robotics approachable.",
+    "emphasis": "Start where everyday habits happen.",
+    "text": "Axobotl explores how a friendly, affordable desktop robot can encourage healthier routines among students and office workers. Its design connects expressive interaction with accessible components and the participation of its future users."
+  },
+  "challenges": [
+    {"title": "The human need", "text": "Everyday routines form around study and work. The project explores a companion that can sit within those settings and encourage attention to well-being."},
+    {"title": "The hardware challenge", "text": "The cost of social robots can limit access. Axobotl's approach brings together widely available computing, a smartphone, and a printed body."},
+    {"title": "The design opportunity", "text": "Invite students and staff into ideation, definition, and prototyping so their experience helps shape the robot's purpose and character."}
+  ],
+  "interactionsIntro": "The prototype brings visual expression, smartphone sensing, and physical movement into a desktop social-robot design.",
+  "interactions": [
+    {"title": "An expressive face", "text": "A smartphone screen gives the robot a visible character. Facial expression is part of exploring how the robot communicates and feels to the people around it.", "example": "Design focus: approachable, expressive feedback"},
+    {"title": "A familiar interface", "text": "The phone brings a touch display, camera, and microphone into the prototype, providing inputs for exploring interaction, perception, and conversation.", "example": "Design focus: connecting sensing with interaction"},
+    {"title": "Movement with character", "text": "Servo-actuated movement adds a physical channel of expression alongside the on-screen face, connecting the digital interface with a tangible robot.", "example": "Design focus: coordinating expression and motion"}
+  ],
+  "hardwareIntro": "Four connected building blocks bring expression, sensing, control, and movement into the prototype.",
+  "hardware": [
+    {"title": "Face & sensing", "component": "Smartphone", "text": "The screen provides the face and touch interface. The phone's camera and microphone bring sensing into the interaction design."},
+    {"title": "Computation & control", "component": "Raspberry Pi", "text": "An accessible computing platform forms the robot's control foundation and supports integration with the surrounding hardware and software."},
+    {"title": "Body & identity", "component": "3D-printed structure", "text": "The printed body supports physical prototyping, with an identity inspired by the Mexican axolotl and a form intended for desktop settings."},
+    {"title": "Physical expression", "component": "Servo motors", "text": "Affordable actuators provide movement, complementing the smartphone face as part of the robot's expressive behavior."}
+  ],
+  "developmentIntro": "Students and staff helped shape the robot through a participatory design process.",
+  "development": [
+    {"title": "Ideate together", "text": "Bring future users into the discussion of what the robot should do and how it should feel."},
+    {"title": "Define the experience", "text": "Connect ideas about everyday well-being with the robot's role, character, and interactions."},
+    {"title": "Prototype the form", "text": "Explore the expression and physical design through a smartphone face, printed structure, and accessible components."}
+  ],
+  "galleryTitle": "The smartphone-face prototype.",
+  "galleryIntro": "The smartphone display brings facial expression into a compact desktop form.",
+  "gallery": [
+    {"type": "image", "src": "../img/outcomes/axoface.jpg", "alt": "Axobotl smartphone-face prototype with a red facial expression in a pink mount", "caption": "Smartphone-face prototype with an expressive display and physical mount."}
+  ],
+  "resources": [
+    {"label": "Participatory design in HRI", "href": "participatory-design-hri.html", "description": "Related theoretical work on participation, shared influence, and accessible making"},
+    {"label": "Project lead & contact", "href": "../about.html", "description": "Enrique Coronado's profile and professional contact links"}
+  ],
   "accent": "teal",
   "eyebrow": "Social Robotics · Well-being",
   "title": "Axobotl",
+  "cardKeywords": ["Social Robotics", "Well-being"],
   "subtitle": "A low-cost social robot that helps students and office workers build healthier habits",
   "heroImage": "../img/outcomes/axoface.jpg",
   "teaser": "A friendly, affordable desktop robot — inspired by the Mexican axolotl — that encourages healthy habits among students and office workers.",
@@ -10,12 +57,38 @@
   "why": {
     "text": "Most social robots are too expensive for the schools, clinics, and communities that could benefit most — especially in developing countries. Axobotl is built from widely available parts: a smartphone as its face, a Raspberry Pi as its brain, 3D-printed body, and affordable servo motors. Care technology should not be a luxury."
   },
-  "highlights": ["Preventive Healthcare", "Low-Cost Design", "3D-Printed", "Participatory Design", "Made with Mexico"],
+  "highlights": [
+    "Preventive Healthcare",
+    "Low-Cost Design",
+    "3D-Printed",
+    "Participatory Design",
+    "Made with Mexico"
+  ],
   "collaborators": [
-    { "name": "Enrique Coronado", "role": "Lead — Concept, Design & AI Integration", "period": "2024 – Present", "affiliation": "AIST, Japan" },
-    { "name": "Miguel Reyes", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "BUAP, Mexico" },
-    { "name": "Yahel Ramirez", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME", "affiliation": "BUAP, Mexico" },
-    { "name": "Isabel Pedraza", "role": "Co-Author — Design & Prototyping", "period": "EDIT ME", "affiliation": "BUAP, Mexico" }
+    {
+      "name": "Enrique Coronado",
+      "role": "Lead — Concept, Design & AI Integration",
+      "period": "2024 – Present",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Miguel Reyes",
+      "role": "Co-Author — Design & Prototyping",
+      "period": "EDIT ME (e.g. Oct 2025 – May 2026)",
+      "affiliation": "BUAP, Mexico"
+    },
+    {
+      "name": "Yahel Ramirez",
+      "role": "Co-Author — Design & Prototyping",
+      "period": "EDIT ME",
+      "affiliation": "BUAP, Mexico"
+    },
+    {
+      "name": "Isabel Pedraza",
+      "role": "Co-Author — Design & Prototyping",
+      "period": "EDIT ME",
+      "affiliation": "BUAP, Mexico"
+    }
   ],
   "sections": [
     {
@@ -26,7 +99,9 @@
     {
       "title": "Modern AI in an affordable body",
       "text": "Despite its low cost, Axobotl is no toy: its smartphone face gives it a touch display, camera, and microphone, while its Raspberry Pi controller and servo-actuated movements enable expressive, interactive behaviors — and the integration of state-of-the-art AI for conversation and perception. It is a first step toward democratizing social robotics for preventive healthcare.",
-      "image": "../img/outcomes/cute_black.jpg"
+      "image": "../img/outcomes/cute_black.jpg",
+      "imageAlt": "Illustrative robot graphic from the existing site",
+      "imageCaption": "Illustrative robot graphic."
     },
     {
       "title": "A collaboration across continents",

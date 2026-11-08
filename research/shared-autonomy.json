@@ -35,5 +35,16 @@
       "date": "2025",
       "href": "https://ieeexplore.ieee.org/abstract/document/11124965/"
     }
-  ]
+  ],
+  "homeCard": {
+    "meta": "Shared Autonomy & Remote Operation",
+    "title": "Teleoperation & Shared Autonomy",
+    "description": "Mobile robots run most of a delivery on their own, but human supervision is always needed — to resolve navigation problems, provide information, or talk with pedestrians and customers.",
+    "img": "img/projects/shared-mini.jpg",
+    "tags": [
+      "Shared Autonomy",
+      "Teleoperation",
+      "Mobile Logistics"
+    ]
+  }
 }

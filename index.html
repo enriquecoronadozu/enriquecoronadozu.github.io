@@ -13,99 +13,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F',          
-            body: '#4B5568',         
-            faint: '#8B93A3',        
-            line: '#DDE2EC',         
-            sky: '#4E9FD9',          
-            lime: '#DCF34B',         
-            blue: {
-              DEFAULT: '#1173BC',    
-              deep: '#0A5697',
-              text: '#1B6FB5',       
-            },
-            cyan: '#A9EAFB',         
-            cyanfill: '#BFF0FC',
-            plum: {                  
-              from: '#8A4B9B',
-              via: '#7A3D8C',
-              to: '#5F2D74',
-            },
-            mint: {
-              DEFAULT: '#AEE8D4',    
-              text: '#BDEFE1',       
-              ink: '#123B33',
-            },
-            teal: {
-              DEFAULT: '#14555A',    
-              dark: '#0E4347',
-            },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261108-footer">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
 
-    .display {
-      letter-spacing: -0.025em;
-    }
-
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .carousel {
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .carousel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .carousel>* {
-      scroll-snap-align: start;
-    }
-
-    .card-glow {
-      box-shadow: 0 0 44px rgba(255, 255, 255, 0.28);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid #1173BC;
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-      .carousel { scroll-behavior: auto; }
-    }
-  </style>
+<!-- Generated from templates/home.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -115,19 +29,16 @@
 
       <a href="index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="about.html" class="hover:text-blue transition-colors">About</a>
+<a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="news.html" class="hover:text-blue transition-colors">News</a>
+<a href="fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="interships.html" class="hover:text-blue transition-colors">Internships</a></div>
 
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
@@ -139,454 +50,396 @@
     </div>
 
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="about.html" class="hover:text-ink">About</a>
-        <a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="research/index.html" class="hover:text-ink">Research</a>
-        <a href="publications.html" class="hover:text-ink">Publications</a>
-        <a href="news.html" class="hover:text-ink">News</a>
-        <a href="fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="about.html" class="hover:text-ink">About</a>
+<a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="research/index.html" class="hover:text-ink">Research</a>
+<a href="publications.html" class="hover:text-ink">Publications</a>
+<a href="news.html" class="hover:text-ink">News</a>
+<a href="fundings.html" class="hover:text-ink">Funding</a>
+<a href="interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="js/navigation.js" defer></script>
+
 
   <header class="max-w-site mx-auto px-5">
-    <div class="relative rounded-3xl overflow-hidden bg-ink mt-2">
-      <video class="w-full h-[62vh] min-h-[440px] max-h-[720px] object-cover grayscale" autoplay muted loop playsinline>
+    <div class="relative isolate rounded-3xl overflow-hidden bg-ink mt-2 min-h-[620px] flex items-end">
+      <video class="absolute inset-0 w-full h-full object-cover grayscale -z-20" autoplay muted loop playsinline aria-hidden="true">
         <source src="test.mp4" type="video/mp4">
       </video>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" aria-hidden="true">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/25" aria-hidden="true">
       </div>
 
-      <div class="absolute inset-x-0 bottom-0 p-6 md:p-10">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-7">
-          <h1 class="display text-white font-semibold text-3xl md:text-[2.6rem] leading-[1.15] max-w-xl">
-            Responsible Physical AI, with humanity at the heart.
-          </h1>
-          <div class="flex flex-wrap items-center gap-4 shrink-0">
+      <div class="w-full p-6 py-10 md:p-12 lg:p-14 text-white">
+        <div class="max-w-3xl">
+          <p class="meta text-white/90 mb-4">Senior Researcher · AIST</p>
+          <h1 class="display font-semibold text-4xl md:text-6xl lg:text-7xl leading-[1.05]">Enrique Coronado</h1>
+          <p class="text-white/85 text-sm md:text-base leading-relaxed mt-4">Integrated Research Center for Wellbeing · HEART team</p>
+          <p class="display font-medium text-2xl md:text-3xl leading-snug mt-8 max-w-2xl">Responsible AI and robotics, with people at the heart.</p>
+          <p class="text-white/85 text-base md:text-lg leading-relaxed mt-4 max-w-2xl">My research connects social robotics and human–robot interaction, physical AI and world models, and people-centric AI and robotics.</p>
+          <div class="flex flex-wrap items-center gap-3 mt-8">
             <a href="about.html"
-              class="inline-flex items-center gap-2.5 bg-white text-sky px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/90 transition-colors">
-              Video (in process)
-              <svg class="w-4.5 h-4.5 w-5 h-5 text-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5.5v13l11-6.5-11-6.5z" />
-              </svg>
-            </a>
-            <a href="interships.html"
-              class="inline-flex items-center gap-2.5 border border-white/70 text-white px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/10 backdrop-blur transition-colors">
-              Join the Lab
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-                aria-hidden="true">
+              class="inline-flex items-center gap-2.5 bg-white text-ink px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/90 transition-colors">
+              About me
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
+            <a href="#research" class="inline-flex items-center border border-white/70 text-white px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/10 backdrop-blur transition-colors">Explore research</a>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <section id="news" class="max-w-site mx-auto px-5 pt-12 pb-16">
-    <div class="flex items-end justify-between gap-6 mb-8">
-      <h2 class="sr-only">News and achievements</h2>
-      <div id="news-filters" class="flex gap-6 text-sm font-medium" role="group" aria-label="Filter news">
-        <button data-category="All" aria-pressed="true"
-          class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
-        <button data-category="Paper" aria-pressed="false"
-          class="filter-btn text-faint hover:text-ink transition-colors">Publications</button>
-        <button data-category="Award" aria-pressed="false"
-          class="filter-btn text-faint hover:text-ink transition-colors">Awards</button>
-        <button data-category="Milestone" aria-pressed="false"
-          class="filter-btn text-faint hover:text-ink transition-colors">Milestones</button>
-        <button data-category="Position" aria-pressed="false"
-          class="filter-btn text-faint hover:text-ink transition-colors">Positions</button>
-        <button data-category="Members" aria-pressed="false"
-          class="filter-btn text-faint hover:text-ink transition-colors">Members</button>
-      </div>
-    </div>
-    <div id="news-container" class="grid grid-cols-1 lg:grid-cols-2 gap-x-14 min-h-[180px]"></div>
-    <div id="pagination-controls" class="mt-10 flex justify-center gap-2"></div>
-  </section>
-
   <main>
-    <!-- OUTCOMES — white glossy panel with glass cards -->
-    <section id="outcomes" class="max-w-site mx-auto px-5 py-10 md:py-14">
-      <div class="rounded-3xl bg-white/40 backdrop-blur-[2px] border border-white/40 shadow-sm p-7 md:p-12">
-        <div class="flex flex-col lg:flex-row lg:justify-between gap-8 mb-12">
-          <h2 class="display font-semibold text-4xl md:text-5xl text-blue">Outcomes</h2>
-          <div class="lg:max-w-xl">
-            <p class="text-body text-lg leading-relaxed mb-6">
-              Frameworks, robots, and systems born from our research — built with collaborators around the
-              world. If one of these outcomes connects with your own work, or you would like to use it,
-              extend it, or study it with us, we would love to hear from you.
-            </p>
-            <a href="outcomes/index.html" class="inline-flex items-center gap-2.5 bg-blue hover:bg-blue-deep text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
-              More on Research
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="relative">
-          <!-- Cards rendered from outcomes/featured.json (see script below) -->
-          <div id="research-carousel" class="carousel flex gap-6 overflow-x-auto scroll-smooth pb-2"></div>
-
-          <button id="carousel-next" aria-label="Scroll research cards" class="hidden md:flex absolute right-2 top-1/3 w-14 h-14 rounded-full bg-white text-ink items-center justify-center shadow-lg hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="max-w-site mx-auto px-5 py-20 md:py-24">
+<section id="research" class="max-w-site mx-auto px-5 py-20 md:py-24">
       <div class="flex flex-col lg:flex-row lg:justify-between gap-8 mb-12">
-        <h2 class="display font-semibold text-4xl md:text-5xl text-teal">Research Topics</h2>
+        <h2 class="display font-semibold text-4xl md:text-5xl text-teal">Research</h2>
         <div class="lg:max-w-xl">
           <p class="text-body text-lg leading-relaxed mb-6">
-            Research made physical: platforms and studies where responsible AI meets real robots, real environments, and
-            diverse user needs.
+            Three connected themes guide my work: how robots interact with people, how they understand the world, and how we design them responsibly.
           </p>
           <a href="research/index.html" class="inline-flex items-center gap-2.5 bg-teal hover:bg-teal-dark text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
-            More topics
+            All research areas
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </a>
         </div>
       </div>
-      <div id="projects-container" class="grid md:grid-cols-2 gap-6"></div>
-    </section>
-
-    <section id="internships" class="max-w-site mx-auto px-5 pb-6">
-      <div class="rounded-3xl bg-gradient-to-br from-blue to-blue-deep text-white shadow-xl">
-        <div class="p-8 md:p-16 flex flex-col lg:flex-row lg:justify-between gap-10">
-          <div>
-            <h2 class="display font-semibold text-4xl md:text-5xl text-cyan mb-8">Join the Lab</h2>
-            <h3 class="display font-semibold text-2xl md:text-3xl leading-snug max-w-xl">
-              You are invited to pioneer agentic &amp; physical AI.
-            </h3>
-          </div>
-          <div class="lg:max-w-xl flex flex-col gap-8">
-            <p class="text-white/85 text-lg leading-relaxed">
-              Graduate and undergraduate students can contribute at the intersection of physical
-              AI, agentic AI, and social robotics — through internships, technical training, and
-              post-doctoral positions.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a href="interships.html" class="inline-flex items-center gap-3 border border-white/50 text-white rounded-full px-6 py-3.5 font-medium text-[15px] hover:bg-white/10 transition-colors">
-                Call for Internships
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-              </a>
-            </div>
-          </div>
-        </div>
+      <div id="projects-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="mt-12 pt-8 border-t border-line">
+        <h3 class="display font-semibold text-xl mb-5">Continuing research areas</h3>
+        <div id="continuing-projects-container" class="grid md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
+<section id="outcomes" class="home-outcomes my-10 md:my-14">
+  <div class="max-w-site mx-auto px-5 py-14 md:py-20">
+  <div class="flex flex-col lg:flex-row lg:justify-between gap-8 mb-12">
+    <h2 class="display font-semibold text-4xl md:text-5xl text-ink">Outcomes</h2>
+    <div class="lg:max-w-xl">
+      <a href="outcomes/index.html" class="inline-flex items-center gap-2.5 bg-teal hover:bg-teal-dark text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
+        All outcomes
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+      </a>
+    </div>
+  </div>
+  <div id="outcome-categories-container" class="home-outcome-categories grid lg:grid-cols-3"></div>
+  <div class="mt-8">
+    <a href="outcomes/index.html#internship-results" class="inline-flex items-center rounded-full border border-ink/20 px-6 py-3.5 text-teal font-medium text-[15px] hover:bg-white/40 transition-colors">Results from Internships</a>
+  </div>
+  </div>
+</section>
+
+<section id="news" class="max-w-site mx-auto px-5 py-16 md:py-20">
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+    <div>
+      <h2 class="display font-semibold text-3xl md:text-4xl text-teal">Recent highlights</h2>
+      <p class="text-body mt-3">The latest news from my research and collaborations.</p>
+    </div>
+    <a href="news.html" class="inline-flex items-center gap-2.5 bg-teal hover:bg-teal-dark text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
+      View all news <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+  <div id="news-filters" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium mb-8" role="group" aria-label="Filter recent highlights">
+    <button data-category="All" aria-pressed="true" class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
+    <button data-category="Paper" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Publications</button>
+    <button data-category="Award" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Awards</button>
+    <button data-category="Milestone" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Milestones</button>
+    <button data-category="Position" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Positions</button>
+    <button data-category="Members" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Members</button>
+  </div>
+  <p id="highlights-status" role="status" class="sr-only"></p>
+  <ul id="news-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Recent news"></ul>
+</section>
+
   </main>
 
-  <footer>
-    <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-      <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
+  <footer id="profiles" class="home-footer bg-gradient-to-br from-blue to-blue-deep text-white">
+  <div class="max-w-site mx-auto px-5 py-10 md:py-12">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <div>
+        <p class="display font-semibold text-2xl text-cyan">Enrique Coronado</p>
+        <p class="text-white/85 text-sm mt-2">Senior Researcher · AIST</p>
+        <p class="text-white/85 text-sm leading-relaxed mt-1">Integrated Research Center for Wellbeing · HEART team</p>
+      </div>
+      <nav aria-label="Academic and social profiles" class="flex flex-wrap gap-3 lg:max-w-2xl">
+        <a href="https://scholar.google.com/citations?user=2usIS0EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full border border-white/40 px-4 py-3 text-sm font-medium hover:bg-white/10 transition-colors"><span class="material-symbols-rounded" aria-hidden="true">school</span><span>Google Scholar</span></a>
+<a href="https://orcid.org/0000-0001-5444-377X" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full border border-white/40 px-4 py-3 text-sm font-medium hover:bg-white/10 transition-colors"><span class="material-symbols-rounded" aria-hidden="true">badge</span><span>ORCID iD</span></a>
+<span aria-disabled="true" class="inline-flex items-center gap-2.5 rounded-full border border-white/40 px-4 py-3 text-sm font-medium opacity-60"><span class="material-symbols-rounded" aria-hidden="true">forum</span><span>Twitter / X</span></span>
+<a href="https://www.linkedin.com/in/enrique-coronado-zu/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full border border-white/40 px-4 py-3 text-sm font-medium hover:bg-white/10 transition-colors"><span class="material-symbols-rounded" aria-hidden="true">work</span><span>LinkedIn</span></a>
+      </nav>
     </div>
-  </footer>
+    <div class="border-t border-white/20 mt-8 pt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+      <p id="footer-text" class="text-white/80">© 2026 · AIST — HEART</p>
+      <a href="about.html" class="text-white/90 hover:text-white underline-offset-4 hover:underline">About me</a>
+    </div>
+  </div>
+</footer>
+
 
   <script>
-    // News is loaded from news/index.json — the manifest that generate.py
-    // builds from the news/*.json files (single source of truth), already
-    // sorted newest-first by each item's "date". Edit a news JSON and run
-    // `python generate.py`; nothing here needs touching.
-    let SITE_NEWS = [];
-
-    // The OUTCOMES cards are NOT defined here: they are driven by
-    // outcomes/featured.json (ordered slugs of the featured topics) and the
-    // outcomes/<slug>.json files themselves. See renderResearch() below.
-
     const SITE_PROJECTS = [
-      {
-        id: "people-centric-ai-robotics",
-        meta: "Inclusion, Empathy & Ethics by Design",
-        title: "People-Centric AI & Robotics",
-        description: "Developing human-centered robotic systems that enable natural collaboration, social intelligence, and responsible AI deployment aligned with human values and societal needs.",
-        img: "img/projects/social-mini.jpg",
-        tags: ["Human-Robot Interaction", "Social Robotics", "Responsible AI"]
-      },
-      {
-        id: "agentic-physical-ai",
-        meta: "Human-AI Symbiosis · Embodied Intelligence",
-        title: "Embodied Agentic AI",
-        description: "Beyond manipulation benchmarks: robots that reason, remember, and collaborate safely with humans in the physical and social world — augmenting people, not replacing them.",
-        img: "img/projects/education-mini.jpg",
-        tags: ["Embodied Agentic AI", "Human-AI Symbiosis", "Social Intelligence", "Shared Autonomy"]
-      },
-      {
-        id: "industry-5",
-        meta: "Human-Centered Manufacturing & AI Systems",
-        title: "Industry 5.0",
-        description: "Developing human-centered AI and robotics systems that understand people intentions, augment human capabilities, collaborate safely, and enhance productivity, well-being, and sustainability.",
-        img: "img/projects/digital-mini.jpg",
-        tags: ["Inclusive Manufacturing", "Human-Centred AI", "Sustainability"]
-      },
-      {
-        id: "shared-autonomy",
-        meta: "Shared Autonomy & Remote Operation",
-        title: "Shared Autonomy",
-        description: "Mobile robots run most of a delivery on their own, but human supervision is always needed — to resolve navigation problems, provide information, or talk with pedestrians and customers.",
-        img: "img/projects/shared-mini.jpg",
-        tags: ["Shared Autonomy", "Teleoperation", "Mobile Logistics"]
-      }
-    ];
+  {
+    "id": "social-robotics-hri",
+    "meta": "Interaction, Trust \u0026 Well-being",
+    "title": "Social Robotics \u0026 HRI",
+    "description": "Creating social robots and studying how people interact with them in everyday life, with a focus on natural communication, meaningful relationships, and well-being.",
+    "img": "img/projects/interaction2.jpg",
+    "tags": [
+      "Social Robots",
+      "Human–Robot Interaction",
+      "Well-being"
+    ],
+    "href": "research/social-robotics-hri.html"
+  },
+  {
+    "id": "agentic-physical-ai",
+    "meta": "Embodied Intelligence \u0026 Context",
+    "title": "Physical AI \u0026 World Models",
+    "description": "Building embodied agents that understand human needs, remember changing environments, and use world models to reason and act in the physical and social world.",
+    "img": "img/projects/education-mini.jpg",
+    "tags": [
+      "Embodied Agentic AI",
+      "World Models",
+      "Human-AI Symbiosis"
+    ],
+    "href": "research/agentic-physical-ai.html"
+  },
+  {
+    "id": "people-centric-ai-robotics",
+    "meta": "Inclusion, Empathy \u0026 Ethics by Design",
+    "title": "People-Centric AI \u0026 Robotics",
+    "description": "Designing AI and robotics with people and communities, bringing inclusion, responsible innovation, and societal values into the full lifecycle of a system.",
+    "img": "img/projects/social-mini.jpg",
+    "tags": [
+      "Participatory Design",
+      "Inclusion",
+      "Responsible AI"
+    ],
+    "href": "research/people-centric-ai-robotics.html"
+  }
+];
+    const CONTINUING_PROJECTS = [
+  {
+    "id": "shared-autonomy",
+    "meta": "Shared Autonomy \u0026 Remote Operation",
+    "title": "Teleoperation \u0026 Shared Autonomy",
+    "description": "Mobile robots run most of a delivery on their own, but human supervision is always needed — to resolve navigation problems, provide information, or talk with pedestrians and customers.",
+    "img": "img/projects/shared-mini.jpg",
+    "tags": [
+      "Shared Autonomy",
+      "Teleoperation",
+      "Mobile Logistics"
+    ],
+    "href": "research/shared-autonomy.html"
+  },
+  {
+    "id": "industry-5",
+    "meta": "Human-Centered Manufacturing \u0026 AI Systems",
+    "title": "Industry 5.0",
+    "description": "Developing human-centered AI and robotics systems that understand people intentions, augment human capabilities, collaborate safely, and enhance productivity, well-being, and sustainability.",
+    "img": "img/projects/digital-mini.jpg",
+    "tags": [
+      "Inclusive Manufacturing",
+      "Human-Centred AI",
+      "Sustainability"
+    ],
+    "href": "research/industry-5.html"
+  }
+];
+    const OUTCOME_CATEGORIES = [
+  {
+    "category": "social-robots",
+    "title": "Robots for Social Good",
+    "description": "Social robot prototypes that explore healthy habits, everyday interaction, and well-being.",
+    "href": "outcomes/index.html#social-robots"
+  },
+  {
+    "category": "theoretical-frameworks",
+    "title": "Design and Innovation Frameworks",
+    "description": "Conceptual tools for responsible, inclusive design and innovation, from education to human–robot interaction.",
+    "href": "outcomes/index.html#theoretical-frameworks"
+  },
+  {
+    "category": "robotics-software",
+    "title": "AI \u0026 Robotics Software",
+    "description": "Reusable software that connects devices and AI, supports robot perception, and makes intelligent systems easier to build.",
+    "href": "outcomes/index.html#robotics-software"
+  }
+];
+    const NEWS_DATA = [
+  {
+    "id": "members-tec-monterrey-interns-july-01-2026",
+    "date": "July 1, 2026",
+    "category": "Members",
+    "byline": "Tecnológico de Monterrey, Mexico · One-semester internship",
+    "title": "Four new Interns Join HEART from Tec de Monterrey",
+    "img": "img/logos/tec_blue.jpg"
+  },
+  {
+    "id": "position-utokyo-adjunct-april-01-2026",
+    "date": "April 1, 2026",
+    "category": "Position",
+    "byline": "The University of Tokyo · Part-time",
+    "title": "New Position: Adjunct Researcher at the University of Tokyo",
+    "img": "img/logos/Utokyo.jpg"
+  },
+  {
+    "id": "paper-robotics-march-12-2026",
+    "date": "March 12, 2026",
+    "category": "Paper",
+    "byline": "Robotics (MDPI)",
+    "title": "From Large Language Models to Agentic AI in Industry 5.0: A Socio-Technical Framework",
+    "img": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format\u0026fit=crop\u0026q=80\u0026w=1200"
+  },
+  {
+    "id": "award-sii-nomination-jan-10-2026",
+    "date": "January 10, 2026",
+    "category": "Award",
+    "byline": "With internship student Tatsuya K., University of Tokyo",
+    "title": "Best Paper Award Nomination at IEEE/SICE SII 2026",
+    "img": "img/news/sii-2026.jpg"
+  },
+  {
+    "id": "milestone-hri-quality-citations-july-08-2026",
+    "date": "January 8, 2026",
+    "category": "Milestone",
+    "byline": "Evaluating Quality in Human-Robot Interaction · Applied Sciences (MDPI)",
+    "title": "Human-Robot Interaction Quality Survey Surpasses 300 Citations",
+    "img": "img/news/300.jpg"
+  },
+  {
+    "id": "paper-simulators-august-04-2025",
+    "date": "August 4, 2025",
+    "category": "Paper",
+    "byline": "Applied Sciences (MDPI)",
+    "title": "ROS-Compatible Robotics Simulators for Industry 4.0 and Industry 5.0",
+    "img": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format\u0026fit=crop\u0026q=80\u0026w=1200"
+  },
+  {
+    "id": "award-aist-ith-best-paper-feb-29-2024",
+    "date": "February 29, 2024",
+    "category": "Award",
+    "byline": "AIST Information Technology and Human Factors",
+    "title": "AIST ITH Best Paper Award",
+    "img": "img/news/best.jpg"
+  },
+  {
+    "id": "paper-digital-twins-feb-13-2024",
+    "date": "February 1, 2024",
+    "category": "Paper",
+    "byline": "Robotics (MDPI)",
+    "title": "A Path to Industry 5.0 Digital Twins for Human–Robot Collaboration by Bridging NEP+ and ROS",
+    "img": "img/news/Bridging_Robotics_and_Human_Interaction.png"
+  },
+  {
+    "id": "paper-xr-hri-jan-18-2023",
+    "date": "January 18, 2023",
+    "category": "Paper",
+    "byline": "Applied Sciences (MDPI)",
+    "title": "Integrating Virtual, Mixed, and Augmented Reality to HRI Applications Using Game Engines",
+    "img": "img/news/Game_Engines_in_Robotics.png"
+  }
+];
   </script>
 
   <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) {
-        mobileMenu.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // ---------- Outcomes / Research carousel ----------
-    const carousel = document.getElementById('research-carousel');
-
-    // Featured topics come from outcomes/featured.json (ordered slugs).
-    // Card content comes from each outcomes/<slug>.json:
-    //   title, teaser (falls back to subtitle), cardImage (falls back to
-    //   heroImage — "../img/..." paths are rebased for the site root).
-    async function renderResearch() {
-      try {
-        const res = await fetch('outcomes/featured.json');
-        if (!res.ok) throw new Error('Could not load outcomes/featured.json');
-        const { featured } = await res.json();
-
-        // Load each topic independently so one missing/stale slug (e.g. a
-        // file that was deleted but still listed in featured.json) doesn't
-        // blank the whole carousel — it just gets skipped.
-        const loaded = await Promise.all(featured.map(async slug => {
-          try {
-            const r = await fetch(`outcomes/${slug}.json`);
-            if (!r.ok) throw new Error(`Could not load outcomes/${slug}.json`);
-            return { slug, ...(await r.json()) };
-          } catch (err) {
-            console.warn(err);
-            return null;
-          }
-        }));
-        const topics = loaded.filter(Boolean);
-        if (!topics.length) throw new Error('No featured research topics could be loaded');
-
-        carousel.innerHTML = topics.map(topic => {
-          const img = (topic.cardImage || topic.heroImage || '').replace(/^\.\.\//, '');
-          const description = topic.teaser || topic.subtitle || '';
-          return `
-          <a href="outcomes/${topic.slug}.html"
-            class="group w-[300px] md:w-[360px] shrink-0 rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
-            <div class="h-48 overflow-hidden bg-white">
-              <img src="${img}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
-            </div>
-            <div class="p-6 flex flex-col gap-2 flex-1">
-              <h3 class="display font-semibold text-xl">${topic.title}</h3>
-              <div class="flex items-end justify-between gap-4 flex-1">
-                <p class="text-body text-[15px] leading-relaxed">
-                  ${description}
-                </p>
-                <svg class="w-6 h-6 shrink-0 text-faint group-hover:text-blue transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-              </div>
-            </div>
-          </a>`;
-        }).join('');
-      } catch (error) {
-        console.error(error);
-        carousel.innerHTML = `
-          <a href="outcomes/index.html" class="text-body underline underline-offset-4 px-2 py-6">
-            Explore all research topics →
-          </a>`;
-      }
-    }
-
-    document.getElementById('carousel-next').addEventListener('click', () => {
-      const card = carousel.querySelector('a');
-      const step = card ? card.offsetWidth + 24 : 380;
-      const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - step / 2;
-      carousel.scrollTo({ left: atEnd ? 0 : carousel.scrollLeft + step, behavior: 'smooth' });
-    });
-
-    // ---------- Projects Render (Now with Glass Effect) ----------
-    function renderProjects() {
-      const projectsContainer = document.getElementById('projects-container');
-      if (!projectsContainer) return;
-
-      projectsContainer.innerHTML = SITE_PROJECTS.map(project => `
-        <a href="research/${project.id}.html" class="group rounded-3xl bg-white/20  overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
-          <div class="h-60 overflow-hidden">
-            <img src="${project.img}" alt="${project.title}" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+    // Research cards and compact continuing areas.
+    function themeCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+          <div class="h-52 overflow-hidden">
+            <img src="${item.img}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
           </div>
-          <div class="p-8 flex flex-col gap-3 flex-1 ">
-            <p class="meta text-teal">${project.meta}</p>
-            <h3 class="display font-semibold text-2xl">${project.title}</h3>
-            <p class="text-body text-[15px] leading-relaxed">
-              ${project.description}
-            </p>
+          <div class="p-6 flex flex-col gap-3 flex-1">
+            <p class="meta text-teal">${item.meta}</p>
+            <h3 class="display font-semibold text-2xl">${item.title}</h3>
+            <p class="text-body text-[15px] leading-relaxed">${item.description}</p>
             <div class="mt-auto flex flex-wrap gap-2 pt-3">
-              ${project.tags.map(tag => `<span class="meta text-body bg-line/60 rounded-full px-3 py-1.5">${tag}</span>`).join('')}
+              ${item.tags.map(tag => `<span class="meta text-body bg-line/60 rounded-full px-3 py-1.5">${tag}</span>`).join('')}
             </div>
           </div>
-        </a>
-      `).join('');
+        </a>`).join('');
     }
 
-    // ---------- News: state ----------
-    const ITEMS_PER_PAGE = 6;
-    let currentPage = 1;
-    let currentCategory = 'All';
+    function compactCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group rounded-3xl bg-white/25 border border-white/40 backdrop-blur-[2px] p-6 flex items-start gap-5 hover:bg-white/60 transition-colors">
+          <div class="flex-1">
+            <h4 class="display font-semibold text-lg group-hover:text-blue transition-colors">${item.title}</h4>
+            <p class="text-sm text-body leading-relaxed mt-2">${item.description}</p>
+          </div>
+          <span aria-hidden="true" class="text-blue text-xl">&#8599;</span>
+        </a>`).join('');
+    }
 
-    const newsContainer = document.getElementById('news-container');
-    const paginationEl = document.getElementById('pagination-controls');
-    const filtersEl = document.getElementById('news-filters');
+    function outcomeCategoryCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group flex flex-col gap-3 text-ink">
+          <h3 class="display font-semibold text-2xl group-hover:text-teal transition-colors">${item.title}</h3>
+          <p class="text-body text-[15px] leading-relaxed">${item.description}</p>
+        </a>`).join('');
+    }
 
-    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
-    const IDLE_FILTER = ['text-faint', 'hover:text-ink'];
-
-    // ---------- News: filters ----------
-    filtersEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-
-      currentCategory = btn.dataset.category;
-      currentPage = 1;
-
-      filtersEl.querySelectorAll('.filter-btn').forEach(b => {
-        const active = b === btn;
-        b.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
-        b.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
-        b.setAttribute('aria-pressed', String(active));
+    function renderHomepageCards() {
+      const groups = [
+        ['projects-container', SITE_PROJECTS, themeCards],
+        ['continuing-projects-container', CONTINUING_PROJECTS, compactCards],
+        ['outcome-categories-container', OUTCOME_CATEGORIES, outcomeCategoryCards],
+      ];
+      groups.forEach(([id, items, render]) => {
+        const container = document.getElementById(id);
+        if (container) container.innerHTML = render(items);
       });
+    }
 
-      renderNews();
+    // Filter the full archive first, then show at most three recent matches.
+    let highlightCategory = 'All';
+    const highlightFilters = document.getElementById('news-filters');
+    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
+    const IDLE_FILTER = ['text-body', 'hover:text-ink'];
+
+    function renderHighlights() {
+      const container = document.getElementById('news-container');
+      if (!container) return;
+      const items = NEWS_DATA.filter(item => highlightCategory === 'All' || item.category === highlightCategory).slice(0, 3);
+      container.innerHTML = items.length ? items.map(item => {
+        const date = new Date(item.date);
+        const label = isNaN(date) ? item.date : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const category = item.category === 'Paper' ? 'Publication' : item.category;
+        return `<li class="flex">
+          <a href="news/${item.id}.html" class="group w-full rounded-3xl bg-white/30 border border-white/40 backdrop-blur-[2px] shadow-sm overflow-hidden flex flex-col hover:bg-white/60 hover:shadow-lg transition-all duration-300">
+            <div class="h-48 overflow-hidden"><img src="${item.img}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"></div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <p class="meta text-teal">${category} <span aria-hidden="true">&middot;</span> ${label}</p>
+              <h3 class="display font-semibold text-xl leading-snug group-hover:text-blue transition-colors">${item.title}</h3>
+              ${item.byline ? `<p class="text-sm text-body leading-relaxed">${item.byline}</p>` : ''}
+              <span class="text-blue font-medium text-sm mt-auto pt-3">Read the update <span aria-hidden="true">&#8599;</span></span>
+            </div>
+          </a>
+        </li>`;
+      }).join('') : '<li class="col-span-full py-8 text-body">No recent highlights in this category. <a href="news.html" class="text-blue underline underline-offset-4">View all news</a>.</li>';
+      const status = document.getElementById('highlights-status');
+      if (status) status.textContent = `${items.length} recent ${highlightCategory === 'All' ? 'news' : highlightCategory.toLowerCase()} updates shown.`;
+    }
+
+    highlightFilters?.addEventListener('click', event => {
+      const button = event.target.closest('.filter-btn');
+      if (!button) return;
+      highlightCategory = button.dataset.category;
+      highlightFilters.querySelectorAll('.filter-btn').forEach(item => {
+        const active = item === button;
+        item.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
+        item.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
+        item.setAttribute('aria-pressed', String(active));
+      });
+      renderHighlights();
     });
-
-    // ---------- News: row templates ----------
-    function newsRow(item) {
-      // Chip shows the category name; "Paper" reads as the friendlier "NEWS".
-      const chip = item.category === 'Paper' ? 'NEWS' : (item.category || 'News').toUpperCase();
-      return `
-        <a href="news/${item.id}.html"
-          class="group border-b border-line py-6 flex gap-5 items-start justify-between backdrop-blur-sm">
-          <div class="min-w-0">
-            <h3 class="font-semibold text-[16px] leading-snug mb-2 group-hover:text-sky transition-colors">
-              ${item.title}
-            </h3>
-            <p class="text-sm text-body mb-3">${item.byline || ''}</p>
-            <p class="meta text-faint">${item.date}</p>
-          </div>
-          <div class="relative shrink-0">
-            <img src="${item.img}" alt="" loading="lazy" class="w-[150px] aspect-[3/2] rounded-2xl object-cover">
-            <span class="absolute -top-2 right-0 bg-blue text-white text-[9px] font-bold tracking-wider rounded-full px-2 py-0.5">
-              ${chip}
-            </span>
-          </div>
-        </a>`;
-    }
-
-    function eventRow(item) {
-      const d = item.eventDate;
-      return `
-        <a href="${item.href}" class="group border-b border-line py-6 flex gap-5 items-start justify-between backdrop-blur-[2px]">
-          <div class="min-w-0">
-            <h3 class="font-semibold text-[16px] leading-snug mb-2 group-hover:text-sky transition-colors inline-flex items-start gap-1.5">
-              ${item.title}
-              <svg class="w-3.5 h-3.5 mt-1 shrink-0 text-faint" fill="none" stroke="currentColor" stroke-width="2"
-                viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
-            </h3>
-            <p class="meta text-faint">${item.meta}</p>
-          </div>
-          <div class="shrink-0 w-[86px] rounded-xl border-2 border-blue overflow-hidden text-center bg-white">
-            <p class="bg-blue text-white text-[9px] font-bold tracking-widest uppercase py-1">${d.month}</p>
-            <p class="display font-semibold text-3xl text-blue leading-none pt-1.5">${d.day}</p>
-            <p class="text-[10px] font-semibold text-blue pb-1.5">${d.year}</p>
-          </div>
-        </a>`;
-    }
-
-    function getFilteredNews() {
-      return currentCategory === 'All'
-        ? SITE_NEWS
-        : SITE_NEWS.filter(item => item.category === currentCategory);
-    }
-
-    // Long JSON date ("January 18, 2023") -> compact card date ("Jan 18, 2023").
-    function shortDate(str) {
-      const d = new Date(str);
-      return isNaN(d) ? str
-        : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-
-    // Load the news manifest, then render. Requires HTTP (fetch fails on
-    // file://) — same as the research/research pages.
-    async function loadNews() {
-      try {
-        const res = await fetch('news/index.json');
-        if (!res.ok) throw new Error('Could not load news/index.json');
-        SITE_NEWS = (await res.json()).map(item => ({ ...item, date: shortDate(item.date) }));
-      } catch (err) {
-        console.error(err);
-        newsContainer.innerHTML =
-          `<p class="col-span-full py-16 text-center text-faint">News could not be loaded.</p>`;
-        return;
-      }
-      renderNews();
-    }
-
-    function renderNews() {
-      const filtered = getFilteredNews();
-      const start = (currentPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
-
-      newsContainer.innerHTML = pageItems.length
-        ? pageItems.map(item => item.category === 'Event' ? eventRow(item) : newsRow(item)).join('')
-        : `<p class="col-span-full py-16 text-center text-faint">No items found.</p>`;
-
-      renderPagination(filtered.length);
-    }
-
-    function renderPagination(totalItems) {
-      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-      paginationEl.innerHTML = '';
-      if (totalPages <= 1) return;
-
-      for (let i = 1; i <= totalPages; i++) {
-        const btn = document.createElement('button');
-        const active = i === currentPage;
-        btn.textContent = i;
-        btn.setAttribute('aria-label', `Page ${i}`);
-        if (active) btn.setAttribute('aria-current', 'page');
-        btn.className = `w-9 h-9 rounded-full text-[13px] font-semibold transition-colors ${active ? 'bg-ink text-white' : 'bg-white text-faint hover:text-ink hover:bg-white'
-          }`;
-        btn.addEventListener('click', () => {
-          currentPage = i;
-          renderNews();
-          document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
-        });
-        paginationEl.appendChild(btn);
-      }
-    }
 
     // Run layout renderings
-    loadNews();
-    renderProjects();
-    renderResearch();
+    renderHighlights();
+    renderHomepageCards();
   </script>
 </body>
 

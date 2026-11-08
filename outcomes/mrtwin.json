@@ -1,0 +1,101 @@
+{
+  "layout": "project",
+  "category": "internship-results",
+  "type": "Internship research project",
+  "accent": "blue",
+  "title": "MRTwin",
+  "cardKeywords": ["Mixed Reality", "Teleoperation"],
+  "eyebrow": "Mixed Reality · Digital Twins · Robot Teleoperation",
+  "subtitle": "Spatial robot teleoperation through a mixed-reality interface, a digital twin, and a physical manipulator.",
+  "intro": "MRTwin connects a Meta Quest Pro mixed-reality interface, Unity, ROS 2, an NVIDIA Isaac Sim digital twin, and a physical UR5e robot. Operators specify an end-effector target in the workspace while retaining a passthrough view of their surroundings. A formative pilot with three participants compares MRTwin with SpaceMouse across pick-and-place, puzzle assembly, and painting. The findings show task-dependent limitations: SpaceMouse performed better in precision-demanding tasks and received higher usability ratings and lower workload scores.",
+  "heroImage": "../img/outcomes/mrtwin-architecture.svg",
+  "cardImage": "../img/outcomes/mrtwin-video-first-frame.jpg",
+  "heroImageAlt": "Intuitive MRTwin architecture showing four connected stages of the teleoperation system",
+  "video": {
+    "src": "../videos/mrtwin.mp4",
+    "poster": "",
+    "caption": "MRTwin project demonstration"
+  },
+  "authors": [
+    "Jorge Ignacio Molina-Daniel",
+    "Ixchel G. Ramirez-Alpizar",
+    "Enrique Coronado"
+  ],
+  "novelty": [
+    {
+      "title": "A workspace-aligned robot target",
+      "text": "Controller position and orientation express movement within the operator's spatial frame."
+    },
+    {
+      "title": "A connected real–virtual system",
+      "text": "The MR interface, motion generation, physical robot, and digital counterpart share one pipeline."
+    },
+    {
+      "title": "A human-factors comparison",
+      "text": "A formative study examines performance, usability, and workload across tasks with different precision demands."
+    }
+  ],
+  "approach": [
+    {
+      "title": "Specify the target",
+      "text": "The Meta Quest Pro controller provides a position and orientation in Unity."
+    },
+    {
+      "title": "Generate robot motion",
+      "text": "ROS 2 connects the target to Isaac Sim and RMPFlow, which drive the UR5e and update its twin."
+    },
+    {
+      "title": "Compare task experience",
+      "text": "Three participants use MRTwin and SpaceMouse for pick-and-place, puzzle assembly, and painting."
+    }
+  ],
+  "highlights": [
+    "Meta Quest Pro + Unity",
+    "ROS 2 + Isaac Sim",
+    "Physical UR5e",
+    "Three-person formative study"
+  ],
+  "results": {
+    "title": "What the formative pilot showed.",
+    "text": "In the three-participant pilot, SpaceMouse had shorter and more consistent completion times for pick-and-place and puzzle assembly. Painting completion times were comparable. Perceived usability and subjective workload also favored SpaceMouse in the tested setup.",
+    "findings": [
+      {
+        "title": "Precision mattered",
+        "text": "MRTwin's performance disadvantage was more pronounced for the tasks requiring repeated positioning or precise assembly."
+      },
+      {
+        "title": "Task demands changed the picture",
+        "text": "Painting showed comparable completion times, but drawing quality and control accuracy were not measured."
+      },
+      {
+        "title": "Usability needs further work",
+        "text": "MRTwin received lower SUS ratings and higher NASA-TLX workload across all six reported workload dimensions."
+      }
+    ],
+    "caption": "SUS scores from the three-participant pilot.",
+    "columns": [
+      "Measure",
+      "MRTwin",
+      "SpaceMouse"
+    ],
+    "rows": [
+      [
+        "SUS score (0–100)",
+        "65.0",
+        "83.3"
+      ]
+    ],
+    "note": ""
+  },
+  "citation": "@misc{molina_mrtwin,\n  author = {Jorge Ignacio Molina-Daniel and Ixchel G. Ramirez-Alpizar and Enrique Coronado},\n  title = {Mixed-Reality Robot Teleoperation: A Formative Human-Factors Study Across Manipulation Tasks},\n  note = {Research manuscript}\n}",
+  "sourceNotes": {
+    "document": "MR_Twin (8).pdf",
+    "title": "Mixed-Reality Robot Teleoperation: A Formative Human-Factors Study Across Manipulation Tasks",
+    "basis": "Supplied manuscript, Sections III–VII, Figures 1–2, and Table I.",
+    "publicationStatus": "No publication venue, DOI, or public project repository was supplied; none is asserted on this page.",
+    "media": "One original simplified architecture diagram created for this page; demonstration video to be supplied later."
+  },
+  "hero": {
+    "title": "Move a virtual target. Guide a physical robot."
+  }
+}

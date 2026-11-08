@@ -1,333 +1,178 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research — Enrique Coronado</title>
-
-  <!-- ============================================================
-       RESEARCH-TOPIC TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         outcomes/nep-plus.html  ->  loads  outcomes/nep-plus.json
-
-       New research topic = new JSON + run `python3 generate.py`
-       (this also rebuilds outcomes/index.html, the listing of ALL topics).
-       To feature it in the index.html "01 Research" carousel, add its
-       slug to outcomes/featured.json. Optional card fields: "teaser"
-       (short card text, falls back to subtitle) and "cardImage"
-       (falls back to heroImage).
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS (see outcomes/nep-plus.json for a full example):
-         type, accent ("plum"|"blue"|"teal"), eyebrow, title,
-         subtitle, intro,
-         why          { text }  "Why it matters" for a general
-                      audience — rendered as a highlighted callout
-         highlights   ["chip", "chip", ...]             (optional)
-         sections     [{ title, text, image }]          (optional;
-                       image optional per section; AT MOST TWO
-                       images render per page — extras are ignored,
-                       shown small and framed next to the text)
-         collaborators (optional) table of people involved:
-                      [{ name, role, period, affiliation }]
-                      period free-form, e.g. "Oct 2025 – May 2026"
-         heroImage    NOT shown on this page — used only for the
-                      index.html carousel card and outcomes/index.html
-                      listing (with optional "teaser" / "cardImage")
-       Every optional section is skipped if its field is missing.
-       Write for the GENERAL PUBLIC: short sentences, no jargon.
-       This template is intentionally LIGHTER than the project one:
-       it explains a paper, framework, or vision — not a full project.
-       ============================================================ -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#071430">
+  <title>NAIS — Enrique Coronado</title>
+  <!-- Canonical technical outcome layout. Edit the matching JSON, then run python generate.py. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-    rel="stylesheet">
-
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-            plum: { from: '#8A4B9B', via: '#7A3D8C', to: '#5F2D74' },
-            mint: { DEFAULT: '#AEE8D4', text: '#BDEFE1', ink: '#123B33' },
-            teal: { DEFAULT: '#14555A', dark: '#0E4347' },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .card-glow { box-shadow: 0 0 44px rgba(255, 255, 255, 0.28); }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/framework.css">
+<!-- Generated from templates/technical-framework.html; edit source, then run python generate.py. -->
 </head>
-
-<body class="text-ink antialiased">
-
-  <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
-  <nav aria-label="Main">
-    <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="../index.html" class="leading-tight shrink-0">
-        <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
-      </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
-      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Toggle menu">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="hover:text-ink">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Rendered from <this-file-name>.json -->
-  <div id="app">
-    <div class="flex justify-center py-24" aria-label="Loading">
-      <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-      <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
-    </div>
-  </footer>
-
-  <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    // ---------- Accent themes (maps JSON "accent" -> classes) ----------
-    const THEMES = {
-      plum: {
-        panel: 'bg-gradient-to-b from-plum-from via-plum-via to-plum-to',
-        heading: 'text-mint-text',
-        capsule: 'bg-mint text-mint-ink hover:bg-white',
-        eyebrow: 'text-plum-via',
-      },
-      blue: {
-        panel: 'bg-gradient-to-br from-blue to-blue-deep',
-        heading: 'text-cyan',
-        capsule: 'bg-cyanfill text-ink hover:bg-white',
-        eyebrow: 'text-blue',
-      },
-      teal: {
-        panel: 'bg-gradient-to-br from-teal to-teal-dark',
-        heading: 'text-mint-text',
-        capsule: 'bg-mint text-mint-ink hover:bg-white',
-        eyebrow: 'text-teal',
-      },
-    };
-
-    // ---------- Section builders (each returns '' if data missing) ----------
-    // No hero image: the page opens with words, not a banner.
-    function heroSection(p, t) {
-      return `
-      <header class="max-w-site mx-auto px-5 pt-6">
-        <p class="meta text-faint mb-6">
-          <a href="../index.html" class="hover:text-ink">Home</a> /
-          <a href="index.html" class="hover:text-ink">Research</a> /
-          <span class="${t.eyebrow}">${p.type || 'Research'}</span>
-        </p>
-        <div class="max-w-3xl">
-          <p class="meta ${t.eyebrow} mb-4">${p.eyebrow || ''}</p>
-          <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.08] mb-5">${p.title}</h1>
-          <p class="text-xl text-body leading-relaxed">${p.subtitle || ''}</p>
-        </div>
-      </header>`;
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <div id="app"></div>
+  <noscript><p>Enable JavaScript to view this framework, or <a href="../publications.html">browse the publications</a>.</p></noscript>
+  <script src="../js/outcome-ui.js"></script>
+  <script src="../js/outcome-framework.js"></script>
+  <script>OutcomeFramework.render({
+  "layout": "technical",
+  "showInDirectory": false,
+  "type": "Research",
+  "hero": {
+    "title": "Ask naturally. Navigate by meaning.",
+    "description": "A modular ROS 2 framework that connects scene understanding with everyday language, helping mobile robots turn a human request into a navigation goal."
+  },
+  "heroMedia": {
+    "src": "../test.mp4",
+    "poster": "../img/projects/combini.jpg",
+    "caption": "Illustrative robotics footage · temporary"
+  },
+  "impact": {
+    "title": "A destination begins with intent.",
+    "emphasis": "Give the robot a map of meaning.",
+    "text": "People describe what they need. Robots navigate to locations. NAIS connects those two worlds through a live scene graph of objects, rooms, and relationships, making the environment part of how a request is interpreted."
+  },
+  "challenges": [
+    {
+      "title": "The technical problem",
+      "text": "A geometric map tells a robot where it can move, but does not by itself explain what an object is or why a person might need it."
+    },
+    {
+      "title": "The human problem",
+      "text": "People should not need coordinates or a fixed command vocabulary to express an everyday navigation request."
+    },
+    {
+      "title": "The opportunity",
+      "text": "Connect language, contextual scene knowledge, and navigation in a pipeline researchers can inspect and extend."
     }
-
-    function introSection(p) {
-      if (!p.intro) return '';
-      return `
-      <section class="max-w-site mx-auto px-5 pt-12 md:pt-16 pb-10">
-        <p class="text-ink text-lg md:text-xl leading-relaxed font-medium max-w-3xl pb-8 border-b border-line">${p.intro}</p>
-      </section>`;
+  ],
+  "advantagesIntro": "Perception, spatial knowledge, reasoning, and planning each have a clear role in the same navigation pipeline.",
+  "advantages": [
+    {
+      "title": "Requests with context",
+      "text": "Interpret a phrase such as ‘I'm thirsty’ in relation to the objects and places represented in the scene graph."
+    },
+    {
+      "title": "A richer map",
+      "text": "Combine SLAM geometry with open-vocabulary descriptions and relationships between objects, rooms, and buildings."
+    },
+    {
+      "title": "Replaceable building blocks",
+      "text": "Keep mapping, scene understanding, reasoning, and planning modular, so researchers can explore new models without replacing the entire pipeline."
     }
-
-    // "Why it matters" — the general-public hook, highlighted like the
-    // Objective callout on the fundings page.
-    function whySection(p) {
-      if (!p.why || !p.why.text) return '';
-      return `
-      <section class="max-w-site mx-auto px-5 pb-12">
-        <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-6 py-5 max-w-3xl">
-          <p class="meta text-blue-deep mb-1.5">Why it matters</p>
-          <p class="text-ink text-[16px] leading-relaxed">${p.why.text}</p>
-        </div>
-      </section>`;
+  ],
+  "applications": [
+    {
+      "title": "Everyday requests",
+      "text": "Explore navigation interfaces that begin with a person's need and identify a relevant place or object in the mapped environment.",
+      "example": "Example request: ‘I'm thirsty’ → look for a relevant water source"
+    },
+    {
+      "title": "Context-aware robot guidance",
+      "text": "Prototype ways to direct a mobile robot through an office or shared indoor space using semantic targets instead of coordinates.",
+      "example": "Example request: ‘Find a place to sit’ → locate a chair in the scene graph"
+    },
+    {
+      "title": "Navigation research",
+      "text": "Compare alternative perception or reasoning modules while retaining the surrounding ROS 2 mapping and navigation pipeline.",
+      "example": "Research question: how does a different model change target selection?"
     }
-
-    function highlightsSection(p) {
-      if (!p.highlights || !p.highlights.length) return '';
-      const chips = p.highlights.map(h =>
-        `<span class="meta text-body bg-white rounded-full px-3.5 py-2 shadow-sm">${h}</span>`).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-14">
-        <div class="flex flex-wrap gap-2">${chips}</div>
-      </section>`;
+  ],
+  "architectureTitle": "From a human request to a robot goal.",
+  "architectureIntro": "Scene knowledge connects a person's words with a target that the navigation system can use.",
+  "pipeline": [
+    {
+      "title": "Map",
+      "text": "Build a geometric map of the environment through SLAM."
+    },
+    {
+      "title": "Understand",
+      "text": "Describe observed objects and organize spatial relationships in a scene graph."
+    },
+    {
+      "title": "Reason",
+      "text": "Interpret the request and identify a relevant target using language and scene context."
+    },
+    {
+      "title": "Navigate",
+      "text": "Pass the selected goal to the robot's navigation planner."
     }
-
-    // Article-style blocks. Sections with an image get a SMALL framed
-    // figure (glossy, like the fundings page) beside the text — and at
-    // most TWO images render per page; further images are ignored.
-    function sectionsSection(p) {
-      if (!p.sections || !p.sections.length) return '';
-      let imagesUsed = 0;
-      const blocks = p.sections.map(s => {
-        const showImage = s.image && imagesUsed < 2;
-        if (!showImage) {
-          return `
-          <div class="max-w-3xl">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>`;
-        }
-        const flip = imagesUsed % 2 === 1;
-        imagesUsed++;
-        return `
-        <div class="grid lg:grid-cols-3 gap-8 lg:gap-12 items-start">
-          <div class="${flip ? 'lg:order-last' : ''}">
-            <img src="${s.image}" alt="" loading="lazy"
-              class="w-full max-w-xs mx-auto aspect-[4/3] object-cover rounded-2xl card-glow bg-white">
-          </div>
-          <div class="lg:col-span-2">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>
-        </div>`;
-      }).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24 space-y-14 md:space-y-18">${blocks}</section>`;
+  ],
+  "resources": [
+    {
+      "label": "Read the paper",
+      "href": "https://doi.org/10.1109/SII64115.2026.11404724",
+      "description": "IEEE/SICE SII · 2026 · Framework and real-time scene-graph navigation"
+    },
+    {
+      "label": "Related publications",
+      "href": "../publications.html",
+      "description": "Explore the wider research on human-centered robotics and AI"
     }
-
-    // Collaborators table — editable from the JSON: one row per person
-    // with role, period (free-form, e.g. "Oct 2025 – May 2026"), and
-    // affiliation. Rendered in a glossy panel, scrollable on mobile.
-    function collaboratorsSection(p) {
-      if (!Array.isArray(p.collaborators) || !p.collaborators.length) return '';
-      const rows = p.collaborators.map(c => `
-        <tr class="border-t border-line/70">
-          <td class="py-3.5 pr-6 font-semibold text-ink whitespace-nowrap">${c.name || ''}</td>
-          <td class="py-3.5 pr-6 text-body">${c.role || ''}</td>
-          <td class="py-3.5 pr-6 text-body whitespace-nowrap">${c.period || '—'}</td>
-          <td class="py-3.5 text-body">${c.affiliation || ''}</td>
-        </tr>`).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
-        <h2 class="display font-semibold text-2xl md:text-3xl mb-6">Collaborators</h2>
-        <div class="bg-white/40 backdrop-blur-[2px] border border-white/40 rounded-2xl shadow-sm px-6 py-4 overflow-x-auto">
-          <table class="w-full text-[15px] text-left">
-            <thead>
-              <tr>
-                <th class="meta text-faint font-medium py-3 pr-6">Name</th>
-                <th class="meta text-faint font-medium py-3 pr-6">Role</th>
-                <th class="meta text-faint font-medium py-3 pr-6">Period</th>
-                <th class="meta text-faint font-medium py-3">Affiliation</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      </section>`;
+  ],
+  "citation": "@inproceedings{gonzalez2026nais,\n  author = {Jose M. Flores Gonzalez and Enrique Coronado and Natsuki Yamanobe},\n  title = {NAIS: A Modular ROS 2 Framework for Real-Time Scene Graph Construction and Language-Guided Navigation},\n  booktitle = {IEEE/SICE International Symposium on System Integration (SII)},\n  year = {2026},\n  pages = {869--874},\n  doi = {10.1109/SII64115.2026.11404724}\n}",
+  "accent": "plum",
+  "eyebrow": "Robot Navigation · Foundation Models",
+  "title": "NAIS",
+  "cardKeywords": [
+    "Semantic Navigation",
+    "Foundation Models"
+  ],
+  "subtitle": "Robots that understand \"I'm thirsty\" — and figure out where to go",
+  "heroImage": "../img/outcomes/NAIS.jpg",
+  "teaser": "A ROS 2 framework that lets mobile robots build a live map of meaning — objects, rooms, relations — and navigate from natural requests like \"I'm thirsty\".",
+  "intro": "Tell today's robots \"go to coordinates 3.2, 5.7\" and they will oblige. Tell them \"I'm thirsty\" and they are lost. NAIS (Navigation AI Impulse by Scene Graph) closes that gap: it is a modular ROS 2 framework that lets a mobile robot build a live map of meaning — which objects are in which rooms, and how they relate — and use it to act on everyday human requests.",
+  "why": {
+    "text": "For robots to be useful in homes, offices, and care settings, people should not have to speak 'robot'. The robot should understand people. Turning vague, human phrases into sensible actions — finding a water dispenser when someone is thirsty, a chair when someone is tired — is a key step toward machines that fit into daily life instead of demanding technical skills from their users."
+  },
+  "highlights": [
+    "Scene Graphs",
+    "Language-Guided Navigation",
+    "ROS 2",
+    "Vision-Language Models",
+    "Real-Time"
+  ],
+  "collaborators": [
+    {
+      "name": "Jose M. Flores Gonzalez",
+      "role": "Lead Developer — Framework \u0026 Experiments",
+      "period": "EDIT ME (e.g. Oct 2025 – May 2026)",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Enrique Coronado",
+      "role": "Supervision — System Architecture",
+      "period": "2025 – Present",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Natsuki Yamanobe",
+      "role": "Supervision — Research Direction",
+      "period": "EDIT ME",
+      "affiliation": "AIST, Japan"
     }
-
-    // ---------- Load JSON matching this file's own name ----------
-    async function loadResearch() {
-      const app = document.getElementById('app');
-      const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
-        .replace(/\.html?$/i, '');
-
-      try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const p = await response.json();
-        const t = THEMES[p.accent] || THEMES.blue;
-
-        document.title = `${p.title} — Enrique Coronado`;
-        app.innerHTML = [
-          heroSection(p, t),
-          introSection(p),
-          whySection(p),
-          highlightsSection(p),
-          sectionsSection(p),
-          collaboratorsSection(p),
-        ].join('');
-
-      } catch (error) {
-        console.error(error);
-        app.innerHTML = `
-          <div class="text-center py-24">
-            <p class="text-body mb-2">Could not load the research data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
-          </div>`;
-      }
+  ],
+  "sections": [
+    {
+      "title": "A map of meaning, not just geometry",
+      "text": "While exploring, the robot combines classical SLAM mapping with a dynamic scene graph: a living diagram of objects inside rooms, and rooms inside buildings. Vision-language models describe what the camera sees in open vocabulary — no fixed list of allowed objects — while language models infer the spatial relations between them. The map updates continuously, in real time.",
+      "image": "../img/outcomes/NAIS.jpg"
+    },
+    {
+      "title": "From \"I'm thirsty\" to a navigation plan",
+      "text": "When a person makes a request, a language model interprets the intent and searches the scene graph for a sensible target — a cup, a water dispenser — then hands the goal to the classical planner that drives the robot there safely. Demonstrated on a TurtleBot 4 in real office environments, NAIS handles context-dependent commands without manual configuration.",
+      "image": "../img/projects/combini.jpg"
+    },
+    {
+      "title": "Modular and open by design",
+      "text": "NAIS is the first ROS 2 framework to unify SLAM, open-vocabulary scene graphs, and foundation-model reasoning in one deployable pipeline. Each stage — mapping, understanding, reasoning, planning — is a replaceable module, so researchers can swap in new models as AI evolves, instead of rebuilding the system from scratch."
     }
-    loadResearch();
-  </script>
+  ],
+  "slug": "nice"
+}, document.getElementById('app'));</script>
 </body>
-
 </html>

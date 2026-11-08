@@ -2,6 +2,40 @@
   "_comment": "Content of fundings.html — one object per funded project, newest / most important first. Fields: title, program (funding scheme), period, status ('active'|'completed'), description (1-2 sentences), objective (1-2 sentences, shown highlighted), image (single explanatory figure in img/), universities [..], agencies [..], amount (optional, '' hides), href (optional project link, '' hides), pillars (optional core pillars: [{title, text}], shown as a compact grid), results (optional list of top results: type is a short label like 'Prize'|'Article'|'Workshop', text is a brief description, href optional link, '' hides the arrow).",
   "fundings": [
     {
+      "title": "Responsible Agentic Robotics, Robots Coexisting with Human Society",
+      "program": "FRONTia · AIST-led Exploratory Track · Agents",
+      "period": "",
+      "status": "active",
+      "description": "Within FRONTia's AIST-led Exploratory Track, the Agents area investigates multimodal AI agents capable of operating in both real and virtual spaces, with the possibility of interpreting even unspoken needs. It connects reasoning about environments, understanding human, social, and environmental context, and cooperation between agents to support human needs in a context-aware, efficient, inclusive, socially acceptable, and sustainable way.",
+      "objectiveLabel": "Research focus",
+      "objective": "Develop responsible agentic robotics systems able to coexist with people in human environments, connecting multimodal understanding and context-aware action with human-centered interaction and sensitivity to needs that people may not explicitly express.",
+      "image": "img/projects/concept_ai.jpg",
+      "imageAlt": "Illustration of a person, a robot, and a semantic map of an everyday environment",
+      "universities": ["AIST — National Institute of Advanced Industrial Science and Technology (Japan)", "Osaka University (Japan)"],
+      "agencies": [],
+      "amount": "",
+      "href": "https://frontia-ai.go.jp/en/",
+      "pillars": [
+        {
+          "title": "Real and Virtual Environments",
+          "text": "Model environments to support multimodal agents acting across physical and digital spaces."
+        },
+        {
+          "title": "Human, Social & Environmental Context",
+          "text": "Understand people, social relationships, and environmental conditions to connect agent behavior with human needs."
+        },
+        {
+          "title": "Cooperative Agents",
+          "text": "Explore coordination and cooperation among agents in large-scale systems."
+        },
+        {
+          "title": "Unspoken Needs",
+          "text": "Investigate how agents can interpret needs that people do not state explicitly."
+        }
+      ],
+      "results": []
+    },
+    {
       "title": "CHARISM — Japan-UK Centre for Human-Oriented AI and Robotics in Inclusive and Sustainable Manufacturing",
       "program": "JST ASPIRE · EPSRC — Japan-UK Joint Call on Artificial Intelligence and Information",
       "period": "2026–2030",
@@ -28,26 +62,6 @@
         }
       ],
       "results": []
-    },
-    {
-      "title": "EDIT ME — Completed Project Name",
-      "program": "EDIT ME — Funding Program / Scheme",
-      "period": "2022–2024",
-      "status": "completed",
-      "description": "EDIT ME — brief description of a completed international project.",
-      "objective": "EDIT ME — the objective this project pursued and achieved.",
-      "image": "img/projects/twin.jpg",
-      "universities": ["AIST (Japan)", "EDIT ME — University"],
-      "agencies": ["EDIT ME — Funding Agency"],
-      "amount": "",
-      "href": "",
-      "results": [
-        {
-          "type": "Prize",
-          "text": "EDIT ME — brief description of a prize or award obtained through this project.",
-          "href": ""
-        }
-      ]
     }
   ]
 }

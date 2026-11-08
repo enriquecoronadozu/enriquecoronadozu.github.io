@@ -4,81 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>News — Enrique Coronado</title>
+  <title>From Large Language Models to Agentic AI in Industry 5.0: A Socio-Technical Framework — Enrique Coronado</title>
 
-  <!-- ============================================================
-       NEWS ARTICLE TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         news/my-article.html  ->  loads  news/my-article.json
-
-       New article = new JSON + run `python3 generate.py`
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS (only the first six are required):
-         id, date, category ("Paper"|"Award"|"Milestone"|
-           "Position"|"Members"|...), title, summary, img
-         byline        journal / organization / context line
-         body          array of paragraphs, blog-style
-         subtitle1..3  section headings, with
-         description1..3  their paragraphs
-         highlight     one key sentence, shown as a callout
-         url           main external link (paper, program, ...)
-         links         extra buttons: [{ label, href }]
-       Every optional field is skipped if missing. Layout follows
-       about.html: small image + facts in a sidebar, article text
-       in the main column.
-       ============================================================ -->
+<!-- Canonical layout. Content comes from the matching collection JSON.
+     Edit this template, then run python generate.py. Homepage selection: site.json. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/news.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -86,20 +27,20 @@
   <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="../index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="text-blue">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="../about.html" class="hover:text-blue transition-colors">About</a>
+<a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="../news.html" class="text-blue" aria-current="page">News</a>
+<a href="../fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="../interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -108,18 +49,19 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="text-blue">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="../about.html" class="hover:text-ink">About</a>
+<a href="../outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="../research/index.html" class="hover:text-ink">Research</a>
+<a href="../publications.html" class="hover:text-ink">Publications</a>
+<a href="../news.html" class="text-blue" aria-current="page">News</a>
+<a href="../fundings.html" class="hover:text-ink">Funding</a>
+<a href="../interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="../js/navigation.js" defer></script>
+
 
   <main id="article-content" class="max-w-site mx-auto px-5 py-10 md:py-16">
     <div class="flex justify-center py-24" aria-label="Loading">
@@ -130,9 +72,10 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
+
 
   <script>
     // ---------- Mobile menu ----------
@@ -155,18 +98,31 @@
       return `<section>${heading}<p class="text-body text-lg leading-[1.8] text-justify">${text}</p></section>`;
     }
 
-    async function loadArticle() {
+    function loadArticle() {
       const container = document.getElementById('article-content');
 
-      // The JSON filename is derived from THIS file's name:
-      // some-article.html -> some-article.json (no editing needed per copy)
+      // The generator includes the matching article data for local previews.
       const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
         .replace(/\.html?$/i, '');
 
       try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const a = await response.json();
+        const a = {
+  "date": "March 12, 2026",
+  "category": "Paper",
+  "byline": "Robotics (MDPI)",
+  "title": "From Large Language Models to Agentic AI in Industry 5.0: A Socio-Technical Framework",
+  "summary": "New article in 'Robotics' introduces the Responsible Agentic Robotics (RAR) framework, a conceptual socio-technical perspective that structures the lifecycle deployment of agentic AI-enabled robotic systems around three core layers: context, design, and value.",
+  "img": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format\u0026fit=crop\u0026q=80\u0026w=1200",
+  "subtitle1": "A Socio-Technical Perspective for Industry 5.0",
+  "description1": "The RAR perspective is explicitly grounded in socio-technical systems theory, evolving the 'Human-Centric' paradigm of Industry 5.0 toward a 'People-Centric' model. It argues that successful integration of Foundation Models in industrial settings requires identifying and mitigating human-centered and sustainability issues alongside technical considerations.",
+  "subtitle2": "The RAR Framework Architecture",
+  "description2": "The framework structures agentic AI deployment through three interdependent layers: the Context layer (human, robot, and environment states), the Design layer (mechanisms for advanced perception, cognition, and responsible innovation), and the Value layer (outcomes encompassing both technical usefulness and social well-being).",
+  "highlight": "The transition to agentic AI marks a shift toward 'human-at-the-center-of-the-loop,' where robots are not just isolated inference engines but autonomous collaborators that uphold the values, needs, and fundamental rights of workers.",
+  "subtitle3": "Systematic Review of the Post-ChatGPT Era",
+  "description3": "A review of 21 peer-reviewed studies published between 2023 and 2025 reveals that research remains predominantly technology-centric. The RAR framework addresses this gap by proposing research directions that prioritize worker empowerment, inclusivity, and environmental impact in multimodal human-robot collaboration.",
+  "url": "https://doi.org/10.3390/robotics15030058",
+  "slug": "paper-robotics-march-12-2026"
+};
 
         const chip = (a.category || 'News').toUpperCase();
 
@@ -261,7 +217,6 @@
         container.innerHTML = `
           <div class="text-center py-24">
             <p class="text-body mb-2">Could not load the article data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
           </div>`;
       }
     }

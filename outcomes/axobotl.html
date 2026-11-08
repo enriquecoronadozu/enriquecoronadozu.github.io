@@ -1,333 +1,196 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research — Enrique Coronado</title>
-
-  <!-- ============================================================
-       RESEARCH-TOPIC TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         outcomes/nep-plus.html  ->  loads  outcomes/nep-plus.json
-
-       New research topic = new JSON + run `python3 generate.py`
-       (this also rebuilds outcomes/index.html, the listing of ALL topics).
-       To feature it in the index.html "01 Research" carousel, add its
-       slug to outcomes/featured.json. Optional card fields: "teaser"
-       (short card text, falls back to subtitle) and "cardImage"
-       (falls back to heroImage).
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS (see outcomes/nep-plus.json for a full example):
-         type, accent ("plum"|"blue"|"teal"), eyebrow, title,
-         subtitle, intro,
-         why          { text }  "Why it matters" for a general
-                      audience — rendered as a highlighted callout
-         highlights   ["chip", "chip", ...]             (optional)
-         sections     [{ title, text, image }]          (optional;
-                       image optional per section; AT MOST TWO
-                       images render per page — extras are ignored,
-                       shown small and framed next to the text)
-         collaborators (optional) table of people involved:
-                      [{ name, role, period, affiliation }]
-                      period free-form, e.g. "Oct 2025 – May 2026"
-         heroImage    NOT shown on this page — used only for the
-                      index.html carousel card and outcomes/index.html
-                      listing (with optional "teaser" / "cardImage")
-       Every optional section is skipped if its field is missing.
-       Write for the GENERAL PUBLIC: short sentences, no jargon.
-       This template is intentionally LIGHTER than the project one:
-       it explains a paper, framework, or vision — not a full project.
-       ============================================================ -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#121212">
+  <title>Axobotl — Enrique Coronado</title>
+  <!-- Canonical hardware prototype layout. Edit the matching JSON, then run python generate.py. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
-    rel="stylesheet">
-
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-            plum: { from: '#8A4B9B', via: '#7A3D8C', to: '#5F2D74' },
-            mint: { DEFAULT: '#AEE8D4', text: '#BDEFE1', ink: '#123B33' },
-            teal: { DEFAULT: '#14555A', dark: '#0E4347' },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .card-glow { box-shadow: 0 0 44px rgba(255, 255, 255, 0.28); }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/framework.css">
+<!-- Generated from templates/hardware-prototype.html; edit source, then run python generate.py. -->
 </head>
-
-<body class="text-ink antialiased">
-
-  <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
-  <nav aria-label="Main">
-    <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="../index.html" class="leading-tight shrink-0">
-        <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
-      </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
-      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Toggle menu">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="hover:text-ink">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Rendered from <this-file-name>.json -->
-  <div id="app">
-    <div class="flex justify-center py-24" aria-label="Loading">
-      <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-      <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
-    </div>
-  </footer>
-
-  <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    // ---------- Accent themes (maps JSON "accent" -> classes) ----------
-    const THEMES = {
-      plum: {
-        panel: 'bg-gradient-to-b from-plum-from via-plum-via to-plum-to',
-        heading: 'text-mint-text',
-        capsule: 'bg-mint text-mint-ink hover:bg-white',
-        eyebrow: 'text-plum-via',
-      },
-      blue: {
-        panel: 'bg-gradient-to-br from-blue to-blue-deep',
-        heading: 'text-cyan',
-        capsule: 'bg-cyanfill text-ink hover:bg-white',
-        eyebrow: 'text-blue',
-      },
-      teal: {
-        panel: 'bg-gradient-to-br from-teal to-teal-dark',
-        heading: 'text-mint-text',
-        capsule: 'bg-mint text-mint-ink hover:bg-white',
-        eyebrow: 'text-teal',
-      },
-    };
-
-    // ---------- Section builders (each returns '' if data missing) ----------
-    // No hero image: the page opens with words, not a banner.
-    function heroSection(p, t) {
-      return `
-      <header class="max-w-site mx-auto px-5 pt-6">
-        <p class="meta text-faint mb-6">
-          <a href="../index.html" class="hover:text-ink">Home</a> /
-          <a href="index.html" class="hover:text-ink">Research</a> /
-          <span class="${t.eyebrow}">${p.type || 'Research'}</span>
-        </p>
-        <div class="max-w-3xl">
-          <p class="meta ${t.eyebrow} mb-4">${p.eyebrow || ''}</p>
-          <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.08] mb-5">${p.title}</h1>
-          <p class="text-xl text-body leading-relaxed">${p.subtitle || ''}</p>
-        </div>
-      </header>`;
+<body class="hardware">
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <div id="app"></div>
+  <noscript><p>Enable JavaScript to view this prototype, or <a href="../publications.html">browse the publications</a>.</p></noscript>
+  <script src="../js/outcome-ui.js"></script>
+  <script src="../js/outcome-framework.js"></script>
+  <script>OutcomeFramework.render({
+  "layout": "system",
+  "type": "Social robot prototype",
+  "prototypeStatus": "Research prototype · Social robotics",
+  "heroImageAlt": "Axobotl's expressive smartphone face held in a pink prototype mount",
+  "hero": {
+    "title": "A small companion for everyday well-being.",
+    "description": "An affordable desktop social robot combining a smartphone face, accessible hardware, and participatory design to explore healthier everyday habits.",
+    "primaryLabel": "Explore the prototype"
+  },
+  "impact": {
+    "title": "Make care-oriented robotics approachable.",
+    "emphasis": "Start where everyday habits happen.",
+    "text": "Axobotl explores how a friendly, affordable desktop robot can encourage healthier routines among students and office workers. Its design connects expressive interaction with accessible components and the participation of its future users."
+  },
+  "challenges": [
+    {
+      "title": "The human need",
+      "text": "Everyday routines form around study and work. The project explores a companion that can sit within those settings and encourage attention to well-being."
+    },
+    {
+      "title": "The hardware challenge",
+      "text": "The cost of social robots can limit access. Axobotl's approach brings together widely available computing, a smartphone, and a printed body."
+    },
+    {
+      "title": "The design opportunity",
+      "text": "Invite students and staff into ideation, definition, and prototyping so their experience helps shape the robot's purpose and character."
     }
-
-    function introSection(p) {
-      if (!p.intro) return '';
-      return `
-      <section class="max-w-site mx-auto px-5 pt-12 md:pt-16 pb-10">
-        <p class="text-ink text-lg md:text-xl leading-relaxed font-medium max-w-3xl pb-8 border-b border-line">${p.intro}</p>
-      </section>`;
+  ],
+  "interactionsIntro": "The prototype brings visual expression, smartphone sensing, and physical movement into a desktop social-robot design.",
+  "interactions": [
+    {
+      "title": "An expressive face",
+      "text": "A smartphone screen gives the robot a visible character. Facial expression is part of exploring how the robot communicates and feels to the people around it.",
+      "example": "Design focus: approachable, expressive feedback"
+    },
+    {
+      "title": "A familiar interface",
+      "text": "The phone brings a touch display, camera, and microphone into the prototype, providing inputs for exploring interaction, perception, and conversation.",
+      "example": "Design focus: connecting sensing with interaction"
+    },
+    {
+      "title": "Movement with character",
+      "text": "Servo-actuated movement adds a physical channel of expression alongside the on-screen face, connecting the digital interface with a tangible robot.",
+      "example": "Design focus: coordinating expression and motion"
     }
-
-    // "Why it matters" — the general-public hook, highlighted like the
-    // Objective callout on the fundings page.
-    function whySection(p) {
-      if (!p.why || !p.why.text) return '';
-      return `
-      <section class="max-w-site mx-auto px-5 pb-12">
-        <div class="bg-cyanfill/40 border-l-4 border-blue rounded-r-xl px-6 py-5 max-w-3xl">
-          <p class="meta text-blue-deep mb-1.5">Why it matters</p>
-          <p class="text-ink text-[16px] leading-relaxed">${p.why.text}</p>
-        </div>
-      </section>`;
+  ],
+  "hardwareIntro": "Four connected building blocks bring expression, sensing, control, and movement into the prototype.",
+  "hardware": [
+    {
+      "title": "Face \u0026 sensing",
+      "component": "Smartphone",
+      "text": "The screen provides the face and touch interface. The phone's camera and microphone bring sensing into the interaction design."
+    },
+    {
+      "title": "Computation \u0026 control",
+      "component": "Raspberry Pi",
+      "text": "An accessible computing platform forms the robot's control foundation and supports integration with the surrounding hardware and software."
+    },
+    {
+      "title": "Body \u0026 identity",
+      "component": "3D-printed structure",
+      "text": "The printed body supports physical prototyping, with an identity inspired by the Mexican axolotl and a form intended for desktop settings."
+    },
+    {
+      "title": "Physical expression",
+      "component": "Servo motors",
+      "text": "Affordable actuators provide movement, complementing the smartphone face as part of the robot's expressive behavior."
     }
-
-    function highlightsSection(p) {
-      if (!p.highlights || !p.highlights.length) return '';
-      const chips = p.highlights.map(h =>
-        `<span class="meta text-body bg-white rounded-full px-3.5 py-2 shadow-sm">${h}</span>`).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-14">
-        <div class="flex flex-wrap gap-2">${chips}</div>
-      </section>`;
+  ],
+  "developmentIntro": "Students and staff helped shape the robot through a participatory design process.",
+  "development": [
+    {
+      "title": "Ideate together",
+      "text": "Bring future users into the discussion of what the robot should do and how it should feel."
+    },
+    {
+      "title": "Define the experience",
+      "text": "Connect ideas about everyday well-being with the robot's role, character, and interactions."
+    },
+    {
+      "title": "Prototype the form",
+      "text": "Explore the expression and physical design through a smartphone face, printed structure, and accessible components."
     }
-
-    // Article-style blocks. Sections with an image get a SMALL framed
-    // figure (glossy, like the fundings page) beside the text — and at
-    // most TWO images render per page; further images are ignored.
-    function sectionsSection(p) {
-      if (!p.sections || !p.sections.length) return '';
-      let imagesUsed = 0;
-      const blocks = p.sections.map(s => {
-        const showImage = s.image && imagesUsed < 2;
-        if (!showImage) {
-          return `
-          <div class="max-w-3xl">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>`;
-        }
-        const flip = imagesUsed % 2 === 1;
-        imagesUsed++;
-        return `
-        <div class="grid lg:grid-cols-3 gap-8 lg:gap-12 items-start">
-          <div class="${flip ? 'lg:order-last' : ''}">
-            <img src="${s.image}" alt="" loading="lazy"
-              class="w-full max-w-xs mx-auto aspect-[4/3] object-cover rounded-2xl card-glow bg-white">
-          </div>
-          <div class="lg:col-span-2">
-            <h2 class="display font-semibold text-2xl md:text-3xl mb-4">${s.title}</h2>
-            <p class="text-body text-lg leading-relaxed">${s.text}</p>
-          </div>
-        </div>`;
-      }).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24 space-y-14 md:space-y-18">${blocks}</section>`;
+  ],
+  "galleryTitle": "The smartphone-face prototype.",
+  "galleryIntro": "The smartphone display brings facial expression into a compact desktop form.",
+  "gallery": [
+    {
+      "type": "image",
+      "src": "../img/outcomes/axoface.jpg",
+      "alt": "Axobotl smartphone-face prototype with a red facial expression in a pink mount",
+      "caption": "Smartphone-face prototype with an expressive display and physical mount."
     }
-
-    // Collaborators table — editable from the JSON: one row per person
-    // with role, period (free-form, e.g. "Oct 2025 – May 2026"), and
-    // affiliation. Rendered in a glossy panel, scrollable on mobile.
-    function collaboratorsSection(p) {
-      if (!Array.isArray(p.collaborators) || !p.collaborators.length) return '';
-      const rows = p.collaborators.map(c => `
-        <tr class="border-t border-line/70">
-          <td class="py-3.5 pr-6 font-semibold text-ink whitespace-nowrap">${c.name || ''}</td>
-          <td class="py-3.5 pr-6 text-body">${c.role || ''}</td>
-          <td class="py-3.5 pr-6 text-body whitespace-nowrap">${c.period || '—'}</td>
-          <td class="py-3.5 text-body">${c.affiliation || ''}</td>
-        </tr>`).join('');
-      return `
-      <section class="max-w-site mx-auto px-5 pb-16 md:pb-24">
-        <h2 class="display font-semibold text-2xl md:text-3xl mb-6">Collaborators</h2>
-        <div class="bg-white/40 backdrop-blur-[2px] border border-white/40 rounded-2xl shadow-sm px-6 py-4 overflow-x-auto">
-          <table class="w-full text-[15px] text-left">
-            <thead>
-              <tr>
-                <th class="meta text-faint font-medium py-3 pr-6">Name</th>
-                <th class="meta text-faint font-medium py-3 pr-6">Role</th>
-                <th class="meta text-faint font-medium py-3 pr-6">Period</th>
-                <th class="meta text-faint font-medium py-3">Affiliation</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      </section>`;
+  ],
+  "resources": [
+    {
+      "label": "Participatory design in HRI",
+      "href": "participatory-design-hri.html",
+      "description": "Related theoretical work on participation, shared influence, and accessible making"
+    },
+    {
+      "label": "Project lead \u0026 contact",
+      "href": "../about.html",
+      "description": "Enrique Coronado's profile and professional contact links"
     }
-
-    // ---------- Load JSON matching this file's own name ----------
-    async function loadResearch() {
-      const app = document.getElementById('app');
-      const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
-        .replace(/\.html?$/i, '');
-
-      try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const p = await response.json();
-        const t = THEMES[p.accent] || THEMES.blue;
-
-        document.title = `${p.title} — Enrique Coronado`;
-        app.innerHTML = [
-          heroSection(p, t),
-          introSection(p),
-          whySection(p),
-          highlightsSection(p),
-          sectionsSection(p),
-          collaboratorsSection(p),
-        ].join('');
-
-      } catch (error) {
-        console.error(error);
-        app.innerHTML = `
-          <div class="text-center py-24">
-            <p class="text-body mb-2">Could not load the research data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
-          </div>`;
-      }
+  ],
+  "accent": "teal",
+  "eyebrow": "Social Robotics · Well-being",
+  "title": "Axobotl",
+  "cardKeywords": [
+    "Social Robotics",
+    "Well-being"
+  ],
+  "subtitle": "A low-cost social robot that helps students and office workers build healthier habits",
+  "heroImage": "../img/outcomes/axoface.jpg",
+  "teaser": "A friendly, affordable desktop robot — inspired by the Mexican axolotl — that encourages healthy habits among students and office workers.",
+  "intro": "Chronic diseases like diabetes, hypertension, and depression are rising worldwide — and the best medicine is prevention: better sleep, more movement, less stress. Axobotl is a small, friendly desktop robot designed to sit where those habits are formed (and broken): on the desks of students and office workers, gently encouraging healthier routines.",
+  "why": {
+    "text": "Most social robots are too expensive for the schools, clinics, and communities that could benefit most — especially in developing countries. Axobotl is built from widely available parts: a smartphone as its face, a Raspberry Pi as its brain, 3D-printed body, and affordable servo motors. Care technology should not be a luxury."
+  },
+  "highlights": [
+    "Preventive Healthcare",
+    "Low-Cost Design",
+    "3D-Printed",
+    "Participatory Design",
+    "Made with Mexico"
+  ],
+  "collaborators": [
+    {
+      "name": "Enrique Coronado",
+      "role": "Lead — Concept, Design \u0026 AI Integration",
+      "period": "2024 – Present",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Miguel Reyes",
+      "role": "Co-Author — Design \u0026 Prototyping",
+      "period": "EDIT ME (e.g. Oct 2025 – May 2026)",
+      "affiliation": "BUAP, Mexico"
+    },
+    {
+      "name": "Yahel Ramirez",
+      "role": "Co-Author — Design \u0026 Prototyping",
+      "period": "EDIT ME",
+      "affiliation": "BUAP, Mexico"
+    },
+    {
+      "name": "Isabel Pedraza",
+      "role": "Co-Author — Design \u0026 Prototyping",
+      "period": "EDIT ME",
+      "affiliation": "BUAP, Mexico"
     }
-    loadResearch();
-  </script>
+  ],
+  "sections": [
+    {
+      "title": "Designed with its future users, not just for them",
+      "text": "Axobotl was created through design thinking and participatory design: students and staff took part in the ideation, definition, and prototyping phases, shaping what the robot should do and how it should feel. Its identity is inspired by the axolotl — a beloved Mexican symbol of regeneration — making it approachable rather than intimidating.",
+      "image": "../img/outcomes/axoface.jpg"
+    },
+    {
+      "title": "Modern AI in an affordable body",
+      "text": "Despite its low cost, Axobotl is no toy: its smartphone face gives it a touch display, camera, and microphone, while its Raspberry Pi controller and servo-actuated movements enable expressive, interactive behaviors — and the integration of state-of-the-art AI for conversation and perception. It is a first step toward democratizing social robotics for preventive healthcare.",
+      "image": "../img/outcomes/cute_black.jpg",
+      "imageAlt": "Illustrative robot graphic from the existing site",
+      "imageCaption": "Illustrative robot graphic."
+    },
+    {
+      "title": "A collaboration across continents",
+      "text": "Axobotl is developed between AIST in Japan and the Benemérita Universidad Autónoma de Puebla in Mexico — an example of how international collaboration can aim technology directly at well-being and health equity, rather than only at industrial performance."
+    }
+  ],
+  "slug": "axobotl"
+}, document.getElementById('app'));</script>
 </body>
-
 </html>

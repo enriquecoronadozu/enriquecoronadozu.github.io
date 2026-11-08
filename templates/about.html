@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biography — Enrique Coronado</title>
+  <meta name="description" content="Biography of Enrique Coronado — Senior Researcher at AIST HEART.">
+
+  <!-- ============================================================
+       BIOGRAPHY PAGE
+       Content lives in the teamData object below. Supports
+       multiple people: about.html?id=enrique (default: enrique).
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
+
+
+</head>
+
+<body class="text-ink antialiased">
+
+  <!-- NAVIGATION — same bar as index.html -->
+  __HEADER__
+
+  <main class="max-w-site mx-auto px-5 py-10 md:py-16">
+
+    <!-- Name header -->
+    <header class="mb-12 md:mb-16">
+      <p class="meta text-faint mb-4">Biography</p>
+      <h1 id="header-name" class="display font-semibold text-4xl md:text-6xl leading-[1.05]"></h1>
+    </header>
+
+    <!-- Photo + expertise sidebar, biography text -->
+    <div class="flex flex-col md:flex-row gap-10 lg:gap-16">
+
+      <aside class="w-full md:w-80 flex-shrink-0">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white shadow-sm mb-8">
+          <img id="member-img" src="" alt="" class="w-full h-full object-cover">
+          <span id="member-role"
+            class="absolute bottom-4 left-4 bg-blue text-white text-[10px] font-bold tracking-wider uppercase rounded-full px-3 py-1.5"></span>
+        </div>
+
+        <p class="meta text-faint mb-4">Expertise</p>
+        <div id="expertise-list" class="flex flex-wrap gap-2"></div>
+      </aside>
+
+      <div class="flex-grow max-w-3xl">
+        <div id="bio-paragraphs" class="space-y-6 text-body text-lg leading-[1.8] text-justify"></div>
+
+        <!-- Profile links -->
+        <div class="mt-12 pt-10 border-t border-line">
+          <p class="meta text-faint mb-5">Profiles</p>
+          <div id="social-links-container" class="flex flex-wrap gap-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 · INSTITUTIONAL JOURNEY — rendered from journeyData below -->
+    <section class="mt-20 md:mt-28">
+      <div class="flex flex-col lg:flex-row lg:justify-between gap-6 mb-10">
+        <div class="flex items-baseline gap-4">
+          <span class="meta text-blue/60 text-2xl md:text-3xl">01</span>
+          <h2 class="display font-semibold text-3xl md:text-5xl text-blue">Institutional Journey</h2>
+        </div>
+        <p class="text-body text-lg leading-relaxed lg:max-w-xl">
+          From mechatronics in Mexico to responsible physical AI in Japan — the institutions that
+          shaped this path.
+        </p>
+      </div>
+      <div id="journey-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- 02 · COLLABORATORS — rendered from collaboratorsData below -->
+    <section class="mt-20 md:mt-28">
+      <div class="flex flex-col lg:flex-row lg:justify-between gap-6 mb-10">
+        <div class="flex items-baseline gap-4">
+          <span class="meta text-blue/60 text-2xl md:text-3xl">02</span>
+          <h2 class="display font-semibold text-3xl md:text-5xl text-blue">Collaborators</h2>
+        </div>
+        <p class="text-body text-lg leading-relaxed lg:max-w-xl">
+          International research networks across Japan, Mexico, Canada, the UK, Norway, and Australia.
+        </p>
+      </div>
+      <div id="collab-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+
+  </main>
+
+  __FOOTER_HTML__
+
+<!-- Biography, journey and collaborators: edit about.json, then regenerate. -->
+  <script>
+    const teamData = __TEAM_DATA__;
+    const journeyData = __JOURNEY_DATA__;
+    const collaboratorsData = __COLLABORATORS_DATA__;
+  </script>
+
+  <!-- BEHAVIOR -->
+  <script>
+    // ---------- Page rendering ----------
+    function initPage() {
+      const memberId = new URLSearchParams(location.search).get('id') || 'enrique';
+      const member = teamData[memberId];
+      if (!member) return;
+
+      // Name: last name in blue
+      const nameArr = member.name.split(' ');
+      const firstName = nameArr.shift();
+      const lastName = nameArr.join(' ');
+      document.getElementById('header-name').innerHTML =
+        `${firstName} <span class="text-blue">${lastName}</span>`;
+
+      // Core info
+      document.title = `Biography — ${member.name}`;
+      const img = document.getElementById('member-img');
+      img.src = member.image;
+      img.alt = member.name;
+      document.getElementById('member-role').textContent = member.role;
+      document.getElementById('footer-text').textContent = member.footer;
+
+      // Expertise chips
+      document.getElementById('expertise-list').innerHTML = member.expertise.map(skill =>
+        `<span class="meta text-body bg-white rounded-full px-3.5 py-2 shadow-sm">${skill}</span>`
+      ).join('');
+
+      // Profile capsule links
+      document.getElementById('social-links-container').innerHTML =
+        Object.values(member.socials).filter(social => social.url).map(social => `
+          <a href="${social.url}" target="_blank" rel="noopener"
+            class="group inline-flex items-center gap-2.5 bg-white rounded-full px-6 py-3.5 font-medium text-[15px] text-body shadow-sm hover:text-blue transition-colors">
+            ${social.label}
+            <svg class="w-4 h-4 text-faint group-hover:text-blue transition-colors" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>`
+        ).join('');
+
+      // Biography paragraphs
+      document.getElementById('bio-paragraphs').innerHTML =
+        member.bio.map(para => `<p>${para}</p>`).join('');
+    }
+
+    initPage();
+
+    // ---------- Logo helper: image when available, monogram otherwise ----------
+    // Logos render desaturated and come alive on hover — modern logo-wall
+    // feel that keeps the muted palette of the site.
+    function logoBlock(item, sizeClasses) {
+      if (item.logo) {
+        return `<img src="${item.logo}" alt="${item.name}" loading="lazy"
+          class="${sizeClasses} object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">`;
+      }
+      return `<div class="${sizeClasses} flex items-center justify-center rounded-2xl bg-cyanfill/60
+          text-blue display font-semibold text-lg group-hover:bg-cyanfill transition-colors">${item.short}</div>`;
+    }
+
+    // ---------- 01 · Institutional Journey ----------
+    // Glass-effect cards (same as "02 Projects" on index.html): the logo
+    // fills a band across the top, with the status badge floating over it.
+    function journeyLogo(j) {
+      if (j.logo) {
+        return `<img src="${j.logo}" alt="${j.name}" loading="lazy"
+          class="w-full h-full object-contain">`;
+      }
+      return `<span class="display font-semibold text-2xl text-blue">${j.short}</span>`;
+    }
+
+    function renderJourney() {
+      document.getElementById('journey-grid').innerHTML = journeyData.map((j, i) => `
+        <div class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+          <div class="relative h-36 bg-white flex items-center justify-center p-3">
+            ${journeyLogo(j)}
+            ${j.current
+              ? '<span class="absolute top-3 left-3 bg-blue text-white meta rounded-full px-2.5 py-1">Now</span>'
+              : `<span class="absolute top-3 left-3 bg-white/70 text-faint meta rounded-full px-2.5 py-1">0${i + 1}</span>`}
+          </div>
+          <div class="p-6 flex flex-col gap-1.5">
+            <p class="meta text-blue">${j.period} · ${j.country}</p>
+            <p class="text-body text-sm leading-relaxed">${j.role}</p>
+            <p class="text-faint text-xs leading-snug mt-1">${j.name}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    // ---------- 02 · Collaborators ----------
+    // The logo fills the whole card (white background for consistency),
+    // with the country floating on top — same style as the journey badges.
+    function collabLogo(c) {
+      if (c.logo) {
+        return `<img src="${c.logo}" alt="${c.name}" title="${c.name}" loading="lazy"
+          class="w-full h-full object-contain p-6">`;
+      }
+      return `<span class="display font-semibold text-2xl text-blue" title="${c.name}">${c.short}</span>`;
+    }
+
+    function renderCollaborators() {
+      document.getElementById('collab-grid').innerHTML = collaboratorsData.map(c => `
+        <div class="group relative aspect-[4/3] rounded-3xl bg-white overflow-hidden flex items-center justify-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          ${collabLogo(c)}
+          <span class="absolute top-3 left-3 bg-white/70 text-faint meta rounded-full px-2.5 py-1">${c.country}</span>
+        </div>`).join('');
+    }
+
+    renderJourney();
+    renderCollaborators();
+  </script>
+</body>
+
+</html>

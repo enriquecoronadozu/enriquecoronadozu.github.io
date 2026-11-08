@@ -1,8 +1,54 @@
 {
+  "layout": "technical",
+  "showInDirectory": false,
   "type": "Research",
+  "hero": {
+    "title": "Ask naturally. Navigate by meaning.",
+    "description": "A modular ROS 2 framework that connects scene understanding with everyday language, helping mobile robots turn a human request into a navigation goal."
+  },
+  "heroMedia": {
+    "src": "../test.mp4",
+    "poster": "../img/projects/combini.jpg",
+    "caption": "Illustrative robotics footage · temporary"
+  },
+  "impact": {
+    "title": "A destination begins with intent.",
+    "emphasis": "Give the robot a map of meaning.",
+    "text": "People describe what they need. Robots navigate to locations. NAIS connects those two worlds through a live scene graph of objects, rooms, and relationships, making the environment part of how a request is interpreted."
+  },
+  "challenges": [
+    {"title": "The technical problem", "text": "A geometric map tells a robot where it can move, but does not by itself explain what an object is or why a person might need it."},
+    {"title": "The human problem", "text": "People should not need coordinates or a fixed command vocabulary to express an everyday navigation request."},
+    {"title": "The opportunity", "text": "Connect language, contextual scene knowledge, and navigation in a pipeline researchers can inspect and extend."}
+  ],
+  "advantagesIntro": "Perception, spatial knowledge, reasoning, and planning each have a clear role in the same navigation pipeline.",
+  "advantages": [
+    {"title": "Requests with context", "text": "Interpret a phrase such as ‘I'm thirsty’ in relation to the objects and places represented in the scene graph."},
+    {"title": "A richer map", "text": "Combine SLAM geometry with open-vocabulary descriptions and relationships between objects, rooms, and buildings."},
+    {"title": "Replaceable building blocks", "text": "Keep mapping, scene understanding, reasoning, and planning modular, so researchers can explore new models without replacing the entire pipeline."}
+  ],
+  "applications": [
+    {"title": "Everyday requests", "text": "Explore navigation interfaces that begin with a person's need and identify a relevant place or object in the mapped environment.", "example": "Example request: ‘I'm thirsty’ → look for a relevant water source"},
+    {"title": "Context-aware robot guidance", "text": "Prototype ways to direct a mobile robot through an office or shared indoor space using semantic targets instead of coordinates.", "example": "Example request: ‘Find a place to sit’ → locate a chair in the scene graph"},
+    {"title": "Navigation research", "text": "Compare alternative perception or reasoning modules while retaining the surrounding ROS 2 mapping and navigation pipeline.", "example": "Research question: how does a different model change target selection?"}
+  ],
+  "architectureTitle": "From a human request to a robot goal.",
+  "architectureIntro": "Scene knowledge connects a person's words with a target that the navigation system can use.",
+  "pipeline": [
+    {"title": "Map", "text": "Build a geometric map of the environment through SLAM."},
+    {"title": "Understand", "text": "Describe observed objects and organize spatial relationships in a scene graph."},
+    {"title": "Reason", "text": "Interpret the request and identify a relevant target using language and scene context."},
+    {"title": "Navigate", "text": "Pass the selected goal to the robot's navigation planner."}
+  ],
+  "resources": [
+    {"label": "Read the paper", "href": "https://doi.org/10.1109/SII64115.2026.11404724", "description": "IEEE/SICE SII · 2026 · Framework and real-time scene-graph navigation"},
+    {"label": "Related publications", "href": "../publications.html", "description": "Explore the wider research on human-centered robotics and AI"}
+  ],
+  "citation": "@inproceedings{gonzalez2026nais,\n  author = {Jose M. Flores Gonzalez and Enrique Coronado and Natsuki Yamanobe},\n  title = {NAIS: A Modular ROS 2 Framework for Real-Time Scene Graph Construction and Language-Guided Navigation},\n  booktitle = {IEEE/SICE International Symposium on System Integration (SII)},\n  year = {2026},\n  pages = {869--874},\n  doi = {10.1109/SII64115.2026.11404724}\n}",
   "accent": "plum",
   "eyebrow": "Robot Navigation · Foundation Models",
   "title": "NAIS",
+  "cardKeywords": ["Semantic Navigation", "Foundation Models"],
   "subtitle": "Robots that understand \"I'm thirsty\" — and figure out where to go",
   "heroImage": "../img/outcomes/NAIS.jpg",
   "teaser": "A ROS 2 framework that lets mobile robots build a live map of meaning — objects, rooms, relations — and navigate from natural requests like \"I'm thirsty\".",
@@ -10,11 +56,32 @@
   "why": {
     "text": "For robots to be useful in homes, offices, and care settings, people should not have to speak 'robot'. The robot should understand people. Turning vague, human phrases into sensible actions — finding a water dispenser when someone is thirsty, a chair when someone is tired — is a key step toward machines that fit into daily life instead of demanding technical skills from their users."
   },
-  "highlights": ["Scene Graphs", "Language-Guided Navigation", "ROS 2", "Vision-Language Models", "Real-Time"],
+  "highlights": [
+    "Scene Graphs",
+    "Language-Guided Navigation",
+    "ROS 2",
+    "Vision-Language Models",
+    "Real-Time"
+  ],
   "collaborators": [
-    { "name": "Jose M. Flores Gonzalez", "role": "Lead Developer — Framework & Experiments", "period": "EDIT ME (e.g. Oct 2025 – May 2026)", "affiliation": "AIST, Japan" },
-    { "name": "Enrique Coronado", "role": "Supervision — System Architecture", "period": "2025 – Present", "affiliation": "AIST, Japan" },
-    { "name": "Natsuki Yamanobe", "role": "Supervision — Research Direction", "period": "EDIT ME", "affiliation": "AIST, Japan" }
+    {
+      "name": "Jose M. Flores Gonzalez",
+      "role": "Lead Developer — Framework & Experiments",
+      "period": "EDIT ME (e.g. Oct 2025 – May 2026)",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Enrique Coronado",
+      "role": "Supervision — System Architecture",
+      "period": "2025 – Present",
+      "affiliation": "AIST, Japan"
+    },
+    {
+      "name": "Natsuki Yamanobe",
+      "role": "Supervision — Research Direction",
+      "period": "EDIT ME",
+      "affiliation": "AIST, Japan"
+    }
   ],
   "sections": [
     {

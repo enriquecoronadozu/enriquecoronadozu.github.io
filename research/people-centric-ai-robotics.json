@@ -5,9 +5,9 @@
   "title": "People-Centric AI & Robotics",
   "subtitle": "Designing embodied intelligent systems that prioritize human needs, safety, and collective societal value",
   "heroImage": "../img/projects/social.jpg",
-  "intro": "People-Centric AI & Robotics moves beyond optimizing technology or individual user experience toward innovation that serves communities and society. It keeps humans at the center of decision-making across the full lifecycle of a system \u2014 design, deployment, and governance \u2014 ensuring transparency, trust, and meaningful collaboration between people and machines.",
+  "intro": "People-Centric AI & Robotics moves beyond optimizing technology or individual user experience toward innovation that serves communities and society. It keeps humans at the center of decision-making across the full lifecycle of a system — design, deployment, and governance — ensuring transparency, trust, and meaningful collaboration between people and machines.",
   "vision": {
-    "text": "Create AI and robotic systems that enhance human capabilities while preserving autonomy, dignity, and social well-being \u2014 shifting the focus from individual users to communities, diverse stakeholders, and long-term societal outcomes.",
+    "text": "Create AI and robotic systems that enhance human capabilities while preserving autonomy, dignity, and social well-being — shifting the focus from individual users to communities, diverse stakeholders, and long-term societal outcomes.",
     "image": "../img/projects/vision1.png"
   },
   "activities": [
@@ -28,7 +28,6 @@
     }
   ],
   "publications": [
-
     {
       "title": "Robots for Well-being: Design and Integration of a Low-Cost Social Robot Prototype for Promoting Healthy Habits",
       "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
@@ -41,5 +40,16 @@
       "date": "2022",
       "href": "https://www.mdpi.com/2075-1702/10/8/708"
     }
-  ]
+  ],
+  "homeCard": {
+    "meta": "Inclusion, Empathy & Ethics by Design",
+    "title": "People-Centric AI & Robotics",
+    "description": "Designing AI and robotics with people and communities, bringing inclusion, responsible innovation, and societal values into the full lifecycle of a system.",
+    "img": "img/projects/social-mini.jpg",
+    "tags": [
+      "Participatory Design",
+      "Inclusion",
+      "Responsible AI"
+    ]
+  }
 }

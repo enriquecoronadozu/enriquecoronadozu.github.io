@@ -4,103 +4,160 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Outcomes — Enrique Coronado</title>
-  <!-- GENERATED FILE — do not edit. Run `python3 generate.py` to rebuild. -->
+  <meta name="description" content="Explore my recent results from collaborations, internships, and personal projects.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = { theme: { extend: {
-      colors: {
-        ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-        sky: '#4E9FD9', lime: '#DCF34B',
-        blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-        cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-        plum: { from: '#8A4B9B', via: '#7A3D8C', to: '#5F2D74' },
-        mint: { DEFAULT: '#AEE8D4', text: '#BDEFE1', ink: '#123B33' },
-        teal: { DEFAULT: '#14555A', dark: '#0E4347' },
-      },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-      },
-      maxWidth: { site: '80rem' },
-    }}}
-  </script>
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem;
-            font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-    a:focus-visible { outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px; }
-  </style>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+<!-- Generated from templates/outcomes-index.html; edit source, then run python generate.py. -->
 </head>
 <body class="text-ink antialiased">
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="../index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
         <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="../about.html" class="hover:text-blue transition-colors">About</a>
+<a href="../outcomes/index.html" class="text-blue" aria-current="page">Outcomes</a>
+<a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="../news.html" class="hover:text-blue transition-colors">News</a>
+<a href="../fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="../interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
+      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="../about.html" class="hover:text-ink">About</a>
+<a href="../outcomes/index.html" class="text-blue" aria-current="page">Outcomes</a>
+<a href="../research/index.html" class="hover:text-ink">Research</a>
+<a href="../publications.html" class="hover:text-ink">Publications</a>
+<a href="../news.html" class="hover:text-ink">News</a>
+<a href="../fundings.html" class="hover:text-ink">Funding</a>
+<a href="../interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
-  <header class="max-w-site mx-auto px-5 pt-10 pb-12">
-    <h1 class="display font-semibold text-4xl md:text-6xl mb-5">Outcomes</h1>
-    <p class="text-xl text-body max-w-2xl">Frameworks, robots, and systems born from our research — every outcome, not only the featured ones.</p>
-  </header>
-  <section class="max-w-site mx-auto px-5 pb-16 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <a href="axobotl.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+  <script src="../js/navigation.js" defer></script>
+
+  <main>
+    <header class="max-w-site mx-auto px-5 pt-10 pb-12">
+      <h1 class="display font-semibold text-4xl md:text-6xl mb-5">Outcomes</h1>
+      <p class="text-xl text-body max-w-3xl leading-relaxed">Explore my recent results from collaborations, internships, and personal projects.</p>
+    </header>
+    <div class="max-w-site mx-auto px-5 pb-20 space-y-16 md:space-y-20">
+      <section id="social-robots" aria-labelledby="social-robots-title" class="scroll-mt-28">
+  <h2 id="social-robots-title" class="display text-2xl md:text-3xl font-semibold mb-7 max-w-4xl">Robots for Social Good and Well-being</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">    <a href="axobotl.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
       <div class="h-52 overflow-hidden">
         <img src="../img/outcomes/axoface.jpg" alt="" loading="lazy"
           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
       </div>
       <div class="p-7 flex flex-col gap-2.5 flex-1">
-        <p class="meta text-teal">Research · Social Robotics · Well-being</p>
+        <p class="meta text-teal">Social Robotics · Well-being</p>
         <h3 class="display font-semibold text-2xl">Axobotl</h3>
         <p class="text-body text-[15px] leading-relaxed">A low-cost social robot that helps students and office workers build healthier habits</p>
       </div>
     </a>
-    <a href="nep-plus.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+</div>
+</section>
+<section id="theoretical-frameworks" aria-labelledby="theoretical-frameworks-title" class="scroll-mt-28">
+  <h2 id="theoretical-frameworks-title" class="display text-2xl md:text-3xl font-semibold mb-7 max-w-4xl">Responsible and Inclusive Design and Innovation Frameworks</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">    <a href="innovator-5.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+      <div class="h-52 overflow-hidden">
+        <img src="../img/outcomes/innovator-5-model.svg" alt="" loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+      </div>
+      <div class="p-7 flex flex-col gap-2.5 flex-1">
+        <p class="meta text-teal">Design Thinking · Responsible Innovation</p>
+        <h3 class="display font-semibold text-2xl">Innovator 5.0</h3>
+        <p class="text-body text-[15px] leading-relaxed">Connecting scientific inquiry, engineering, design, and responsibility in open-ended AI and robotics research.</p>
+      </div>
+    </a>
+    <a href="participatory-design-hri.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+      <div class="h-52 overflow-hidden">
+        <img src="../img/outcomes/participatory-design-principles.svg" alt="" loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+      </div>
+      <div class="p-7 flex flex-col gap-2.5 flex-1">
+        <p class="meta text-teal">Participatory Design · HRI</p>
+        <h3 class="display font-semibold text-2xl">Participatory Design in Human–Robot Interaction</h3>
+        <p class="text-body text-[15px] leading-relaxed">A conceptual lens for designing human–robot ecosystems with the people they affect.</p>
+      </div>
+    </a>
+    <a href="responsible-agentic-robotics.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+      <div class="h-52 overflow-hidden">
+        <img src="../img/projects/RAR.jpg" alt="" loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+      </div>
+      <div class="p-7 flex flex-col gap-2.5 flex-1">
+        <p class="meta text-teal">Agentic Robotics · Responsible AI</p>
+        <h3 class="display font-semibold text-2xl">Responsible Agentic Robotics</h3>
+        <p class="text-body text-[15px] leading-relaxed">A socio-technical perspective for keeping people at the center of agentic AI and human–robot collaboration.</p>
+      </div>
+    </a>
+</div>
+</section>
+<section id="robotics-software" aria-labelledby="robotics-software-title" class="scroll-mt-28">
+  <h2 id="robotics-software-title" class="display text-2xl md:text-3xl font-semibold mb-7 max-w-4xl">Robotics Software</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">    <a href="nep-plus.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
       <div class="h-52 overflow-hidden">
         <img src="../img/outcomes/nep7.png" alt="" loading="lazy"
           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
       </div>
       <div class="p-7 flex flex-col gap-2.5 flex-1">
-        <p class="meta text-blue">Research · Software Frameworks · Inclusive Technology</p>
+        <p class="meta text-blue">Robot Middleware · Inclusive Prototyping</p>
         <h3 class="display font-semibold text-2xl">NEP+</h3>
         <p class="text-body text-[15px] leading-relaxed">A human-centered framework that lets anyone — not only robotics engineers — build interactive robots and smart devices</p>
       </div>
     </a>
-    <a href="nice.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+</div>
+</section>
+<section id="internship-results" aria-labelledby="internship-results-title" class="scroll-mt-28">
+  <h2 id="internship-results-title" class="display text-2xl md:text-3xl font-semibold mb-7 max-w-4xl">Results from Internships</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">    <a href="mrtwin.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
       <div class="h-52 overflow-hidden">
-        <img src="../img/outcomes/NAIS.jpg" alt="" loading="lazy"
+        <img src="../img/outcomes/mrtwin-video-first-frame.jpg" alt="" loading="lazy"
           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
       </div>
       <div class="p-7 flex flex-col gap-2.5 flex-1">
-        <p class="meta text-plum-via">Research · Robot Navigation · Foundation Models</p>
-        <h3 class="display font-semibold text-2xl">NAIS</h3>
-        <p class="text-body text-[15px] leading-relaxed">Robots that understand "I'm thirsty" — and figure out where to go</p>
+        <p class="meta text-blue">Mixed Reality · Teleoperation</p>
+        <h3 class="display font-semibold text-2xl">MRTwin</h3>
+        <p class="text-body text-[15px] leading-relaxed">Spatial robot teleoperation through a mixed-reality interface, a digital twin, and a physical manipulator.</p>
       </div>
     </a>
+    <a href="telesign.html" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+      <div class="h-52 overflow-hidden">
+        <img src="../img/outcomes/telesign-video-first-frame.jpg" alt="" loading="lazy"
+          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+      </div>
+      <div class="p-7 flex flex-col gap-2.5 flex-1">
+        <p class="meta text-blue">Gesture Recognition · Teleoperation</p>
+        <h3 class="display font-semibold text-2xl">TeleSign</h3>
+        <p class="text-body text-[15px] leading-relaxed">An ASL-inspired gesture interface for controlling a robot arm through a static or wearable RGB camera.</p>
+      </div>
+    </a>
+</div>
+</section>
 
-  </section>
+    </div>
+  </main>
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
+
 </body>
 </html>

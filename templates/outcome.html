@@ -6,160 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research — Enrique Coronado</title>
 
-  <!-- ============================================================
-       RESEARCH-TOPIC TEMPLATE
-       Do NOT edit copies of this file. Content lives in the JSON
-       file with the SAME NAME as this HTML file:
-
-         outcomes/nep-plus.html  ->  loads  outcomes/nep-plus.json
-
-       New research topic = new JSON + run `python3 generate.py`
-       (this also rebuilds outcomes/index.html, the listing of ALL topics).
-       To feature it in the index.html "01 Research" carousel, add its
-       slug to outcomes/featured.json. Optional card fields: "teaser"
-       (short card text, falls back to subtitle) and "cardImage"
-       (falls back to heroImage).
-
-       Preview needs a local server (fetch fails on file://):
-         python3 -m http.server     -> http://localhost:8000
-
-       JSON FIELDS (see outcomes/nep-plus.json for a full example):
-         type, accent ("plum"|"blue"|"teal"), eyebrow, title,
-         subtitle, intro,
-         why          { text }  "Why it matters" for a general
-                      audience — rendered as a highlighted callout
-         highlights   ["chip", "chip", ...]             (optional)
-         sections     [{ title, text, image }]          (optional;
-                       image optional per section; AT MOST TWO
-                       images render per page — extras are ignored,
-                       shown small and framed next to the text)
-         collaborators (optional) table of people involved:
-                      [{ name, role, period, affiliation }]
-                      period free-form, e.g. "Oct 2025 – May 2026"
-         heroImage    NOT shown on this page — used only for the
-                      index.html carousel card and outcomes/index.html
-                      listing (with optional "teaser" / "cardImage")
-       Every optional section is skipped if its field is missing.
-       Write for the GENERAL PUBLIC: short sentences, no jargon.
-       This template is intentionally LIGHTER than the project one:
-       it explains a paper, framework, or vision — not a full project.
-       ============================================================ -->
+<!-- Canonical layout. Content comes from the matching collection JSON.
+     Edit this template, then run python generate.py. Homepage selection: site.json. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-            plum: { from: '#8A4B9B', via: '#7A3D8C', to: '#5F2D74' },
-            mint: { DEFAULT: '#AEE8D4', text: '#BDEFE1', ink: '#123B33' },
-            teal: { DEFAULT: '#14555A', dark: '#0E4347' },
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .card-glow { box-shadow: 0 0 44px rgba(255, 255, 255, 0.28); }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
 </head>
 
 <body class="text-ink antialiased">
 
   <!-- NAVIGATION — same bar as index.html (paths are ../ relative) -->
-  <nav aria-label="Main">
-    <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
-      <a href="../index.html" class="leading-tight shrink-0">
-        <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
-      </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="../about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="../publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="../news.html" class="hover:text-blue transition-colors">News</a>
-        <a href="../fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="../interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
-      <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Toggle menu">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-          stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="../about.html" class="hover:text-ink">About</a>
-        <a href="../outcomes/index.html" class="text-blue">Outcomes</a>
-        <a href="../research/index.html" class="hover:text-ink">Research</a>
-        <a href="../publications.html" class="hover:text-ink">Publications</a>
-        <a href="../news.html" class="hover:text-ink">News</a>
-        <a href="../fundings.html" class="hover:text-ink">Fundings</a>
-        <a href="../interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
-    </div>
-  </nav>
+  __HEADER__
 
-  <!-- Rendered from <this-file-name>.json -->
+  <!-- Matching JSON content is embedded during generation. -->
   <div id="app">
     <div class="flex justify-center py-24" aria-label="Loading">
       <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue"></div>
     </div>
   </div>
 
-  <footer>
-    <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-      <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
-    </div>
-  </footer>
+  __FOOTER_HTML__
 
+  <script src="../js/framework-sections.js"></script>
   <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
     // ---------- Accent themes (maps JSON "accent" -> classes) ----------
     const THEMES = {
       plum: {
@@ -233,12 +110,12 @@
 
     // Article-style blocks. Sections with an image get a SMALL framed
     // figure (glossy, like the fundings page) beside the text — and at
-    // most TWO images render per page; further images are ignored.
+    // all supplied images render; none are dropped.
     function sectionsSection(p) {
       if (!p.sections || !p.sections.length) return '';
       let imagesUsed = 0;
       const blocks = p.sections.map(s => {
-        const showImage = s.image && imagesUsed < 2;
+        const showImage = Boolean(s.image);
         if (!showImage) {
           return `
           <div class="max-w-3xl">
@@ -295,16 +172,14 @@
       </section>`;
     }
 
-    // ---------- Load JSON matching this file's own name ----------
-    async function loadResearch() {
+    // ---------- Render the data embedded by generate.py ----------
+    function loadResearch() {
       const app = document.getElementById('app');
       const slug = decodeURIComponent(location.pathname.split('/').pop() || '')
         .replace(/\.html?$/i, '');
 
       try {
-        const response = await fetch(`${slug}.json`);
-        if (!response.ok) throw new Error(`Could not load ${slug}.json`);
-        const p = await response.json();
+        const p = __PAGE_DATA__;
         const t = THEMES[p.accent] || THEMES.blue;
 
         document.title = `${p.title} — Enrique Coronado`;
@@ -313,8 +188,11 @@
           introSection(p),
           whySection(p),
           highlightsSection(p),
+
           sectionsSection(p),
           collaboratorsSection(p),
+          FrameworkSections.resources(p),
+          FrameworkSections.citation(p),
         ].join('');
 
       } catch (error) {
@@ -322,7 +200,6 @@
         app.innerHTML = `
           <div class="text-center py-24">
             <p class="text-body mb-2">Could not load the research data.</p>
-            <p class="meta text-faint">Expected file: ${slug}.json (and a local server — fetch does not work from file://)</p>
           </div>`;
       }
     }

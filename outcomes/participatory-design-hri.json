@@ -1,0 +1,123 @@
+{
+  "layout": "conceptual",
+  "type": "Theoretical synthesis",
+  "hero": {
+    "displayTitle": "Participatory Design in HRI",
+    "navTitle": "Participatory Design",
+    "title": "Shape robotics with the people it affects.",
+    "description": "A theoretical synthesis connecting participation, shared influence, and community benefit in the design of human–robot ecosystems.",
+    "primaryLabel": "Explore the principles",
+    "mapLabel": "Shared influence"
+  },
+  "impact": {
+    "title": "Bring people into the process.",
+    "emphasis": "Give their knowledge influence.",
+    "text": "Participatory design asks how affected people can shape robotic technologies and their place in everyday life. The review connects that commitment with questions about stakeholders, design decisions, methods, settings, and intended benefit."
+  },
+  "challenges": [
+    {"title": "The participation challenge", "text": "Being invited to comment does not guarantee influence over what is designed, how it is deployed, or whose priorities it serves."},
+    {"title": "The social challenge", "text": "A robot can affect people beyond its operator. Their situated knowledge and interests belong in the design conversation."},
+    {"title": "The opportunity", "text": "Connect democratic collaboration and mutual learning with accessible ways to imagine, make, and question robotic futures."}
+  ],
+  "contributions": [
+    {"title": "A lens on meaningful participation", "text": "Examine who is involved, what influence they have, when they take part, and how the work relates to their circumstances."},
+    {"title": "A link from process to benefit", "text": "Connect empowerment during design with the practical value that people and communities may obtain from the resulting arrangements."},
+    {"title": "A context-sensitive design agenda", "text": "Relate methods and engagement to trust, accessible making, interdisciplinary collaboration, and the needs of each community."}
+  ],
+  "applications": [
+    {"title": "Plan participation", "text": "Identify affected groups and discuss where they can influence the problem framing, design choices, and deployment decisions.", "example": "Reflection: who has a voice, and what can that voice change?"},
+    {"title": "Choose accessible ways to create", "text": "Select activities and tools that let people express lived knowledge and explore alternatives without requiring robotics expertise.", "example": "Reflection: what would make informed contribution easier?"},
+    {"title": "Review community benefit", "text": "Consider the relationship between a meaningful role in design and practical benefits in the setting where the technology may be used.", "example": "Reflection: whose everyday situation could improve?"}
+  ],
+  "accent": "teal",
+  "eyebrow": "Participatory Design · Human–Robot Interaction",
+  "title": "Participatory Design in Human–Robot Interaction",
+  "cardKeywords": ["Participatory Design", "HRI"],
+  "subtitle": "A conceptual lens for designing human–robot ecosystems with the people they affect.",
+  "heroImage": "../img/outcomes/participatory-design-principles.svg",
+  "heroImageAlt": "Six participatory-design principles connected through shared influence over human–robot ecosystem design",
+  "heroCaption": "An editorial summary diagram of the participatory-design foundations discussed in the review.",
+  "figureTitle": "Participation as shared influence",
+  "teaser": "A principles-based synthesis connecting participation, shared authority, situated knowledge, and community benefit in robot design.",
+  "intro": "This systematic review brings participatory-design theory into dialogue with human–robot interaction. Its conceptual contribution is a structured way to examine who takes part in robot design, what influence participants have, how they contribute across design stages, and whose interests the work serves. Its starting point is the established theory of participation, democracy, and mutual learning.",
+  "why": {
+    "text": "A robotic system can change the lives of people beyond its direct operator. Participatory design treats affected people as knowledgeable partners with a voice in shaping that change. The central question is how their participation can influence design decisions, rather than simply provide feedback on a solution chosen in advance."
+  },
+  "highlights": [
+    "Co-design",
+    "Shared authority",
+    "Situated knowledge",
+    "Mutual learning",
+    "Community benefit"
+  ],
+  "dimensionsTitle": "The participatory-design foundations",
+  "dimensions": [
+    {
+      "title": "Sharing decision-making power",
+      "shortTitle": "Share power",
+      "text": "Give people who may otherwise have little influence the knowledge, resources, and opportunities to shape technologies affecting their lives."
+    },
+    {
+      "title": "Democratic collaboration",
+      "shortTitle": "Collaborate",
+      "text": "Make space for affected groups to negotiate priorities and explore alternatives with designers, rather than treating their involvement as consultation alone."
+    },
+    {
+      "title": "Situated understanding",
+      "shortTitle": "Understand context",
+      "text": "Ground design in people's everyday practices and settings. Their lived expertise provides a basis for interpreting what a robotic intervention would mean."
+    },
+    {
+      "title": "Learning in both directions",
+      "shortTitle": "Learn together",
+      "text": "Designers learn about people's circumstances while participants learn about technological possibilities, supporting informed contributions and shared understanding."
+    },
+    {
+      "title": "Accessible ways to create",
+      "shortTitle": "Make accessible",
+      "text": "Use collaborative making, prototyping, and other suitable tools so that participation does not depend on professional design or robotics expertise."
+    },
+    {
+      "title": "Alternative technological futures",
+      "shortTitle": "Explore futures",
+      "text": "Allow participants to question a proposed robot, imagine different arrangements, and consider whether another response would better address their needs."
+    }
+  ],
+  "sections": [
+    {
+      "title": "A common language for participation in HRI",
+      "text": "The review organises participatory robot design through connected questions about stakeholders, their roles, design stages, methods, context, and intended impact. This vocabulary helps distinguish being asked for an opinion from sharing responsibility for a design. It also links participation to questions of usability and adoption, acceptable autonomy, conflicting expectations, and ethical decisions about human–robot ecosystems."
+    },
+    {
+      "title": "From taking part to having an effect",
+      "text": "The discussion applies a distinction between process empowerment and goal empowerment: having a meaningful role in design is different from obtaining a practical benefit in everyday life. It argues for connecting both. Participation should give people opportunities to shape implementation and deployment as well as initial ideas, with attention to the communities affected over time."
+    },
+    {
+      "title": "Participation is a relationship, not a fixed toolbox",
+      "text": "The paper frames participatory practice as dependent on context, trust, learning, and the purpose of the work. Methods cannot simply be transferred unchanged between communities. The proposed duration and activities should support the intended kind of influence, and accessible robot-building tools can help connect participants' ideas with implementation."
+    },
+    {
+      "title": "A design agenda grounded in these principles",
+      "text": "The authors' recommendations call for a wider circle of affected stakeholders, accessible participation in making, collaboration across disciplines, and needs-led examination of whether a robot is appropriate. They also connect design to community benefit and align engagement with a project's goals and setting. This agenda treats participation as a design commitment whose implications need to be considered in each community and setting."
+    }
+  ],
+  "showResources": false,
+  "resources": [
+    {
+      "label": "Read the full article",
+      "href": "https://www.tandfonline.com/doi/full/10.1080/07370024.2026.2727384",
+      "description": "Carreno-Medrano, Coronado, Zaidi, Kulić & Venture · Human–Computer Interaction · 2026"
+    },
+    {
+      "label": "Article DOI",
+      "href": "https://doi.org/10.1080/07370024.2026.2727384",
+      "description": "Participatory design in human-robot interaction research: a systematic review"
+    }
+  ],
+  "citation": "@article{carrenomedrano2026participatory,\n  author = {Pamela Carreno-Medrano and Enrique Coronado and Nawelle Zaidi and Dana Kulić and Gentiane Venture},\n  title = {Participatory design in human-robot interaction research: a systematic review},\n  journal = {Human–Computer Interaction},\n  year = {2026},\n  pages = {1--54},\n  doi = {10.1080/07370024.2026.2727384}\n}",
+  "sourceNotes": {
+    "verified": "2026-11-07",
+    "scope": "Theoretical synthesis and recommendations only; no review statistics, empirical findings, or outcome measures.",
+    "basis": "Publisher full text: Section 2; research-question framing; Sections 5.4 and 5.5. Established PD foundations are distinguished from the review's conceptual synthesis and recommendations."
+  }
+}

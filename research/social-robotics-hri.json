@@ -1,0 +1,46 @@
+{
+  "type": "Project",
+  "accent": "teal",
+  "eyebrow": "Social Intelligence & Human–Robot Interaction",
+  "title": "Social Robotics & HRI",
+  "subtitle": "Robots that interact naturally with people and support well-being in everyday environments",
+  "heroImage": "../img/projects/interaction2.jpg",
+  "intro": "My work in social robotics and human–robot interaction explores how robots can become meaningful partners in people's everyday lives. It connects the design of social robot prototypes with studies of how people communicate, collaborate, and build relationships with robots in real environments.",
+  "vision": {
+    "text": "Develop socially intelligent robots that respond to diverse people, contexts, and social norms while supporting human autonomy, trust, and well-being.",
+    "image": "../img/projects/social.jpg"
+  },
+  "activities": [
+    {
+      "title": "Social Robot Design",
+      "text": "Developing socially intelligent robots that interact naturally with diverse users in real-world settings, combining human-centred design, adaptive behaviour, and transparent communication to build trust and support meaningful collaboration.",
+      "image": "../img/projects/interaction2.jpg"
+    },
+    {
+      "title": "Human–Robot Interaction in the Wild",
+      "text": "Investigating how people interact with robots in everyday environments through real-world deployments and longitudinal studies. Developing robots that adapt to diverse users, contexts, and social norms while enabling natural and meaningful interactions.",
+      "image": "../img/projects/rize.jpg"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Robots for Well-being: Design and Integration of a Low-Cost Social Robot Prototype for Promoting Healthy Habits",
+      "venue": "IEEE International Conference on Advanced Robotics and its Social Impacts (ARSO)",
+      "date": "2025",
+      "href": "https://ieeexplore.ieee.org/abstract/document/11124986/"
+    },
+    {
+      "title": "Yōkobo: a robot to strengthen links amongst users with non-verbal behaviours",
+      "venue": "Machines",
+      "date": "2022",
+      "href": "https://www.mdpi.com/2075-1702/10/8/708"
+    }
+  ],
+  "homeCard": {
+    "meta": "Interaction, Trust & Well-being",
+    "title": "Social Robotics & HRI",
+    "description": "Creating social robots and studying how people interact with them in everyday life, with a focus on natural communication, meaningful relationships, and well-being.",
+    "img": "img/projects/interaction2.jpg",
+    "tags": ["Social Robots", "Human–Robot Interaction", "Well-being"]
+  }
+}

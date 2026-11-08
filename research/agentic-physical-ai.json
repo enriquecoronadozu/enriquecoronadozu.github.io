@@ -52,5 +52,16 @@
       "date": "Mar 2026",
       "href": "../news/paper-robotics-march-12-2026.html"
     }
-  ]
+  ],
+  "homeCard": {
+    "meta": "Embodied Intelligence & Context",
+    "title": "Physical AI & World Models",
+    "description": "Building embodied agents that understand human needs, remember changing environments, and use world models to reason and act in the physical and social world.",
+    "img": "img/projects/education-mini.jpg",
+    "tags": [
+      "Embodied Agentic AI",
+      "World Models",
+      "Human-AI Symbiosis"
+    ]
+  }
 }

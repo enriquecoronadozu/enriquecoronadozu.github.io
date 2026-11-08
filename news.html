@@ -21,47 +21,12 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
     rel="stylesheet">
 
-  <!-- DESIGN TOKENS — identical to index.html; keep in sync -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#16233F', body: '#4B5568', faint: '#8B93A3', line: '#DDE2EC',
-            sky: '#4E9FD9', lime: '#DCF34B',
-            blue: { DEFAULT: '#1173BC', deep: '#0A5697', text: '#1B6FB5' },
-            cyan: '#A9EAFB', cyanfill: '#BFF0FC',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-          },
-          maxWidth: { site: '80rem' },
-        }
-      }
-    }
-  </script>
+  <!-- Shared original design tokens: js/theme.js -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
 
-  <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-feature-settings: 'cv11', 'ss01';
-      background: linear-gradient(180deg, #F4F6FB 0%, #EAEFF8 55%, #F1F4FA 100%);
-    }
-    .display { letter-spacing: -0.025em; }
-    .meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid #1173BC; outline-offset: 3px; border-radius: 4px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+
+<!-- Generated from templates/news-index.html; edit source, then run python generate.py. -->
 </head>
 
 <body class="text-ink antialiased">
@@ -69,20 +34,20 @@
   <!-- NAVIGATION — same bar as index.html -->
   <nav aria-label="Main">
     <div class="max-w-site mx-auto px-5 h-16 flex items-center justify-between gap-6">
+
       <a href="index.html" class="leading-tight shrink-0">
         <span class="block font-bold text-[17px] display">Enrique Coronado</span>
-        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR
-          WELLBEING</span>
+        <span class="block text-[10px] text-faint font-medium tracking-wide">AIST · INTEGRATED RESEARCH CENTER FOR WELLBEING</span>
       </a>
-      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium">
-        <a href="about.html" class="hover:text-blue transition-colors">About</a>
-        <a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
-        <a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
-        <a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
-        <a href="news.html" class="text-blue">News</a>
-        <a href="fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="interships.html" class="hover:text-blue transition-colors">Internships</a>
-      </div>
+
+      <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium"><a href="about.html" class="hover:text-blue transition-colors">About</a>
+<a href="outcomes/index.html" class="hover:text-blue transition-colors">Outcomes</a>
+<a href="research/index.html" class="hover:text-blue transition-colors">Research</a>
+<a href="publications.html" class="hover:text-blue transition-colors">Publications</a>
+<a href="news.html" class="text-blue" aria-current="page">News</a>
+<a href="fundings.html" class="hover:text-blue transition-colors">Funding</a>
+<a href="interships.html" class="hover:text-blue transition-colors">Internships</a></div>
+
       <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-expanded="false" aria-controls="mobile-menu"
         aria-label="Toggle menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -91,27 +56,24 @@
         </svg>
       </button>
     </div>
+
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white px-5 py-5">
-      <div class="flex flex-col gap-4 text-[15px] font-medium text-body">
-        <a href="about.html" class="hover:text-ink">About</a>
-        <a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
-        <a href="research/index.html" class="hover:text-ink">Research</a>
-        <a href="publications.html" class="hover:text-ink">Publications</a>
-        <a href="news.html" class="text-blue">News</a>
-        <a href="fundings.html" class="hover:text-blue transition-colors">Fundings</a>
-        <a href="interships.html" class="text-blue font-semibold">Internships →</a>
-      </div>
+      <div class="flex flex-col gap-4 text-[15px] font-medium text-body"><a href="about.html" class="hover:text-ink">About</a>
+<a href="outcomes/index.html" class="hover:text-ink">Outcomes</a>
+<a href="research/index.html" class="hover:text-ink">Research</a>
+<a href="publications.html" class="hover:text-ink">Publications</a>
+<a href="news.html" class="text-blue" aria-current="page">News</a>
+<a href="fundings.html" class="hover:text-ink">Funding</a>
+<a href="interships.html" class="text-blue font-semibold">Internships →</a></div>
     </div>
   </nav>
+  <script src="js/navigation.js" defer></script>
+
 
   <main class="max-w-site mx-auto px-5 py-10 md:py-16">
 
     <!-- Header -->
     <header class="mb-10 md:mb-14">
-      <p class="meta text-faint mb-4">
-        <a href="index.html" class="hover:text-ink">Home</a> /
-        <span class="text-blue">News</span>
-      </p>
       <h1 class="display font-semibold text-4xl md:text-6xl leading-[1.05]">
         News &amp; <span class="text-blue">Achievements</span>
       </h1>
@@ -149,19 +111,12 @@
   <footer>
     <div class="max-w-site mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
       <p class="font-semibold display">Enrique Coronado</p>
-      <p class="meta text-faint">&copy; 2026 · AIST — HEART</p>
+      <p id="footer-text" class="meta text-faint">© 2026 · AIST — HEART</p>
     </div>
   </footer>
 
-  <script>
-    // ---------- Mobile menu ----------
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.toggle('hidden');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
 
+  <script>
     // ---------- News grid (from news/index.json, newest first) ----------
     let ALL_NEWS = [];
     let currentCategory = 'All';
@@ -223,20 +178,82 @@
       renderGrid();
     });
 
-    // Requires HTTP (fetch fails on file://), same as the other pages.
-    async function loadNews() {
-      try {
-        const res = await fetch('news/index.json');
-        if (!res.ok) throw new Error('Could not load news/index.json');
-        ALL_NEWS = await res.json();
-        renderGrid();
-      } catch (err) {
-        console.error(err);
-        gridEl.innerHTML =
-          `<p class="col-span-full py-16 text-center text-faint">News could not be loaded.</p>`;
-      }
-    }
-    loadNews();
+    // Included by the generator; local previews show the complete news archive.
+    ALL_NEWS = [
+  {
+    "id": "members-tec-monterrey-interns-july-01-2026",
+    "date": "July 1, 2026",
+    "category": "Members",
+    "byline": "Tecnológico de Monterrey, Mexico · One-semester internship",
+    "title": "Four new Interns Join HEART from Tec de Monterrey",
+    "img": "img/logos/tec_blue.jpg"
+  },
+  {
+    "id": "position-utokyo-adjunct-april-01-2026",
+    "date": "April 1, 2026",
+    "category": "Position",
+    "byline": "The University of Tokyo · Part-time",
+    "title": "New Position: Adjunct Researcher at the University of Tokyo",
+    "img": "img/logos/Utokyo.jpg"
+  },
+  {
+    "id": "paper-robotics-march-12-2026",
+    "date": "March 12, 2026",
+    "category": "Paper",
+    "byline": "Robotics (MDPI)",
+    "title": "From Large Language Models to Agentic AI in Industry 5.0: A Socio-Technical Framework",
+    "img": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format\u0026fit=crop\u0026q=80\u0026w=1200"
+  },
+  {
+    "id": "award-sii-nomination-jan-10-2026",
+    "date": "January 10, 2026",
+    "category": "Award",
+    "byline": "With internship student Tatsuya K., University of Tokyo",
+    "title": "Best Paper Award Nomination at IEEE/SICE SII 2026",
+    "img": "img/news/sii-2026.jpg"
+  },
+  {
+    "id": "milestone-hri-quality-citations-july-08-2026",
+    "date": "January 8, 2026",
+    "category": "Milestone",
+    "byline": "Evaluating Quality in Human-Robot Interaction · Applied Sciences (MDPI)",
+    "title": "Human-Robot Interaction Quality Survey Surpasses 300 Citations",
+    "img": "img/news/300.jpg"
+  },
+  {
+    "id": "paper-simulators-august-04-2025",
+    "date": "August 4, 2025",
+    "category": "Paper",
+    "byline": "Applied Sciences (MDPI)",
+    "title": "ROS-Compatible Robotics Simulators for Industry 4.0 and Industry 5.0",
+    "img": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format\u0026fit=crop\u0026q=80\u0026w=1200"
+  },
+  {
+    "id": "award-aist-ith-best-paper-feb-29-2024",
+    "date": "February 29, 2024",
+    "category": "Award",
+    "byline": "AIST Information Technology and Human Factors",
+    "title": "AIST ITH Best Paper Award",
+    "img": "img/news/best.jpg"
+  },
+  {
+    "id": "paper-digital-twins-feb-13-2024",
+    "date": "February 1, 2024",
+    "category": "Paper",
+    "byline": "Robotics (MDPI)",
+    "title": "A Path to Industry 5.0 Digital Twins for Human–Robot Collaboration by Bridging NEP+ and ROS",
+    "img": "img/news/Bridging_Robotics_and_Human_Interaction.png"
+  },
+  {
+    "id": "paper-xr-hri-jan-18-2023",
+    "date": "January 18, 2023",
+    "category": "Paper",
+    "byline": "Applied Sciences (MDPI)",
+    "title": "Integrating Virtual, Mixed, and Augmented Reality to HRI Applications Using Game Engines",
+    "img": "img/news/Game_Engines_in_Robotics.png"
+  }
+];
+    renderGrid();
   </script>
 </body>
 

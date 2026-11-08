@@ -1,0 +1,136 @@
+{
+  "layout": "conceptual",
+  "type": "Educational framework",
+  "hero": {
+    "navTitle": "Innovator 5.0",
+    "title": "Research with purpose. Innovation with responsibility.",
+    "description": "An educational framework connecting Science, Engineering, Design, and Responsibility, helping researchers examine both what they can build and why it matters.",
+    "primaryLabel": "Explore the theory",
+    "mapLabel": "R+SED"
+  },
+  "impact": {
+    "title": "Develop the technology.",
+    "emphasis": "Consider the world it enters.",
+    "text": "Innovator 5.0 connects technical inquiry with people's needs and the wider consequences of innovation. Its contribution is a structure for questioning, creating, and reflecting throughout open-ended AI and robotics research."
+  },
+  "challenges": [
+    {"title": "The educational challenge", "text": "Technical skill alone does not prepare researchers to navigate ambiguous problems, competing needs, and uncertain consequences."},
+    {"title": "The responsibility challenge", "text": "Desirability, feasibility, viability, and ethicality need attention throughout research, including when the initial problem changes."},
+    {"title": "The opportunity", "text": "Connect inquiry, making, and reflection through a common structure that supports guided autonomy and complementary mentoring."}
+  ],
+  "contributions": [
+    {"title": "A connected research model", "text": "R+SED makes Responsibility an explicit partner to Science, Engineering, and Design, linking technical decisions to their human implications."},
+    {"title": "Dealing with uncertainty", "text": "A design-thinking-based methodology connects discovering, defining, developing, and evaluating while allowing new knowledge to reshape earlier decisions."},
+    {"title": "A broader view of competence", "text": "Research competence includes critical and systems thinking, human–AI co-creation, social capabilities, self-efficacy, and responsible innovation."}
+  ],
+  "applications": [
+    {"title": "Frame an open-ended project", "text": "Examine the scientific question, engineering challenge, human context, and responsibility considerations together before choosing a research direction.", "example": "Reflection: what makes this problem worth addressing?"},
+    {"title": "Structure mentoring conversations", "text": "Use the four domains and the Full Diamond to discuss assumptions, alternatives, and the next reasoned step in a student's research.", "example": "Reflection: which expertise or stakeholder perspective is missing?"},
+    {"title": "Revisit design decisions", "text": "Bring desirability, feasibility, viability, and ethicality into reviews as scientific evidence and contextual understanding develop.", "example": "Reflection: what new knowledge would change the direction?"}
+  ],
+  "accent": "teal",
+  "eyebrow": "Engineering Education · Responsible Innovation",
+  "title": "Innovator 5.0",
+  "cardKeywords": ["Design Thinking", "Responsible Innovation"],
+  "subtitle": "Connecting scientific inquiry, engineering, design, and responsibility in open-ended AI and robotics research.",
+  "heroImage": "../img/outcomes/innovator-5-model.svg",
+  "heroImageAlt": "The R+SED model connects Science, Engineering, Design, and Responsibility around people-centred research, with desirability, feasibility, viability, and ethicality considered together",
+  "heroCaption": "An editorial summary of the article's R+SED model. The four domains are connected throughout research rather than treated as isolated stages.",
+  "figureTitle": "The R+SED conceptual model",
+  "teaser": "An educational framework combining Science, Engineering, Design, and Responsibility through the Full Diamond research process.",
+  "intro": "Innovator 5.0 extends the Science–Engineering–Design model with an explicit Responsibility dimension: R+SED. It provides an educational and mentoring structure for research in which the problem, the technology, and their human implications can develop together. The aim is to connect technical reasoning with the purpose and value of innovation for Industry 5.0 and Society 5.0.",
+  "why": {
+    "text": "A technically workable idea may be unwanted, unaffordable to sustain, or ethically problematic. The framework asks researchers to examine desirability, feasibility, viability, and ethicality together, and to revise their decisions when new scientific, contextual, or stakeholder knowledge changes the problem."
+  },
+  "highlights": ["R+SED", "Full Diamond", "People-centred research", "Human–AI co-creation", "Responsible innovation"],
+  "dimensionsTitle": "Four interconnected domains",
+  "dimensions": [
+    {
+      "title": "Science",
+      "text": "Develop questions and examine evidence to create and scrutinise knowledge. Scientific inquiry informs both the problem framing and the proposed response."
+    },
+    {
+      "title": "Engineering",
+      "text": "Turn knowledge into dependable technical systems while addressing practical constraints, integration, and feasibility. Technical decisions remain open to contextual and design considerations."
+    },
+    {
+      "title": "Design",
+      "text": "Explore the problem and possible alternatives through human-centred inquiry, ideation, prototyping, and evaluation. Design connects people's circumstances with technical possibilities."
+    },
+    {
+      "title": "Responsibility",
+      "text": "Bring inclusion, anticipation, reflexivity, and responsiveness into research decisions. Consider affected people, possible consequences, underlying assumptions, and reasons to change direction."
+    }
+  ],
+  "methodology": {
+    "title": "The Full Diamond",
+    "intro": "A design-thinking-based methodology for dealing with uncertainty in open-ended research. The name describes its diamond-like form, set into two responsibility bases: Reflexive Anticipation and Responsible Action. Research phases, human–AI co-creation, and participation form one connected structure.",
+    "image": "../img/outcomes/innovator-5-full-diamond.svg",
+    "imageAlt": "Original green vector diagram: four facets of a diamond connect Discover, Define, Develop and Evaluate. Reflexive Anticipation and Responsible Action cradle it as responsibility bases. Human–AI Co-Creation sits above, and Inclusion, Engagement and Empowerment below. Arrows connect an unclear need to real-world use, with learning feeding back into earlier decisions.",
+    "imageCaption": "An original visual summary of the Full Diamond. The four research phases rest on Reflexive Anticipation and Responsible Action, with human–AI co-creation and participation connecting the process.",
+    "steps": [
+      {
+        "title": "Discover",
+        "text": "Investigate literature, people, and context to understand the problem and explore what makes it worth addressing."
+      },
+      {
+        "title": "Define",
+        "text": "Turn that understanding into a focused problem and a research opportunity. Make assumptions explicit so they can be questioned as knowledge develops."
+      },
+      {
+        "title": "Develop",
+        "text": "Explore alternatives and build prototypes or technical responses, connecting scientific knowledge, engineering, design, and responsibility."
+      },
+      {
+        "title": "Evaluate",
+        "text": "Examine the response against evidence and contextual needs. Use what is learned to revisit the problem, the proposed response, or earlier decisions."
+      }
+    ],
+    "foundationsTitle": "Responsibility: the two supporting bases",
+    "foundations": [
+      {
+        "title": "Reflexive Anticipation",
+        "text": "Ground the problem in its social context and examine assumptions, possible consequences, and alternative futures. Methods such as PESTELE, assumption mapping, SWOT analysis, focus groups, and future wheels can support this reflection."
+      },
+      {
+        "title": "Responsible Action",
+        "text": "Translate reflection into how the work is implemented and shared: documentation, research dissemination, design guidelines, policies, and open-source software. Responsibility continues as the proposed solution moves into real-world use."
+      }
+    ],
+    "noteTitle": "Connections throughout the diamond",
+    "note": "Human–AI co-creation supports the process through LLMs, prompt engineering, and generative-AI literacy. Inclusion, engagement, and empowerment connect the phases through stakeholder and expert engagement, co-creation workshops, and participatory design. The process remains iterative: new scientific, contextual, or stakeholder knowledge can reshape earlier decisions."
+  },
+  "sections": [
+    {
+      "title": "Three threads running across the process",
+      "text": "Human–AI co-creation supports research and development while retaining human judgement and verification of AI-generated material. Inclusion, engagement, and empowerment connect decisions with affected people and relevant expertise. Responsibility spans the problem and solution spaces through reflexive anticipation and responsible action, linking consideration of assumptions and consequences with how research is conducted and communicated."
+    },
+    {
+      "title": "Competence extends beyond technical skill",
+      "text": "The framework connects technological competence with human–AI co-creation, cognitive and social capabilities, self-efficacy, and responsible innovation. Critical, systems, creative, and futures thinking support this broader view. The intended educational contribution is the ability to justify a research direction in relation to people, interdependencies, alternatives, and longer-term implications as well as technical feasibility."
+    },
+    {
+      "title": "A transferable structure with adaptable teaching choices",
+      "text": "The paper distinguishes core components from adaptable instructional choices and contextual support. R+SED, the Full Diamond, integrated reflection, and guided autonomy with complementary mentoring form the core. Workshop sequences, tools, and activities can vary. Research infrastructure, expertise, mentoring capacity, and access to relevant stakeholders shape how the framework can be put into practice in another setting."
+    }
+  ],
+  "showResources": false,
+  "resources": [
+    {
+      "label": "Read the full article",
+      "href": "https://www.mdpi.com/2227-7102/16/11/1886",
+      "description": "Enrique Coronado · Education Sciences, 16(11), 1886 · 2026"
+    },
+    {
+      "label": "Article DOI",
+      "href": "https://doi.org/10.3390/educsci16111886",
+      "description": "Innovator 5.0: Integrating Design Thinking and Responsible Innovation into AI and Robotics Research Environments for Industry 5.0 and Society 5.0"
+    }
+  ],
+  "citation": "@article{coronado2026innovator50,\n  author = {Enrique Coronado},\n  title = {Innovator 5.0: Integrating Design Thinking and Responsible Innovation into AI and Robotics Research Environments for Industry 5.0 and Society 5.0},\n  journal = {Education Sciences},\n  year = {2026},\n  volume = {16},\n  number = {11},\n  pages = {1886},\n  doi = {10.3390/educsci16111886}\n}",
+  "sourceNotes": {
+    "verified": "2026-11-07",
+    "scope": "Conceptual model and educational contribution only; no pilot description, participant feedback, scores, or claims of educational effectiveness.",
+    "basis": "Publisher full text: Sections 2.4 and 3, including competency groups, Full Diamond, and the distinction between core components, adaptable choices, and enabling conditions."
+  }
+}

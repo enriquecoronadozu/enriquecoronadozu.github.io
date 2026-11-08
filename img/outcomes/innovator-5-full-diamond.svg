@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1030" role="img" aria-labelledby="title desc">
+  <title id="title">The Full Diamond: research grounded in responsibility</title>
+  <desc id="desc">An original visual summary. A four-facet green diamond connects Discover, Define, Develop and Evaluate. Reflexive Anticipation and Responsible Action cradle the diamond as two responsibility bases. Human–AI Co-Creation sits above the process; Inclusion, Engagement and Empowerment connects it below. An unclear need leads toward real-world use, with learning feeding back into earlier decisions.</desc>
+  <defs>
+    <linearGradient id="discover" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#226f60"/><stop offset="1" stop-color="#154c43"/>
+    </linearGradient>
+    <linearGradient id="define" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b5c50"/><stop offset="1" stop-color="#103f39"/>
+    </linearGradient>
+    <linearGradient id="develop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#246e5d"/><stop offset="1" stop-color="#164c42"/>
+    </linearGradient>
+    <linearGradient id="evaluate" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c6153"/><stop offset="1" stop-color="#103e37"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#174b42" stop-opacity=".45"/><stop offset="1" stop-color="#18564a" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#5ab792" stop-opacity=".1"/><stop offset="1" stop-color="#5ab792" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="m1 1 6 3-6 3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <ellipse cx="700" cy="485" rx="650" ry="455" fill="url(#glow)"/>
+
+  <!-- The two responsibility bases cradle the lower edges of the diamond. -->
+  <g fill="url(#base)" stroke="#a8d9c7" stroke-opacity=".38" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M190 482 690 802H190Z"/>
+    <path d="M1210 482V802H710Z"/>
+  </g>
+
+  <!-- A new four-facet composition, drawn from simple vector geometry. -->
+  <g stroke="#b4e3d1" stroke-opacity=".5" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M200 480 450 320V640Z" fill="url(#discover)"/>
+    <path d="m450 320 250-160v640L450 640Z" fill="url(#define)"/>
+    <path d="m700 160 250 160v320L700 800Z" fill="url(#develop)"/>
+    <path d="m950 320 250 160-250 160Z" fill="url(#evaluate)"/>
+  </g>
+
+  <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M162 480h34"/>
+    <path d="M1204 480h32"/>
+    <path d="M447 475h25"/>
+    <path d="M688 475h25"/>
+    <path d="M930 475h25"/>
+    <path d="M1030 550C970 610 830 635 700 635S430 610 370 550" stroke-dasharray="5 8" stroke-opacity=".4"/>
+  </g>
+
+  <g fill="#fff" font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <g font-size="13" letter-spacing="2" opacity=".75">
+      <text x="365" y="425">01</text><text x="575" y="425">02</text>
+      <text x="825" y="425">03</text><text x="1035" y="425">04</text>
+    </g>
+    <g font-size="26" font-weight="600">
+      <text x="365" y="477">Discover</text><text x="575" y="477">Define</text>
+      <text x="825" y="477">Develop</text><text x="1035" y="477">Evaluate</text>
+    </g>
+    <g font-size="17" opacity=".9">
+      <text x="365" y="512">Explore needs</text><text x="575" y="512">Frame the question</text>
+      <text x="825" y="512">Build possibilities</text><text x="1035" y="512">Examine outcomes</text>
+      <text x="700" y="681">Learn, revisit, and refine</text>
+    </g>
+
+    <g font-size="14" letter-spacing="2" opacity=".75">
+      <text x="575" y="350">PROBLEM SPACE</text><text x="825" y="350">SOLUTION SPACE</text>
+    </g>
+
+    <g font-size="25" font-weight="600">
+      <text x="325" y="718">Reflexive</text><text x="325" y="750">Anticipation</text>
+      <text x="1075" y="718">Responsible</text><text x="1075" y="750">Action</text>
+    </g>
+    <g font-size="16" opacity=".9">
+      <text x="325" y="781">Question assumptions</text>
+      <text x="1075" y="781">Implement and share with care</text>
+    </g>
+
+    <!-- Cross-cutting connections use bands rather than borrowed illustrations. -->
+    <g stroke="#b4e3d1" stroke-opacity=".3" fill="#14473e" fill-opacity=".7">
+      <rect x="420" y="56" width="560" height="90" rx="28"/>
+      <rect x="390" y="875" width="620" height="100" rx="28"/>
+    </g>
+    <g fill="none" stroke="#b4e3d1" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="4 6">
+      <path d="M700 146v14"/><path d="M700 800v75"/>
+    </g>
+    <text x="700" y="96" font-size="25" font-weight="600">Human–AI Co-Creation</text>
+    <text x="700" y="125" font-size="17" opacity=".9">Support inquiry, making, and reflection</text>
+    <text x="700" y="917" font-size="25" font-weight="600">Inclusion, Engagement &amp; Empowerment</text>
+    <text x="700" y="949" font-size="17" opacity=".9">Stakeholders · co-creation · participatory design</text>
+
+    <g fill="#14473e" fill-opacity=".6" stroke="#b4e3d1" stroke-opacity=".25">
+      <rect x="20" y="421" width="142" height="118" rx="22"/>
+      <rect x="1238" y="421" width="142" height="118" rx="22"/>
+    </g>
+    <g font-size="20" font-weight="600">
+      <text x="91" y="464">Unclear</text><text x="91" y="491">need</text>
+      <text x="1309" y="464">Real-world</text><text x="1309" y="491">use</text>
+    </g>
+    <g font-size="13" opacity=".85">
+      <text x="91" y="519">People + context</text><text x="1309" y="519">Value + learning</text>
+    </g>
+    <text x="700" y="1013" font-size="16" opacity=".8">Responsibility grounds the whole research process.</text>
+  </g>
+</svg>

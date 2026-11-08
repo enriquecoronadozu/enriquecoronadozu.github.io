@@ -1,5 +1,37 @@
 [
   {
+    "id": "coronado2026innovator50",
+    "type": "article",
+    "title": "Innovator 5.0: Integrating Design Thinking and Responsible Innovation into AI and Robotics Research Environments for Industry 5.0 and Society 5.0",
+    "year": "2026",
+    "date": "2026-11-06",
+    "venue": "Education Sciences, 16(11), 1886",
+    "publisher": "MDPI",
+    "author": [
+      "Coronado Enrique"
+    ],
+    "doi": "10.3390/educsci16111886",
+    "url": "outcomes/innovator-5.html"
+  },
+  {
+    "id": "carrenomedrano2026participatory",
+    "type": "article",
+    "title": "Participatory design in human-robot interaction research: a systematic review",
+    "year": "2026",
+    "date": "2026-10-29",
+    "venue": "Human–Computer Interaction, pp. 1–54 (advance online publication)",
+    "publisher": "Taylor & Francis",
+    "author": [
+      "Carreno-Medrano Pamela",
+      "Coronado Enrique",
+      "Zaidi Nawelle",
+      "Kulić Dana",
+      "Venture Gentiane"
+    ],
+    "doi": "10.1080/07370024.2026.2727384",
+    "url": "outcomes/participatory-design-hri.html"
+  },
+  {
     "id": "coronado2026agentic",
     "type": "article",
     "title": "From Large Language Models to Agentic AI in Industry 5.0 and the Post-ChatGPT Era: A Socio-Technical Framework and Review on Human-Robot Collaboration",

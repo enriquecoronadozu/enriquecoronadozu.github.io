@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrique Coronado — Responsible Physical AI &amp; Robotics</title>
+  <meta name="description"
+    content="Enrique Coronado is a Senior Researcher at AIST's Integrated Research Center for Wellbeing (HEART team), working on responsible Physical AI, agentic AI, and human-centered robotics.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+  <script src="__ROOT__js/theme.js"></script>
+  <link rel="stylesheet" href="__ROOT__assets/site.css?v=20261108-footer">
+
+
+</head>
+
+<body class="text-ink antialiased">
+
+  __HEADER__
+
+  <header class="max-w-site mx-auto px-5">
+    <div class="relative isolate rounded-3xl overflow-hidden bg-ink mt-2 min-h-[620px] flex items-end">
+      <video class="absolute inset-0 w-full h-full object-cover grayscale -z-20" autoplay muted loop playsinline aria-hidden="true">
+        <source src="test.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/25" aria-hidden="true">
+      </div>
+
+      <div class="w-full p-6 py-10 md:p-12 lg:p-14 text-white">
+        <div class="max-w-3xl">
+          <p class="meta text-white/90 mb-4">__HERO_ROLE__</p>
+          <h1 class="display font-semibold text-4xl md:text-6xl lg:text-7xl leading-[1.05]">__HERO_NAME__</h1>
+          <p class="text-white/85 text-sm md:text-base leading-relaxed mt-4">__HERO_AFFILIATION__</p>
+          <p class="display font-medium text-2xl md:text-3xl leading-snug mt-8 max-w-2xl">__HERO_STATEMENT__</p>
+          <p class="text-white/85 text-base md:text-lg leading-relaxed mt-4 max-w-2xl">__HERO_DESCRIPTION__</p>
+          <div class="flex flex-wrap items-center gap-3 mt-8">
+            <a href="about.html"
+              class="inline-flex items-center gap-2.5 bg-white text-ink px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/90 transition-colors">
+              About me
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a href="#research" class="inline-flex items-center border border-white/70 text-white px-6 py-3.5 rounded-full font-medium text-[15px] hover:bg-white/10 backdrop-blur transition-colors">Explore research</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+__HOME_SECTIONS__
+  </main>
+
+  __FOOTER_HTML__
+
+  <script>
+    const SITE_PROJECTS = __RESEARCH_CARDS__;
+    const CONTINUING_PROJECTS = __CONTINUING_RESEARCH_CARDS__;
+    const OUTCOME_CATEGORIES = __OUTCOME_CATEGORIES__;
+    const NEWS_DATA = __NEWS_DATA__;
+  </script>
+
+  <script>
+    // Research cards and compact continuing areas.
+    function themeCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group rounded-3xl bg-white/20 overflow-hidden flex flex-col backdrop-blur-[2px] shadow-sm border border-white/20 hover:bg-white/50 hover:shadow-lg transition-all duration-300">
+          <div class="h-52 overflow-hidden">
+            <img src="${item.img}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <div class="p-6 flex flex-col gap-3 flex-1">
+            <p class="meta text-teal">${item.meta}</p>
+            <h3 class="display font-semibold text-2xl">${item.title}</h3>
+            <p class="text-body text-[15px] leading-relaxed">${item.description}</p>
+            <div class="mt-auto flex flex-wrap gap-2 pt-3">
+              ${item.tags.map(tag => `<span class="meta text-body bg-line/60 rounded-full px-3 py-1.5">${tag}</span>`).join('')}
+            </div>
+          </div>
+        </a>`).join('');
+    }
+
+    function compactCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group rounded-3xl bg-white/25 border border-white/40 backdrop-blur-[2px] p-6 flex items-start gap-5 hover:bg-white/60 transition-colors">
+          <div class="flex-1">
+            <h4 class="display font-semibold text-lg group-hover:text-blue transition-colors">${item.title}</h4>
+            <p class="text-sm text-body leading-relaxed mt-2">${item.description}</p>
+          </div>
+          <span aria-hidden="true" class="text-blue text-xl">&#8599;</span>
+        </a>`).join('');
+    }
+
+    function outcomeCategoryCards(items) {
+      return items.map(item => `
+        <a href="${item.href}" class="group flex flex-col gap-3 text-ink">
+          <h3 class="display font-semibold text-2xl group-hover:text-teal transition-colors">${item.title}</h3>
+          <p class="text-body text-[15px] leading-relaxed">${item.description}</p>
+        </a>`).join('');
+    }
+
+    function renderHomepageCards() {
+      const groups = [
+        ['projects-container', SITE_PROJECTS, themeCards],
+        ['continuing-projects-container', CONTINUING_PROJECTS, compactCards],
+        ['outcome-categories-container', OUTCOME_CATEGORIES, outcomeCategoryCards],
+      ];
+      groups.forEach(([id, items, render]) => {
+        const container = document.getElementById(id);
+        if (container) container.innerHTML = render(items);
+      });
+    }
+
+    // Filter the full archive first, then show at most three recent matches.
+    let highlightCategory = 'All';
+    const highlightFilters = document.getElementById('news-filters');
+    const ACTIVE_FILTER = ['text-ink', 'underline', 'underline-offset-8', 'decoration-2', 'decoration-lime'];
+    const IDLE_FILTER = ['text-body', 'hover:text-ink'];
+
+    function renderHighlights() {
+      const container = document.getElementById('news-container');
+      if (!container) return;
+      const items = NEWS_DATA.filter(item => highlightCategory === 'All' || item.category === highlightCategory).slice(0, 3);
+      container.innerHTML = items.length ? items.map(item => {
+        const date = new Date(item.date);
+        const label = isNaN(date) ? item.date : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const category = item.category === 'Paper' ? 'Publication' : item.category;
+        return `<li class="flex">
+          <a href="news/${item.id}.html" class="group w-full rounded-3xl bg-white/30 border border-white/40 backdrop-blur-[2px] shadow-sm overflow-hidden flex flex-col hover:bg-white/60 hover:shadow-lg transition-all duration-300">
+            <div class="h-48 overflow-hidden"><img src="${item.img}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"></div>
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <p class="meta text-teal">${category} <span aria-hidden="true">&middot;</span> ${label}</p>
+              <h3 class="display font-semibold text-xl leading-snug group-hover:text-blue transition-colors">${item.title}</h3>
+              ${item.byline ? `<p class="text-sm text-body leading-relaxed">${item.byline}</p>` : ''}
+              <span class="text-blue font-medium text-sm mt-auto pt-3">Read the update <span aria-hidden="true">&#8599;</span></span>
+            </div>
+          </a>
+        </li>`;
+      }).join('') : '<li class="col-span-full py-8 text-body">No recent highlights in this category. <a href="news.html" class="text-blue underline underline-offset-4">View all news</a>.</li>';
+      const status = document.getElementById('highlights-status');
+      if (status) status.textContent = `${items.length} recent ${highlightCategory === 'All' ? 'news' : highlightCategory.toLowerCase()} updates shown.`;
+    }
+
+    highlightFilters?.addEventListener('click', event => {
+      const button = event.target.closest('.filter-btn');
+      if (!button) return;
+      highlightCategory = button.dataset.category;
+      highlightFilters.querySelectorAll('.filter-btn').forEach(item => {
+        const active = item === button;
+        item.classList.remove(...ACTIVE_FILTER, ...IDLE_FILTER);
+        item.classList.add(...(active ? ACTIVE_FILTER : IDLE_FILTER));
+        item.setAttribute('aria-pressed', String(active));
+      });
+      renderHighlights();
+    });
+
+    // Run layout renderings
+    renderHighlights();
+    renderHomepageCards();
+  </script>
+</body>
+
+</html>

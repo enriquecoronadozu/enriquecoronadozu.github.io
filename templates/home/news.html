@@ -1,0 +1,21 @@
+<section id="news" class="max-w-site mx-auto px-5 py-16 md:py-20">
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+    <div>
+      <h2 class="display font-semibold text-3xl md:text-4xl text-teal">Recent highlights</h2>
+      <p class="text-body mt-3">The latest news from my research and collaborations.</p>
+    </div>
+    <a href="news.html" class="inline-flex items-center gap-2.5 bg-teal hover:bg-teal-dark text-white px-6 py-3.5 rounded-full font-medium text-[15px] transition-colors">
+      View all news <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+  <div id="news-filters" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium mb-8" role="group" aria-label="Filter recent highlights">
+    <button data-category="All" aria-pressed="true" class="filter-btn text-ink underline underline-offset-8 decoration-2 decoration-lime">All</button>
+    <button data-category="Paper" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Publications</button>
+    <button data-category="Award" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Awards</button>
+    <button data-category="Milestone" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Milestones</button>
+    <button data-category="Position" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Positions</button>
+    <button data-category="Members" aria-pressed="false" class="filter-btn text-body hover:text-ink transition-colors">Members</button>
+  </div>
+  <p id="highlights-status" role="status" class="sr-only"></p>
+  <ul id="news-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Recent news"></ul>
+</section>
