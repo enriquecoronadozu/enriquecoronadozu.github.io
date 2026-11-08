@@ -12,7 +12,7 @@ window.OutcomeFramework = (() => {
 
   function dimensions(p) {
     if (!p.dimensions?.length) return '';
-    const figure = p.heroImage ? `<figure class="framework-figure"><a href="${url(p.heroImage)}" aria-label="Open full-size framework figure"><img src="${url(p.heroImage)}" alt="${esc(p.heroImageAlt || p.title)}" loading="lazy"></a>${p.heroCaption ? `<figcaption>${esc(p.heroCaption)}</figcaption>` : ''}</figure>` : '';
+    const figure = p.heroImage ? `<figure class="framework-figure${p.figureTransparent ? ' transparent-figure' : ''}"><a href="${url(p.heroImage)}" aria-label="Open full-size framework figure"><img src="${url(p.heroImage)}" alt="${esc(p.heroImageAlt || p.title)}" loading="lazy"></a>${p.heroCaption ? `<figcaption>${esc(p.heroCaption)}</figcaption>` : ''}</figure>` : '';
     return section('theory', heading('02 / The core ideas', p.dimensionsTitle || 'The framework at a glance.', p.theoryIntro || '') +
       (figure ? `<h3 class="figure-title">${esc(p.figureTitle || 'The conceptual model')}</h3>${figure}` : '') +
       `<div class="dimension-grid${p.dimensions.length === 4 ? ' two-columns' : ''}">${p.dimensions.map((d, i) => `<article class="theory-card">${label('0' + (i + 1))}<h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>${d.questions?.length ? `<details><summary>Questions for reflection</summary><ul>${d.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul></details>` : ''}</article>`).join('')}</div>`);

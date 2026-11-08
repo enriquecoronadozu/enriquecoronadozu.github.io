@@ -234,6 +234,7 @@ def build(config, collections):
                 metadata = ' · '.join(item['cardKeywords']) if folder == 'outcomes' else f'{item.get("type", "Project")} · {item.get("eyebrow", "")}'
                 cards[item['slug']] = source('card.html').format(
                     slug=e(item['slug']), img=e(item.get('cardImage') or item.get('heroImage', '')),
+                    image_background=' bg-[#061f22]' if item.get('figureTransparent') else '',
                     accent_cls={'plum': 'text-plum-via', 'teal': 'text-teal'}.get(item.get('accent'), 'text-blue'),
                     metadata=e(metadata), title=e(item['title']), subtitle=e(item.get('subtitle', '')))
             if folder == 'outcomes':

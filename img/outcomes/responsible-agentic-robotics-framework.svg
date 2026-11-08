@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Responsible Agentic Robotics: the socio-technical framework</title>
+  <desc id="desc">The framework contains a Social System and a Technical System. The Context Layer connects Social Context and Technical Context. The Design Layer connects Responsible Design and Agentic AI Design. The Value Layer connects Social Value and Technical Value. Context informs design in both systems; design and value have reciprocal feedback loops. Together they form a Socio-Technical Agentic AI System.</desc>
+  <defs>
+    <linearGradient id="context" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#176c54"/><stop offset="1" stop-color="#0c493d"/></linearGradient>
+    <linearGradient id="design" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#106049"/><stop offset="1" stop-color="#083e34"/></linearGradient>
+    <linearGradient id="value" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d5140"/><stop offset="1" stop-color="#073a32"/></linearGradient>
+    <radialGradient id="ambient"><stop stop-color="#3ed1a2" stop-opacity=".08"/><stop offset="1" stop-color="#3ed1a2" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="m2 2 6 3-6 3" fill="none" stroke="#d4f5e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+
+  <ellipse cx="800" cy="550" rx="770" ry="530" fill="url(#ambient)"/>
+  <rect x="30" y="24" width="1540" height="1052" rx="64" fill="none" stroke="#8bd5b9" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="#0e4b3d" fill-opacity=".16" stroke="#91d1b8" stroke-opacity=".6" stroke-width="1.8">
+    <rect x="150" y="132" width="455" height="816" rx="38"/>
+    <rect x="995" y="132" width="455" height="816" rx="38"/>
+  </g>
+
+  <g stroke="#b1ead2" stroke-opacity=".5" stroke-width="1.5">
+    <rect x="217" y="290" width="320" height="116" rx="22" fill="url(#context)"/>
+    <rect x="1062" y="290" width="320" height="116" rx="22" fill="url(#context)"/>
+    <rect x="217" y="540" width="320" height="116" rx="22" fill="url(#design)"/>
+    <rect x="1062" y="540" width="320" height="116" rx="22" fill="url(#design)"/>
+    <rect x="217" y="790" width="320" height="116" rx="22" fill="url(#value)"/>
+    <rect x="1062" y="790" width="320" height="116" rx="22" fill="url(#value)"/>
+  </g>
+
+  <g fill="none" stroke="#d4f5e6" stroke-width="3" stroke-opacity=".85" marker-end="url(#arrow)">
+    <path d="M377 432v82"/><path d="M1222 432v82"/>
+    <path d="M295 660C245 695 245 744 295 783"/>
+    <path d="M460 783C510 744 510 695 460 660"/>
+    <path d="M1140 660C1090 695 1090 744 1140 783"/>
+    <path d="M1305 783C1355 744 1355 695 1305 660"/>
+  </g>
+  <g fill="none" stroke="#bcf0d9" stroke-width="2.5" stroke-dasharray="7 8" stroke-opacity=".75" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M630 350H970"/><path d="M630 600H970"/><path d="M630 850H970"/>
+  </g>
+
+  <g fill="#fff" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="800" y="83" font-size="38" font-weight="700">Responsible Agentic Robotics</text>
+    <g font-size="33" font-weight="700">
+      <text x="377" y="198">Social System</text><text x="1222" y="198">Technical System</text>
+    </g>
+    <g font-size="28" font-weight="600">
+      <text x="800" y="312">Context Layer</text><text x="800" y="562">Design Layer</text><text x="800" y="812">Value Layer</text>
+    </g>
+    <g font-size="31" font-weight="600">
+      <text x="377" y="335">Social</text><text x="377" y="372">Context</text>
+      <text x="1222" y="335">Technical</text><text x="1222" y="372">Context</text>
+      <text x="377" y="585">Responsible</text><text x="377" y="622">Design</text>
+      <text x="1222" y="585">Agentic AI</text><text x="1222" y="622">Design</text>
+      <text x="377" y="835">Social</text><text x="377" y="872">Value</text>
+      <text x="1222" y="835">Technical</text><text x="1222" y="872">Value</text>
+    </g>
+    <text x="800" y="1026" font-size="32" font-weight="700">Socio-Technical Agentic AI System</text>
+  </g>
+</svg>

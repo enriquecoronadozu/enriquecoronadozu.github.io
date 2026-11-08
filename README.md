@@ -131,6 +131,8 @@ same layout family as the technical pages. All three existing conceptual outcome
 use this layout. Optional fields:
 
 - A framework figure (`heroImage`, `heroImageAlt`, `heroCaption`).
+- `figureTransparent: true` blends a transparent diagram with the page and
+  gives its directory thumbnail a dark green background for legibility.
 - `hero: {title, description, primaryLabel, displayTitle, navTitle, mapLabel}`.
   `displayTitle` and `navTitle` provide shorter titles for long framework names.
 - `impact: {title, emphasis, text}` and `challenges: [{title, text}]`.

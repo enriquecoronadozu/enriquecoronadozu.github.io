@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Responsible innovation: from social context to social value</title>
+  <desc id="desc">An original geometric diagram without illustrations. The first diamond diverges through Empathy to understand social context, then converges through Define to specify needs, values, risks and opportunities. A human-centered problem statement connects it to a second diamond: Develop explores, builds and refines; Evaluate tests and collects user feedback. Iteration connects the phases and diamonds. Social and industrial challenges lead toward a responsible solution and social value.</desc>
+  <defs>
+    <linearGradient id="empathy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14765e"/><stop offset="1" stop-color="#075044"/></linearGradient>
+    <linearGradient id="define" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c5a49"/><stop offset="1" stop-color="#063d35"/></linearGradient>
+    <linearGradient id="develop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19765d"/><stop offset="1" stop-color="#0b5143"/></linearGradient>
+    <linearGradient id="evaluate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11634f"/><stop offset="1" stop-color="#063e35"/></linearGradient>
+    <radialGradient id="ambient"><stop stop-color="#35cc9b" stop-opacity=".09"/><stop offset="1" stop-color="#35cc9b" stop-opacity="0"/></radialGradient>
+    <filter id="edge-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="m2 2 6 3-6 3" fill="none" stroke="#d0f7e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <ellipse cx="800" cy="430" rx="745" ry="370" fill="url(#ambient)"/>
+
+  <g fill="none" stroke="#5ce6b7" stroke-width="5" opacity=".25" filter="url(#edge-glow)">
+    <path d="m200 420 280-280 280 280-280 280Z"/><path d="m840 420 280-280 280 280-280 280Z"/>
+  </g>
+  <path d="M200 420 480 140V700Z" fill="url(#empathy)"/>
+  <path d="m480 140 280 280-280 280Z" fill="url(#define)"/>
+  <path d="m840 420 280-280v560Z" fill="url(#develop)"/>
+  <path d="m1120 140 280 280-280 280Z" fill="url(#evaluate)"/>
+  <g fill="none" stroke="#b4ecd5" stroke-width="2" stroke-opacity=".75" stroke-linejoin="round">
+    <path d="m200 420 280-280 280 280-280 280ZM480 140V700"/>
+    <path d="m840 420 280-280 280 280-280 280ZM1120 140V700"/>
+  </g>
+
+  <g fill="none" stroke="#b4ecd5" stroke-width="2" stroke-opacity=".5" stroke-dasharray="4 8">
+    <path d="M70 185V620"/><path d="M800 170V425"/><path d="M1490 185V620"/>
+  </g>
+  <g fill="#0b4a3c" stroke="#9ee4c8" stroke-width="1.5" stroke-opacity=".7" stroke-linejoin="round">
+    <path d="M70 280 215 420 70 560Z"/>
+    <path d="m1490 280-105 140 105 140Z"/>
+  </g>
+  <g fill="none" stroke="#d0f7e6" stroke-width="2.5" stroke-opacity=".85" stroke-dasharray="7 8" marker-end="url(#arrow)">
+    <path d="M550 550Q480 615 410 550"/>
+    <path d="M1190 550Q1120 615 1050 550"/>
+    <path d="M870 570C840 615 760 615 730 570"/>
+  </g>
+
+  <g fill="#fff" font-family="Arial,sans-serif" text-anchor="middle">
+    <g font-size="25" font-weight="600">
+      <text x="135" y="43">Social and industrial</text><text x="135" y="77">challenges</text>
+      <text x="800" y="43">Human-Centered</text><text x="800" y="77">Problem Statement</text>
+      <text x="1470" y="43">Responsible</text><text x="1470" y="77">solution</text>
+    </g>
+    <g font-size="22" opacity=".9">
+      <text x="323" y="248" transform="rotate(-45 323 248)">Divergence</text>
+      <text x="637" y="248" transform="rotate(45 637 248)">Convergence</text>
+      <text x="963" y="248" transform="rotate(-45 963 248)">Divergence</text>
+      <text x="1277" y="248" transform="rotate(45 1277 248)">Convergence</text>
+    </g>
+    <g font-size="32" font-weight="700">
+      <text x="365" y="377">Empathy</text><text x="595" y="377">Define</text>
+      <text x="1005" y="377">Develop</text><text x="1255" y="377">Evaluate</text>
+    </g>
+    <g font-size="23" opacity=".95">
+      <text x="365" y="425">Understand social</text><text x="365" y="458">context</text>
+      <text x="590" y="425">Specify needs,</text><text x="590" y="458">values, risks and</text><text x="590" y="491">opportunities</text>
+      <text x="1005" y="425">Explore, build</text><text x="1005" y="458">and refine</text>
+      <text x="1250" y="425">Test and collect</text><text x="1250" y="458">user feedback</text>
+    </g>
+    <g font-size="22" font-weight="700">
+      <text x="115" y="407">Social</text><text x="115" y="439">Context</text>
+      <text x="1455" y="407">Social</text><text x="1455" y="439">Value</text>
+    </g>
+    <text x="800" y="546" font-size="23" font-weight="600">Iterate</text>
+  </g>
+</svg>
