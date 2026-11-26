@@ -1,22 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
-  <title id="title">Innovator 5.0: the R+SED model</title>
-  <desc id="desc">Science, Engineering, Design and Responsibility connect throughout people-centred research. Desirability, feasibility, viability and ethicality are considered together.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Innovator 5.0: the R+SED conceptual model</title>
+  <desc id="desc">Innovator 5.0 integrates Science, Engineering, Design and Responsibility in a connected circular model. Science includes data collection, hypothesis formulation, validation and explanation. Engineering includes specification, modeling, integration and optimization. Design includes problem framing, ideation, prototyping and user testing. Responsibility includes reflexivity, anticipation, inclusion and responsiveness. Surrounding rings connect desirability, feasibility, viability and ethicality with critical, systems, creative and futures thinking, oriented toward people-centered, sustainable and resilient innovation.</desc>
   <defs>
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#176650"/><stop offset="1" stop-color="#0a4137"/></linearGradient>
-    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b7058"/><stop offset="1" stop-color="#0b493d"/></linearGradient>
+    <linearGradient id="science" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#258567"/><stop offset="1" stop-color="#12523f"/></linearGradient>
+    <linearGradient id="engineering" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#247b60"/><stop offset="1" stop-color="#0c4a3c"/></linearGradient>
+    <linearGradient id="design" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d7057"/><stop offset="1" stop-color="#0b473a"/></linearGradient>
+    <linearGradient id="responsibility" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17634c"/><stop offset="1" stop-color="#083e34"/></linearGradient>
+    <radialGradient id="ambient"><stop stop-color="#3ed1a2" stop-opacity=".1"/><stop offset="1" stop-color="#3ed1a2" stop-opacity="0"/></radialGradient>
+    <path id="science-label" d="M447.58 586.67 A153 153 0 0 1 586.67 447.58"/>
+    <path id="engineering-label" d="M613.33 447.58 A153 153 0 0 1 752.42 586.67"/>
+    <path id="responsibility-label" d="M614.29 763.38 A164 164 0 0 0 763.38 614.29"/>
+    <path id="design-label" d="M436.62 614.29 A164 164 0 0 0 585.71 763.38"/>
+    <path id="critical" d="M132 600 A468 468 0 0 1 600 132"/>
+    <path id="systems" d="M600 132 A468 468 0 0 1 1068 600"/>
+    <path id="creative" d="M119 600 A481 481 0 0 0 600 1081"/>
+    <path id="futures" d="M600 1081 A481 481 0 0 0 1081 600"/>
+    <path id="people" d="M236.55 236.55 A514 514 0 0 1 963.45 236.55"/>
+    <path id="sustainable" d="M76 600 A524 524 0 0 0 420.78 1092.4"/>
+    <path id="resilient" d="M779.22 1092.4 A524 524 0 0 0 1124 600"/>
   </defs>
-  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
-    <text x="480" y="55" fill="#fff" font-size="30" font-weight="600">Innovator 5.0</text>
-    <text x="480" y="84" fill="#fff" opacity=".88" font-size="15">Four connected domains of research and innovation</text>
-    <g fill="none" stroke="#9edabd" stroke-opacity=".65" stroke-width="2"><path d="M310 195L480 300L650 195M310 405L480 300L650 405"/><circle cx="480" cy="300" r="106" stroke-dasharray="5 8"/></g>
-    <g fill="url(#panel)" stroke="#a7dfc6" stroke-opacity=".6" stroke-width="1.5"><rect x="70" y="125" width="285" height="130" rx="20"/><rect x="605" y="125" width="285" height="130" rx="20"/><rect x="70" y="345" width="285" height="130" rx="20"/><rect x="605" y="345" width="285" height="130" rx="20"/></g>
-    <g fill="#fff"><text x="212" y="176" font-size="25" font-weight="600">Science</text><text x="747" y="176" font-size="25" font-weight="600">Engineering</text></g>
-    <g fill="#fff"><text x="212" y="396" font-size="25" font-weight="600">Design</text><text x="747" y="396" font-size="25" font-weight="600">Responsibility</text></g>
-    <g fill="#fff" opacity=".92" font-size="16"><text x="212" y="210">Questions · Evidence · Knowledge</text><text x="747" y="210">Systems · Reliability · Constraints</text><text x="212" y="430">People · Alternatives · Prototypes</text><text x="747" y="430">Inclusion · Reflection · Response</text></g>
-    <circle cx="480" cy="300" r="88" fill="url(#core)" stroke="#a7dfc6" stroke-opacity=".65" stroke-width="1.5"/>
-    <text x="480" y="288" fill="white" font-size="31" font-weight="600">R + SED</text>
-    <g fill="#fff" opacity=".92" font-size="16"><text x="480" y="320">People-centred</text><text x="480" y="343">research</text></g>
-    <rect x="115" y="516" width="730" height="48" rx="24" fill="#0e4c3e" stroke="#a7dfc6" stroke-opacity=".5"/>
-    <text x="480" y="546" fill="#fff" font-size="16">Desirability · Feasibility · Viability · Ethicality</text>
+  <circle cx="600" cy="600" r="580" fill="url(#ambient)"/>
+  <circle cx="600" cy="600" r="519" fill="none" stroke="#0c493d" stroke-opacity=".45" stroke-width="52"/>
+  <circle cx="600" cy="600" r="471.5" fill="none" stroke="#176650" stroke-opacity=".7" stroke-width="43"/>
+  <circle cx="600" cy="600" r="427.5" fill="none" stroke="#247b60" stroke-opacity=".85" stroke-width="45"/>
+  <g stroke="#a7dfc6" stroke-opacity=".36" stroke-width="1.5">
+    <path d="M195 600 A405 405 0 0 1 600 195 L600 395 A205 205 0 0 0 395 600 Z" fill="#0c493d" fill-opacity=".35"/><path d="M395 600 A205 205 0 0 1 600 395 L600 485 A115 115 0 0 0 485 600 Z" fill="url(#science)"/>
+    <path d="M600 195 A405 405 0 0 1 1005 600 L805 600 A205 205 0 0 0 600 395 Z" fill="#0c493d" fill-opacity=".35"/><path d="M600 395 A205 205 0 0 1 805 600 L715 600 A115 115 0 0 0 600 485 Z" fill="url(#engineering)"/>
+    <path d="M1005 600 A405 405 0 0 1 600 1005 L600 805 A205 205 0 0 0 805 600 Z" fill="#0c493d" fill-opacity=".35"/><path d="M805 600 A205 205 0 0 1 600 805 L600 715 A115 115 0 0 0 715 600 Z" fill="url(#responsibility)"/>
+    <path d="M600 1005 A405 405 0 0 1 195 600 L395 600 A205 205 0 0 0 600 805 Z" fill="#0c493d" fill-opacity=".35"/><path d="M600 805 A205 205 0 0 1 395 600 L485 600 A115 115 0 0 0 600 715 Z" fill="url(#design)"/>
+  </g>
+  <g fill="none" stroke="#a7dfc6" stroke-opacity=".45" stroke-width="1.5">
+    <circle cx="600" cy="600" r="545"/><circle cx="600" cy="600" r="493"/><circle cx="600" cy="600" r="450"/><circle cx="600" cy="600" r="405"/>
+  </g>
+  <circle cx="600" cy="600" r="115" fill="#0a3f35" fill-opacity=".85" stroke="#b1ead2" stroke-opacity=".7" stroke-width="1.5"/>
+  <g fill="#fff" font-family="Arial,sans-serif" text-anchor="middle">
+    <text font-size="26" font-weight="600" letter-spacing="1"><textPath href="#science-label" startOffset="50%">Science</textPath></text>
+    <text font-size="26" font-weight="600" letter-spacing="1"><textPath href="#engineering-label" startOffset="50%">Engineering</textPath></text>
+    <text font-size="26" font-weight="600" letter-spacing="1"><textPath href="#responsibility-label" startOffset="50%">Responsibility</textPath></text>
+    <text font-size="26" font-weight="600" letter-spacing="1"><textPath href="#design-label" startOffset="50%">Design</textPath></text>
+    <text font-size="21" font-weight="600" letter-spacing="1"><textPath href="#critical" startOffset="50%">CRITICAL THINKING</textPath></text>
+    <text font-size="21" font-weight="600" letter-spacing="1"><textPath href="#systems" startOffset="50%">SYSTEM THINKING</textPath></text>
+    <text font-size="21" font-weight="600" letter-spacing="1"><textPath href="#creative" startOffset="50%">CREATIVE THINKING</textPath></text>
+    <text font-size="21" font-weight="600" letter-spacing="1"><textPath href="#futures" startOffset="50%">FUTURE THINKING</textPath></text>
+    <text font-size="24" font-weight="600" letter-spacing="1"><textPath href="#people" startOffset="50%">PEOPLE-CENTERED</textPath></text>
+    <text font-size="24" font-weight="600" letter-spacing="1"><textPath href="#sustainable" startOffset="50%">SUSTAINABLE</textPath></text>
+    <text font-size="24" font-weight="600" letter-spacing="1"><textPath href="#resilient" startOffset="50%">RESILIENT</textPath></text>
+    <g dominant-baseline="middle"><text x="517.18" y="290.9" font-size="24" font-weight="400"><tspan x="517.18" dy="0">Data collection</tspan></text>
+      <text x="416.46" y="325.87" font-size="24" font-weight="400"><tspan x="416.46" dy="0">Hypothesis</tspan><tspan x="416.46" dy="29">formulation</tspan></text>
+      <text x="337.87" y="416.46" font-size="24" font-weight="400"><tspan x="337.87" dy="0">Validation</tspan></text>
+      <text x="290.9" y="517.18" font-size="24" font-weight="400"><tspan x="290.9" dy="0">Explanation</tspan></text>
+      <text x="682.82" y="290.9" font-size="24" font-weight="400"><tspan x="682.82" dy="0">Specification</tspan></text>
+      <text x="783.54" y="337.87" font-size="24" font-weight="400"><tspan x="783.54" dy="0">Modeling</tspan></text>
+      <text x="862.13" y="416.46" font-size="24" font-weight="400"><tspan x="862.13" dy="0">Integration</tspan></text>
+      <text x="909.1" y="517.18" font-size="24" font-weight="400"><tspan x="909.1" dy="0">Optimization</tspan></text>
+      <text x="909.1" y="682.82" font-size="24" font-weight="400"><tspan x="909.1" dy="0">Reflexivity</tspan></text>
+      <text x="862.13" y="783.54" font-size="24" font-weight="400"><tspan x="862.13" dy="0">Anticipation</tspan></text>
+      <text x="783.54" y="862.13" font-size="24" font-weight="400"><tspan x="783.54" dy="0">Inclusion</tspan></text>
+      <text x="682.82" y="909.1" font-size="24" font-weight="400"><tspan x="682.82" dy="0">Responsiveness</tspan></text>
+      <text x="290.9" y="670.82" font-size="24" font-weight="400"><tspan x="290.9" dy="0">Problem</tspan><tspan x="290.9" dy="29">framing</tspan></text>
+      <text x="337.87" y="783.54" font-size="24" font-weight="400"><tspan x="337.87" dy="0">Ideation</tspan></text>
+      <text x="416.46" y="862.13" font-size="24" font-weight="400"><tspan x="416.46" dy="0">Prototyping</tspan></text>
+      <text x="517.18" y="909.1" font-size="24" font-weight="400"><tspan x="517.18" dy="0">User testing</tspan></text></g>
+    <g font-size="23" font-weight="600" letter-spacing="1.5">
+      <text x="600" y="181">FEASIBLE</text>
+      <text transform="translate(1027.5 600) rotate(90)" dominant-baseline="middle">VIABLE</text>
+      <text x="600" y="1036">ETHICAL</text>
+      <text transform="translate(172.5 600) rotate(-90)" dominant-baseline="middle">DESIRABLE</text>
+    </g>
+    <text x="600" y="585" font-size="31" font-weight="700">Innovator</text>
+    <text x="600" y="627" font-size="38" font-weight="700">5.0</text>
+    <text x="600" y="660" font-size="17" letter-spacing="2" opacity=".85">R + SED</text>
   </g>
 </svg>
